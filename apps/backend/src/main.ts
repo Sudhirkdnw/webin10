@@ -77,6 +77,41 @@ async function bootstrap() {
   app.useGlobalFilters(new AllExceptionsFilter());
   app.useGlobalInterceptors(new TransformResponseInterceptor());
 
+  // Secure Swagger Documentation with HTTP Basic Auth
+  app.use((req: any, res: any, next: any) => {
+    // Check if path is swagger docs endpoint or sub-resource
+    const path = req.path || req.url || '';
+    if (path.startsWith('/api/docs')) {
+      const swaggerUser = (process.env.SWAGGER_USER || 'webin10.in@gmail.com').trim();
+      const swaggerPassword = (process.env.SWAGGER_PASSWORD || 'Webin10@2002#').trim();
+
+      const authHeader = req.headers.authorization;
+      if (!authHeader || !authHeader.startsWith('Basic ')) {
+        res.setHeader('WWW-Authenticate', 'Basic realm="Webin10 API Documentation"');
+        return res.status(401).send('Authentication required to view Webin10 API documentation.');
+      }
+
+      const b64Auth = authHeader.split(' ')[1];
+      const credentials = Buffer.from(b64Auth, 'base64').toString('utf8');
+      const colonIdx = credentials.indexOf(':');
+      if (colonIdx === -1) {
+        res.setHeader('WWW-Authenticate', 'Basic realm="Webin10 API Documentation"');
+        return res.status(401).send('Invalid credentials format.');
+      }
+
+      const user = credentials.substring(0, colonIdx);
+      const pass = credentials.substring(colonIdx + 1);
+
+      if (user === swaggerUser && pass === swaggerPassword) {
+        return next();
+      }
+
+      res.setHeader('WWW-Authenticate', 'Basic realm="Webin10 API Documentation"');
+      return res.status(401).send('Invalid credentials.');
+    }
+    next();
+  });
+
   // Swagger Documentation Setup
   const config = new DocumentBuilder()
     .setTitle('Webin10 Platform API')
