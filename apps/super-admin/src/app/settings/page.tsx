@@ -737,6 +737,48 @@ export default function SystemSettingsPage() {
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Platform GSTIN (For Invoices):*
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.gstin ?? '10AAACW1234F1Z8'}
+                      onChange={(e) => handleFieldChange('gstin', e.target.value)}
+                      placeholder="10AAACW1234F1Z8"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 font-mono"
+                    />
+                    <span className="text-[11px] text-slate-400 mt-1 block">Official 15-digit GST identification number</span>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Registered State & Code:*
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.state ?? 'Bihar (10)'}
+                      onChange={(e) => handleFieldChange('state', e.target.value)}
+                      placeholder="Bihar (10)"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                    />
+                    <span className="text-[11px] text-slate-400 mt-1 block">State name and 2-digit GST state code</span>
+                  </div>
+
+                  <div className="md:col-span-2">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Company Tagline / Subtitle:*
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.tagline ?? 'Cloud Enterprise Software Solutions'}
+                      onChange={(e) => handleFieldChange('tagline', e.target.value)}
+                      placeholder="Cloud Enterprise Software Solutions"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                    />
+                    <span className="text-[11px] text-slate-400 mt-1 block">Printed directly below brand name on GST tax invoices</span>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Default Language:
                     </label>
                     <select

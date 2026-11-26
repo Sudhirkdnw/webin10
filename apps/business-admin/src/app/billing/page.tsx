@@ -88,6 +88,16 @@ interface InvoiceRecord {
   tenantName: string;
   tenantGstin: string;
   tenantAddress: string;
+  company?: {
+    name: string;
+    tagline: string;
+    address: string;
+    phone: string;
+    email: string;
+    gstin: string;
+    state: string;
+    logoUrl?: string | null;
+  };
 }
 
 export default function BillingPage() {
@@ -1060,20 +1070,32 @@ export default function BillingPage() {
                 {/* Invoice Top: Brand + Metadata */}
                 <div className="flex justify-between items-start border-b border-slate-200 pb-6">
                   <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-black text-base shadow-sm">
-                        W
-                      </div>
+                    <div className="flex items-center gap-2.5 mb-2">
+                      {viewInvoice.company?.logoUrl ? (
+                        <img
+                          src={viewInvoice.company.logoUrl}
+                          alt={viewInvoice.company.name || 'Webin10'}
+                          className="h-8 w-auto max-w-[120px] object-contain rounded"
+                        />
+                      ) : (
+                        <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-black text-base shadow-sm">
+                          {(viewInvoice.company?.name || 'W').charAt(0)}
+                        </div>
+                      )}
                       <span className="text-xl font-extrabold text-slate-900 tracking-tight">
-                        Webin10 Platform Ltd.
+                        {viewInvoice.company?.name || 'Webin10'}
                       </span>
                     </div>
-                    <p className="text-slate-500">Cloud Enterprise Software Solutions</p>
-                    <p className="text-slate-500">Cyber City, DLF Phase II, Gurugram, HR - 122002</p>
-                    <p className="text-slate-500 font-mono mt-1">
-                      GSTIN: <strong>06AAACW1234F1Z8</strong>
+                    <p className="text-slate-500">
+                      {viewInvoice.company?.tagline || 'Cloud Enterprise Software Solutions'}
                     </p>
-                    <p className="text-slate-500">State: Haryana (06)</p>
+                    <p className="text-slate-500">
+                      {viewInvoice.company?.address || 'Narkatiaganj, West Champaran, Bihar, 845455'}
+                    </p>
+                    <p className="text-slate-500 font-mono mt-1">
+                      GSTIN: <strong>{viewInvoice.company?.gstin || '10AAACW1234F1Z8'}</strong>
+                    </p>
+                    <p className="text-slate-500">State: {viewInvoice.company?.state || 'Bihar (10)'}</p>
                   </div>
 
                   <div className="text-right">
@@ -1197,7 +1219,9 @@ export default function BillingPage() {
                     <div className="inline-block p-2 border border-dashed border-emerald-500 rounded-lg bg-emerald-50 text-[10px] text-emerald-800 font-bold">
                       ✓ Digitally Certified & Verified
                     </div>
-                    <p className="text-[11px] font-bold text-slate-900 mt-2">For Webin10 Platform Ltd.</p>
+                    <p className="text-[11px] font-bold text-slate-900 mt-2">
+                      For {viewInvoice.company?.name || 'Webin10'}
+                    </p>
                     <p className="text-[10px] text-slate-400">Authorized Signatory</p>
                   </div>
                 </div>

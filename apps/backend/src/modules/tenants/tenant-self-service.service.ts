@@ -477,12 +477,38 @@ export class TenantSelfService {
       });
     }
 
+    const [generalSetting, themeSetting, paymentSetting] = await Promise.all([
+      this.prisma.systemSetting.findFirst({ where: { OR: [{ key: 'general_settings' }, { group: 'general' }] } }),
+      this.prisma.systemSetting.findFirst({ where: { OR: [{ key: 'theme_settings' }, { group: 'theme' }] } }),
+      this.prisma.systemSetting.findFirst({ where: { OR: [{ key: 'payment_settings' }, { group: 'payment' }] } }),
+    ]);
+
+    const generalVal = (generalSetting?.value as any) || {};
+    const themeVal = (themeSetting?.value as any) || {};
+    const paymentVal = (paymentSetting?.value as any) || {};
+
+    const company = {
+      name: generalVal.appName || 'Webin10',
+      tagline: generalVal.tagline || 'Cloud Enterprise Software Solutions',
+      address: generalVal.address || 'Narkatiaganj, West Champaran, Bihar, 845455',
+      phone: generalVal.phone || '+91 7070799200',
+      email: generalVal.email || 'webin10.in@gmail.com',
+      gstin: generalVal.gstin || paymentVal.gstin || '10AAACW1234F1Z8',
+      state: generalVal.state || 'Bihar (10)',
+      logoUrl: themeVal.logoUrl || null,
+    };
+
+    const enrichedInvoice = upgradeResult.invoice ? {
+      ...upgradeResult.invoice,
+      company,
+    } : null;
+
     return {
       success: true,
       message: `Payment of ₹${upgradeResult.invoice?.amountTotal} verified successfully via ${paymentMethod}! Plan is now active.`,
       paymentId: paymentReference,
       subscription: upgradeResult.subscription,
-      invoice: upgradeResult.invoice,
+      invoice: enrichedInvoice,
     };
   }
 
@@ -494,6 +520,27 @@ export class TenantSelfService {
       where: { tenantId },
       orderBy: { createdAt: 'desc' },
     });
+
+    const [generalSetting, themeSetting, paymentSetting] = await Promise.all([
+      this.prisma.systemSetting.findFirst({ where: { OR: [{ key: 'general_settings' }, { group: 'general' }] } }),
+      this.prisma.systemSetting.findFirst({ where: { OR: [{ key: 'theme_settings' }, { group: 'theme' }] } }),
+      this.prisma.systemSetting.findFirst({ where: { OR: [{ key: 'payment_settings' }, { group: 'payment' }] } }),
+    ]);
+
+    const generalVal = (generalSetting?.value as any) || {};
+    const themeVal = (themeSetting?.value as any) || {};
+    const paymentVal = (paymentSetting?.value as any) || {};
+
+    const company = {
+      name: generalVal.appName || 'Webin10',
+      tagline: generalVal.tagline || 'Cloud Enterprise Software Solutions',
+      address: generalVal.address || 'Narkatiaganj, West Champaran, Bihar, 845455',
+      phone: generalVal.phone || '+91 7070799200',
+      email: generalVal.email || 'webin10.in@gmail.com',
+      gstin: generalVal.gstin || paymentVal.gstin || '10AAACW1234F1Z8',
+      state: generalVal.state || 'Bihar (10)',
+      logoUrl: themeVal.logoUrl || null,
+    };
 
     return invoices.map((inv) => ({
       id: inv.id,
@@ -511,7 +558,9 @@ export class TenantSelfService {
       paymentMethod: inv.paymentMethod,
       customerName: inv.customerName,
       customerGstin: inv.customerGstin,
+      customerAddress: inv.customerAddress,
       createdAt: inv.createdAt,
+      company,
     }));
   }
 
