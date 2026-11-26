@@ -65,11 +65,6 @@ export default function BusinessLoginPage() {
     }
   };
 
-  const handleQuickFillDemo = () => {
-    setIdentifier('vikram@spartanfit.com');
-    setPassword('Password@123');
-  };
-
   return (
     <div className="min-h-screen bg-slate-50 relative flex flex-col justify-between selection:bg-indigo-500 selection:text-white font-sans overflow-hidden">
       {/* Ambient background decoration */}
@@ -213,27 +208,6 @@ export default function BusinessLoginPage() {
               </button>
             </div>
           </form>
-
-          {/* Quick Demo Credentials */}
-          <div className="pt-3 border-t border-slate-100">
-            <div className="p-3.5 bg-slate-50/80 rounded-2xl border border-dashed border-slate-200 flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <span className="text-[10px] font-black uppercase text-indigo-600 block tracking-wider">
-                  Quick Demo Access
-                </span>
-                <span className="text-xs font-semibold text-slate-600 truncate block">
-                  vikram@spartanfit.com
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={handleQuickFillDemo}
-                className="px-3 py-1 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200/80 rounded-full text-[11px] font-bold transition-all shadow-2xs shrink-0 cursor-pointer"
-              >
-                Auto-Fill Demo
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Bottom Register Prompt */}
