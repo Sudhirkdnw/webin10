@@ -1,26 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="scroll-behavior: smooth;">
 
 <head>
-    <!-- Google Tag Manager -->
-    <script>
-        (function(w, d, s, l, i) {
-            w[l] = w[l] || [];
-            w[l].push({
-                'gtm.start': new Date().getTime(),
-                event: 'gtm.js'
-            });
-            var f = d.getElementsByTagName(s)[0],
-                j = d.createElement(s),
-                dl = l != 'dataLayer' ? '&l=' + l : '';
-            j.async = true;
-            j.src =
-                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-            f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-NBNN7QC3');
-    </script>
-    <!-- End Google Tag Manager -->
-
     <!-- ========== Meta Tags ========== -->
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -90,6 +71,25 @@
             padding-top: 110px !important;
             padding-bottom: 70px !important;
         }
+
+        html {
+            scroll-behavior: smooth !important;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Hardware acceleration for sticky navbar to prevent scroll jank */
+        nav.navbar.validnavs {
+            will-change: transform;
+            transform: translateZ(0);
+        }
+
+        .shape img, .banner-style-two-items {
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
     </style>
     <!-- ========== End Stylesheet ========== -->
 
@@ -97,12 +97,6 @@
 </head>
 
 <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NBNN7QC3"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-
     <!-- Start Preloader 
     ============================================= -->
     <div id="validthemes-loader"></div>
@@ -176,7 +170,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Start Banner
     =============================================-->
-    <div class="banner-style-two-area relative" style="background-image: url(assets/img/shape/8.png);">
+    <div id="home" class="banner-style-two-area relative" style="background-image: url(assets/img/shape/8.png);">
         <div class="shape">
             <img data-wow-delay="100ms" class="wow fadeInUp" src="assets/img/shape/10.png" alt="image not found">
             <img data-wow-delay="300ms" class="wow fadeInDown" src="assets/img/shape/9.png" alt="image not found">
@@ -211,7 +205,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Start Expertise
     =============================================-->
-    <div class="expertise-style-one-area default-padding bottom-less">
+    <div id="features" class="expertise-style-one-area default-padding bottom-less">
         <div class="container">
             <div class="row">
                 <div class="col-xl-6 col-lg-6 offset-xl-4 mx-auto">
@@ -284,7 +278,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Start About
     =============================================-->
-    <div class="about-style-two-area default-padding-bottom">
+    <div id="about" class="about-style-two-area default-padding-bottom">
         <div class="container">
             <div class="row align-center">
                 <div class="col-xl-6">
@@ -361,7 +355,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Start Services
     =============================================-->
-    <div class="service-style-two-area default-padding">
+    <div id="services" class="service-style-two-area default-padding">
         <div class="container">
             <div class="row">
                 <div class="col-xl-5 col-lg-7 offset-lg-3 mx-auto">
@@ -450,7 +444,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Start Why Choose Us
     ===============================================-->
-    <div class="why-choose-style-one-area text-light default-padding bg-cover" style="background-image: url(assets/img/shape/4.jpg);">
+    <div id="why-choose" class="why-choose-style-one-area text-light default-padding bg-cover" style="background-image: url(assets/img/shape/4.jpg);">
         <div class="container">
             <div class="row">
                 <div class="col-xl-6">
@@ -998,7 +992,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Start Testimonial
     ==============================================-->
-    <div class="testimonial-style-two-area default-padding relative">
+    <div id="testimonials" class="testimonial-style-two-area default-padding relative">
         <div class="shape">
             <img src="assets/img/shape/20.png" alt="image not found">
         </div>
@@ -1428,7 +1422,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <script src="assets/js/magnific-popup.min.js"></script>
     <script src="assets/js/count-to.js"></script>
     <script src="assets/js/wow.min.js"></script>
-    <script src="assets/js/YTPlayer.min.js"></script>
     <script src="assets/js/validnavs.js"></script>
     <script src="assets/js/gsap.js"></script>
     <script src="assets/js/ScrollTrigger.min.js"></script>

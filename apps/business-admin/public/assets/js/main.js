@@ -257,7 +257,7 @@ function _0x451e() {
                 'boxClass': _0x9fa17c[_0x214ac0(0x1ac)],
                 'animateClass': _0x9fa17c[_0x214ac0(0x1bd)],
                 'mobile': !![],
-                'live': !![]
+                'live': ![]
             });
             _0x484f2a[_0x214ac0(0x1c2)]();
         }

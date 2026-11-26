@@ -143,41 +143,7 @@
             // ------------------------------------------------------------------------------ //
             // Navbar Fixed
             // ------------------------------------------------------------------------------ //
-            if (getNav.hasClass("no-background")) {
-                $(window).on("scroll", function() {
-                    var scrollTop = $(window).scrollTop();
-                    if (scrollTop > 34) {
-                        $(".navbar-fixed").removeClass("no-background");
-                    } else {
-                        $(".navbar-fixed").addClass("no-background");
-                    }
-                });
-            }
-
-            if (getNav.hasClass("no-background navbar-sticked")) {
-                $(window).on("scroll", function() {
-                    var scrollTop = $(window).scrollTop();
-                    if (scrollTop > 200) {
-                        $(".navbar-fixed").removeClass("no-background");
-                    } else {
-                        $(".navbar-fixed").addClass("no-background");
-                    }
-                });
-            }
-
-            // ------------------------------------------------------------------------------ //
-            // Navbar Fixed
-            // ------------------------------------------------------------------------------ //
-            if (getNav.hasClass("navbar-transparent")) {
-                $(window).on("scroll", function() {
-                    var scrollTop = $(window).scrollTop();
-                    if (scrollTop > 34) {
-                        $(".navbar-fixed").removeClass("navbar-transparent");
-                    } else {
-                        $(".navbar-fixed").addClass("navbar-transparent");
-                    }
-                });
-            }
+            // Background state is handled cleanly by the RAF scroll listener below
 
             // ------------------------------------------------------------------------------ //
             // Button Cart
@@ -615,48 +581,64 @@
         $(".navbar-collapse").removeClass("bounceIn");
     });
 
-    // Sticky Header Js
-    $(window).on('scroll', function() {
-        var Width = $(document).width();
-        var scroll = $(window).scrollTop();
+    // High-Performance RAF-Throttled Sticky Header
+    var isTicking = false;
+    function updateStickyNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var width = window.innerWidth;
 
-        if ($("body").scrollTop() > 0 || $("html").scrollTop() > 0) {
-            if (Width > 1023) {
-                $(".navbar-sticky").addClass("sticked");
-            }
+        if (scrollY > 34) {
+            $(".navbar-fixed").removeClass("no-background navbar-transparent");
         } else {
-            $(".navbar-sticky").removeClass("sticked");
+            $(".navbar-fixed").addClass("no-background");
         }
 
-    });
-
-
-    $(window).on('scroll', function() {
-        var Width = $(document).width();
-        var scroll = $(window).scrollTop();
-
-        if ($("body").scrollTop() > 200 || $("html").scrollTop() > 200) {
-            if (Width > 1023) {
-                $(".navbar-sticked").addClass("sticked");
+        if (scrollY > 40) {
+            if (width > 1023) {
+                $(".navbar-sticky, .navbar-sticked").addClass("sticked");
             }
         } else {
-            $(".navbar-sticked").removeClass("sticked");
+            $(".navbar-sticky, .navbar-sticked").removeClass("sticked");
         }
+        isTicking = false;
+    }
 
-    });
+    window.addEventListener('scroll', function() {
+        if (!isTicking) {
+            window.requestAnimationFrame(updateStickyNav);
+            isTicking = true;
+        }
+    }, { passive: true });
 
+    // Initial check
+    updateStickyNav();
 
     /* ==================================================
-    # Smooth Scroll
+    # Smooth Scroll & Navigation Link Click Handler
     ===============================================*/
+    $(document).on('click', 'ul.nav > li > a[href^="#"], a.smooth-scroll', function(e) {
+        var targetHash = $(this).attr('href');
+        if (targetHash && targetHash.length > 1 && targetHash.startsWith('#')) {
+            var $target = $(targetHash);
+            if ($target.length) {
+                e.preventDefault();
+                var headerH = 75;
+                var targetOffset = $target.offset().top - headerH;
+                window.scrollTo({
+                    top: Math.max(0, targetOffset),
+                    behavior: 'smooth'
+                });
 
-    $('ul.nav>li>a').on('click', function(event) {
-        var $anchor = $(this);
-        var headerH = '75';
-        $('html, body').stop().animate({
-            scrollTop: $($anchor.attr('href')).offset().top - headerH + "px"
-        }, 50, 'easeInOutExpo');
-        event.preventDefault();
+                // Update active state
+                $('ul.nav > li').removeClass('active');
+                $(this).closest('li').addClass('active');
+
+                // Auto collapse mobile nav if open
+                if ($('.navbar-collapse').hasClass('in') || $('.navbar-collapse').hasClass('show')) {
+                    $('.navbar-toggle').trigger('click');
+                }
+            }
+        }
     });
 
 }(jQuery));
