@@ -218,7 +218,11 @@ export class WhatsAppService {
     const where: any = { tenantId };
 
     if (filter?.status && filter.status !== 'ALL') {
-      where.status = filter.status;
+      if (filter.status === 'FEE_DUE') {
+        where.pendingAmount = { gt: 0 };
+      } else {
+        where.status = filter.status;
+      }
     }
 
     if (filter?.search) {
@@ -234,6 +238,7 @@ export class WhatsAppService {
       orderBy: { joinedAt: 'desc' },
     });
 
+    const totalCount = await this.prisma.customer.count({ where: { tenantId } });
     const activeCount = await this.prisma.customer.count({ where: { tenantId, status: 'ACTIVE' } });
     const expiredCount = await this.prisma.customer.count({ where: { tenantId, status: 'EXPIRED' } });
     const leadsCount = await this.prisma.customer.count({ where: { tenantId, status: 'LEAD' } });
@@ -247,7 +252,7 @@ export class WhatsAppService {
     return {
       customers,
       counts: {
-        total: customers.length,
+        total: totalCount,
         active: activeCount,
         expired: expiredCount,
         leads: leadsCount,

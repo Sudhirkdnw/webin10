@@ -103,9 +103,20 @@ export class CloudinaryService {
     const config = await this.configure();
 
     if (!config.cloudName || !config.apiKey || !config.apiSecret) {
-      throw new BadRequestException(
-        'Cloudinary credentials are not configured. Please set them in Super Admin Settings > Media or environment variables.',
-      );
+      this.logger.warn('Cloudinary credentials are not configured. Returning data URI fallback.');
+      const base64Data = buffer.toString('base64');
+      const ext = filename ? filename.split('.').pop() || 'png' : 'png';
+      const mime = ext === 'svg' ? 'image/svg+xml' : `image/${ext}`;
+      const dataUri = `data:${mime};base64,${base64Data}`;
+      return {
+        secure_url: dataUri,
+        url: dataUri,
+        public_id: `fallback_${Date.now()}`,
+        width: 300,
+        height: 300,
+        format: ext,
+        bytes: buffer.length,
+      } as any;
     }
 
     const folder = `${config.folderPrefix || 'webin10'}/${folderName}`;
@@ -147,9 +158,16 @@ export class CloudinaryService {
     const config = await this.configure();
 
     if (!config.cloudName || !config.apiKey || !config.apiSecret) {
-      throw new BadRequestException(
-        'Cloudinary credentials are not configured. Please set them in Super Admin Settings > Media or environment variables.',
-      );
+      this.logger.warn('Cloudinary credentials are not configured. Returning original data URI.');
+      return {
+        secure_url: dataUri,
+        url: dataUri,
+        public_id: `fallback_${Date.now()}`,
+        width: 300,
+        height: 300,
+        format: 'png',
+        bytes: dataUri.length,
+      } as any;
     }
 
     const folder = `${config.folderPrefix || 'webin10'}/${folderName}`;
