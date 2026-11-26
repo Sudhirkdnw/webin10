@@ -48,25 +48,41 @@
     <link href="style.css" rel="stylesheet">
     <!-- Custom Overrides for Webin10 Nav & Hero -->
     <style>
-        nav.navbar.validnavs.navbar-fixed .signin-link,
-        nav.navbar.validnavs.navbar-fixed.sticked .signin-link {
-            color: #0f172a !important;
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            border-radius: 30px;
-            padding: 8px 20px !important;
-            display: inline-flex;
-            align-items: center;
-            font-weight: 700;
-            font-size: 14px;
-            transition: all 0.25s ease-in-out;
-            text-decoration: none;
-        }
-        nav.navbar.validnavs.navbar-fixed .signin-link:hover,
-        nav.navbar.validnavs.navbar-fixed.sticked .signin-link:hover {
+        nav.navbar.validnavs.navbar-fixed .attr-right .attr-nav li a.signin-link,
+        nav.navbar.validnavs.navbar-fixed.sticked .attr-right .attr-nav li a.signin-link,
+        nav.navbar.validnavs .attr-right .attr-nav li a.signin-link,
+        .navbar .signin-link,
+        a.signin-link {
             background: #0f172a !important;
             color: #ffffff !important;
-            border-color: #0f172a;
+            border: 1px solid #1e293b !important;
+            border-radius: 50px !important;
+            font-weight: 700 !important;
+            font-size: 14px !important;
+            padding: 9px 22px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28) !important;
+            transition: all 0.25s ease !important;
+            text-decoration: none !important;
+        }
+
+        nav.navbar.validnavs.navbar-fixed .attr-right .attr-nav li a.signin-link:hover,
+        nav.navbar.validnavs.navbar-fixed.sticked .attr-right .attr-nav li a.signin-link:hover,
+        a.signin-link:hover {
+            background: #1e293b !important;
+            color: #38bdf8 !important;
+            border-color: #38bdf8 !important;
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.2) !important;
+            transform: translateY(-1px);
+        }
+
+        nav.navbar.validnavs.navbar-fixed .attr-right .attr-nav li a.signin-link i,
+        nav.navbar.validnavs.navbar-fixed.sticked .attr-right .attr-nav li a.signin-link i,
+        .navbar .signin-link i,
+        a.signin-link i {
+            color: #38bdf8 !important;
         }
     </style>
     <!-- ========== End Stylesheet ========== -->
