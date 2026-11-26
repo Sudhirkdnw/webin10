@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { getApiBaseUrl } from '@/lib/api';
 import { useActiveTenant } from '@/lib/tenant';
+import { ImageUpload } from '@/components/image-upload';
 
 interface BusinessProfile {
   name: string;
@@ -394,6 +395,17 @@ export default function OnboardingPage() {
             </div>
 
             <form onSubmit={handleSaveStep1} className="space-y-6">
+              <div className="p-4 sm:p-5 bg-slate-50 border border-slate-200 rounded-2xl">
+                <ImageUpload
+                  value={profile.logoUrl}
+                  onChange={(url) => setProfile({ ...profile, logoUrl: url })}
+                  label="Official Brand / Business Logo"
+                  helperText="Upload transparent PNG or JPG for customer receipts, WhatsApp messages & desk standees"
+                  shape="square"
+                  folder="tenant-logos"
+                />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Business Name */}
                 <div className="space-y-1.5">

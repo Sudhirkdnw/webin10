@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { BusinessShell } from '@/components/business-shell';
+import { ImageUpload } from '@/components/image-upload';
 import {
   Users,
   UserPlus,
@@ -88,6 +89,7 @@ export default function CustomersPage() {
     parentName: '',
     parentPhone: '',
     joinedAt: new Date().toISOString().split('T')[0],
+    avatarUrl: '',
     notes: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -149,6 +151,7 @@ export default function CustomersPage() {
       parentName: meta.parentName || '',
       parentPhone: meta.parentPhone || '',
       joinedAt: student.joinedAt ? new Date(student.joinedAt).toISOString().split('T')[0] : '',
+      avatarUrl: student.avatarUrl || '',
       notes: student.notes || '',
     });
   };
@@ -171,6 +174,7 @@ export default function CustomersPage() {
         email: editFormData.email,
         status: editFormData.status,
         membershipPlan: editFormData.batchName,
+        avatarUrl: editFormData.avatarUrl || null,
         pendingAmount,
         joinedAt: editFormData.joinedAt ? new Date(editFormData.joinedAt).toISOString() : undefined,
         notes: editFormData.notes,
@@ -270,6 +274,7 @@ export default function CustomersPage() {
         status: formData.status,
         customerType: 'COACHING_STUDENT',
         membershipPlan: formData.batchName,
+        avatarUrl: formData.avatarUrl || null,
         batchName: formData.batchName,
         batchTiming: formData.batchTiming,
         rollNo: formData.rollNo || `STU-${Math.floor(1000 + Math.random() * 9000)}`,
@@ -311,6 +316,7 @@ export default function CustomersPage() {
         parentName: '',
         parentPhone: '',
         joinedAt: new Date().toISOString().split('T')[0],
+        avatarUrl: '',
         notes: '',
       });
       loadCustomers();
@@ -498,10 +504,18 @@ export default function CustomersPage() {
                         {/* Student Name & Roll No */}
                         <td className="py-4 px-5">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-teal-500 text-white font-black flex items-center justify-center text-xs shadow-xs shrink-0">
-                              {c.firstName[0]}
-                              {c.lastName?.[0] || ''}
-                            </div>
+                            {c.avatarUrl ? (
+                              <img
+                                src={c.avatarUrl}
+                                alt={c.firstName}
+                                className="w-10 h-10 rounded-2xl object-cover border border-slate-200 shrink-0 shadow-xs"
+                              />
+                            ) : (
+                              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-teal-500 text-white font-black flex items-center justify-center text-xs shadow-xs shrink-0">
+                                {c.firstName[0]}
+                                {c.lastName?.[0] || ''}
+                              </div>
+                            )}
                             <div>
                               <div className="flex items-center gap-1.5">
                                 <p className="font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors">
@@ -680,10 +694,18 @@ export default function CustomersPage() {
                   <div className="space-y-6">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6 pr-8">
                       <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white font-black text-xl flex items-center justify-center shadow-md">
-                          {previewStudent.firstName[0]}
-                          {previewStudent.lastName?.[0] || ''}
-                        </div>
+                        {previewStudent.avatarUrl ? (
+                          <img
+                            src={previewStudent.avatarUrl}
+                            alt={previewStudent.firstName}
+                            className="w-16 h-16 rounded-2xl object-cover border-2 border-indigo-200 shadow-md shrink-0"
+                          />
+                        ) : (
+                          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white font-black text-xl flex items-center justify-center shadow-md shrink-0">
+                            {previewStudent.firstName[0]}
+                            {previewStudent.lastName?.[0] || ''}
+                          </div>
+                        )}
                         <div>
                           <div className="flex items-center gap-2">
                             <h2 className="text-2xl font-black text-slate-900">
@@ -962,6 +984,15 @@ export default function CustomersPage() {
 
               <form onSubmit={handleSaveEdit} className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
+                  <div className="col-span-2 pb-1">
+                    <ImageUpload
+                      value={editFormData.avatarUrl}
+                      onChange={(url) => setEditFormData({ ...editFormData, avatarUrl: url })}
+                      label="Student / Member Profile Photo"
+                      shape="circle"
+                      folder="customer-avatars"
+                    />
+                  </div>
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">First Name *</label>
                     <input
@@ -1254,6 +1285,15 @@ export default function CustomersPage() {
 
               <form onSubmit={handleAddCustomer} className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
+                  <div className="col-span-2 pb-1">
+                    <ImageUpload
+                      value={formData.avatarUrl}
+                      onChange={(url) => setFormData({ ...formData, avatarUrl: url })}
+                      label="Student / Member Profile Photo"
+                      shape="circle"
+                      folder="customer-avatars"
+                    />
+                  </div>
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">First Name *</label>
                     <input

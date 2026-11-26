@@ -1083,7 +1083,7 @@ export default function BillingPage() {
                         </div>
                       )}
                       <span className="text-xl font-extrabold text-slate-900 tracking-tight">
-                        {viewInvoice.company?.name || 'Webin10'}
+                        {(viewInvoice.company?.name || 'Webin10').replace(/\s*Platform\s+Ltd\.?/i, '').trim()}
                       </span>
                     </div>
                     <p className="text-slate-500">

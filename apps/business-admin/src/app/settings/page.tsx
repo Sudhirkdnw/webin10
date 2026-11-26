@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { BusinessShell } from '@/components/business-shell';
+import { ImageUpload } from '@/components/image-upload';
 import {
   Settings,
   Building2,
@@ -190,49 +191,15 @@ export default function BusinessSettingsPage() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-6">
-              {/* Logo Preview */}
-              <div className="shrink-0 text-center">
-                <div className="w-24 h-24 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center justify-center overflow-hidden shadow-inner relative group">
-                  {form.logoUrl ? (
-                    <img
-                      src={form.logoUrl}
-                      alt="Business Logo"
-                      className="w-full h-full object-contain p-1"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = 'https://placehold.co/100x100?text=No+Logo';
-                      }}
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white font-extrabold text-2xl">
-                      {form.name
-                        .split(' ')
-                        .filter(Boolean)
-                        .slice(0, 2)
-                        .map((w) => w[0]?.toUpperCase())
-                        .join('') || 'BZ'}
-                    </div>
-                  )}
-                </div>
-                <span className="text-[10px] text-slate-400 mt-1 block">Live Preview</span>
-              </div>
-
-              {/* Logo URL Input */}
-              <div className="flex-1 space-y-2 w-full">
-                <label className="text-xs font-bold text-slate-700">Logo Image URL</label>
-                <div className="relative">
-                  <input
-                    type="url"
-                    value={form.logoUrl}
-                    onChange={(e) => setForm({ ...form, logoUrl: e.target.value })}
-                    placeholder="https://example.com/logo.png"
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
-                  />
-                </div>
-                <p className="text-[11px] text-slate-400">
-                  Provide a direct PNG or JPG URL with transparent or white background (square or 4:3 aspect ratio recommended).
-                </p>
-              </div>
+            <div className="pt-2">
+              <ImageUpload
+                value={form.logoUrl}
+                onChange={(url) => setForm({ ...form, logoUrl: url })}
+                label="Brand Logo Upload"
+                helperText="Upload transparent PNG or JPG for receipts, invoices & WhatsApp (max 5MB)"
+                shape="square"
+                folder="tenant-logos"
+              />
             </div>
           </div>
 

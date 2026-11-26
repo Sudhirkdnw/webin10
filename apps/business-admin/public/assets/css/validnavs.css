@@ -746,22 +746,23 @@ body {
     position: fixed;
     overflow-y: auto;
     top: 0;
-    right: -500px;
+    right: 0;
     width: 500px;
-    padding: 50px;
+    max-width: 90vw;
+    padding: 50px 30px;
     padding-top: 0;
-    height: 0;
     display: block;
     background-color: var(--white);
-    -webkit-transition: all 0.3s ease-in-out;
-    -moz-transition: all 0.3s ease-in-out;
-    -o-transition: all 0.3s ease-in-out;
-    -ms-transition: all 0.3s ease-in-out;
-    transition: all 0.3s ease-in-out;
-    z-index: 9;
-    box-shadow: 0 15px 40px -5px rgba(0, 0, 0, 0.1);
+    transform: translate3d(105%, 0, 0);
+    will-change: transform;
+    -webkit-transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 99999;
+    box-shadow: -10px 0 35px rgba(0, 0, 0, 0.12);
     overflow-x: hidden;
     height: 100%;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
 }
 
 .bg-dark .side {
@@ -790,7 +791,7 @@ body {
 }
 
 .side.on {
-    right: -16px;
+    transform: translate3d(0, 0, 0);
 }
 
 body.on-side nav.navbar::after {
@@ -3115,19 +3116,22 @@ nav.navbar.validnavs .navbar-collapse.collapse.collapse-mobile.show {
 
 nav.navbar.validnavs.mobile-sidenav .navbar-collapse.collapse.collapse-mobile {
     position: fixed;
-    left: -485px;
+    left: 0;
     top: 0;
     width: 400px;
+    max-width: 85vw;
     padding: 30px;
-    animation: fadeLeft;
     height: 100%;
     min-height: 100vh;
     background: var(--white) none repeat scroll 0 0;
-    overflow-y: scroll;
-    -webkit-transition: all 1s cubic-bezier(0.785, 0.135, 0.15, 0.86);
-    -moz-transition: all 1s cubic-bezier(0.785, 0.135, 0.15, 0.86);
-    transition: all 1s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    overflow-y: auto;
+    transform: translate3d(-105%, 0, 0);
+    will-change: transform;
+    -webkit-transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 9999;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
 }
 
 .bg-dark nav.navbar.validnavs.mobile-sidenav .navbar-collapse.collapse.collapse-mobile {
@@ -3151,7 +3155,7 @@ nav.navbar.validnavs.mobile-sidenav .navbar-collapse.collapse.collapse-mobile ul
 }
 
 nav.navbar.validnavs.mobile-sidenav .navbar-collapse.collapse.collapse-mobile.show {
-    left: 0;
+    transform: translate3d(0, 0, 0);
 }
 
 .overlay-screen.opened {

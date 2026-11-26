@@ -24,8 +24,6 @@ const ALLOWED_MIME_TYPES = [
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 
 @ApiTags('Media & File Uploads (Cloudinary)')
-@ApiBearerAuth()
-@UseGuards(JwtPlatformGuard)
 @Controller('uploads')
 export class UploadsController {
   constructor(private readonly cloudinaryService: CloudinaryService) {}

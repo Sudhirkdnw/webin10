@@ -293,7 +293,7 @@ interface NavGroup {
           </div>
 
           {/* Grouped Navigation Links */}
-          <nav className="flex-1 px-3 py-2 space-y-4 overflow-y-auto scrollbar-thin">
+          <nav className="flex-1 px-3 py-2 space-y-4 sidebar-scroll overscroll-contain">
             {navGroups.map((group) => {
               if (group.items.length === 0) return null;
 
@@ -434,46 +434,109 @@ interface NavGroup {
             </div>
           </header>
 
-          {/* Mobile Navigation Drawer */}
-          {mobileMenuOpen && (
-            <div className="lg:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-4 shadow-xl">
-              {navGroups.map((group) => (
-                <div key={group.title} className="space-y-1">
-                  <p className="text-[10px] font-black uppercase text-slate-400 px-2">{group.title}</p>
-                  {group.items.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold ${
-                        pathname === item.href
-                          ? 'bg-[#0f172a] text-white'
-                          : 'text-slate-700 hover:bg-slate-100'
-                      }`}
-                    >
-                      <span>{item.name}</span>
-                      {item.badge && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold">
-                          {item.badge}
-                        </span>
-                      )}
-                    </Link>
-                  ))}
-                </div>
-              ))}
+          {/* Mobile Backdrop Overlay */}
+          <div
+            className={`fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs transition-opacity duration-300 lg:hidden ${
+              mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+            }`}
+            onClick={() => setMobileMenuOpen(false)}
+          />
 
-              <div className="pt-2 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="w-full flex items-center justify-center gap-2 px-3 py-2 text-rose-600 hover:bg-rose-50 rounded-xl text-xs font-bold transition-all"
-                >
-                  <LogOut className="w-4 h-4" />
-                  <span>Log Out of Workspace</span>
-                </button>
-              </div>
+          {/* Mobile Slide-Over Sidebar Drawer */}
+          <aside
+            className={`fixed inset-y-0 left-0 z-50 w-72 bg-white shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out lg:hidden ${
+              mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+            }`}
+          >
+            {/* Header with Close Button */}
+            <div className="h-16 flex items-center justify-between px-5 border-b border-slate-100 bg-white shrink-0">
+              <Link
+                href="/dashboard"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2.5 min-w-0"
+              >
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-sm">
+                  W
+                </div>
+                <div className="min-w-0">
+                  <span className="font-extrabold text-slate-900 tracking-tight text-sm block leading-tight truncate">
+                    {tenantName || 'Webin10'}
+                  </span>
+                  <span className="text-[10px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>{categoryName || 'Business OS'}</span>
+                  </span>
+                </div>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
-          )}
+
+            {/* Navigation Links inside Drawer */}
+            <nav className="flex-1 px-3 py-3 space-y-4 sidebar-scroll overscroll-contain">
+              {navGroups.map((group) => {
+                if (group.items.length === 0) return null;
+                return (
+                  <div key={group.title} className="space-y-1">
+                    <p className="px-3 text-[10px] font-black tracking-wider text-slate-400 uppercase mb-1">
+                      {group.title}
+                    </p>
+                    {group.items.map((item) => {
+                      const isActive = pathname === item.href;
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.name}
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all duration-150 ${
+                            isActive
+                              ? 'bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white shadow-md font-bold border-l-[3px] border-cyan-400 pl-2.5'
+                              : item.highlight
+                              ? 'text-indigo-700 hover:bg-indigo-50 font-semibold'
+                              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-cyan-400' : 'text-slate-400'}`} />
+                            <span className="truncate">{item.name}</span>
+                          </div>
+                          {item.badge && (
+                            <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700">
+                              {item.badge}
+                            </span>
+                          )}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </nav>
+
+            {/* Drawer Footer with Logout */}
+            <div className="p-3 border-t border-slate-100 bg-slate-50/60 flex items-center justify-between shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-8 h-8 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs">
+                  {initials}
+                </div>
+                <span className="text-xs font-bold text-slate-800 truncate">{tenantName}</span>
+              </div>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all"
+                title="Log out"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          </aside>
 
           {/* Platform-Wide Announcement Banner */}
           <AnnouncementBanner tenantId={tenantId} />
