@@ -46,6 +46,29 @@
     <link href="assets/css/unit-test.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
     <link href="style.css" rel="stylesheet">
+    <!-- Custom Overrides for Webin10 Nav & Hero -->
+    <style>
+        nav.navbar.validnavs.navbar-fixed .signin-link,
+        nav.navbar.validnavs.navbar-fixed.sticked .signin-link {
+            color: #0f172a !important;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 30px;
+            padding: 8px 20px !important;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.25s ease-in-out;
+            text-decoration: none;
+        }
+        nav.navbar.validnavs.navbar-fixed .signin-link:hover,
+        nav.navbar.validnavs.navbar-fixed.sticked .signin-link:hover {
+            background: #0f172a !important;
+            color: #ffffff !important;
+            border-color: #0f172a;
+        }
+    </style>
     <!-- ========== End Stylesheet ========== -->
 
 
@@ -108,7 +131,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <div class="attr-nav flex align-items-center">
                         <ul class="d-flex align-items-center gap-2 mb-0">
                             <li class="d-none d-md-inline-block me-3">
-                                <a href="/login" class="text-dark fw-bold text-decoration-none" style="font-size: 14px; color: #0f172a;"><i class="fas fa-user-lock me-1"></i> Sign In</a>
+                                <a href="/login" class="signin-link"><i class="fas fa-user-lock me-1"></i> Sign In</a>
                             </li>
                             <li class="button">
                                 <a href="/register" class="btn btn-style-one circle"><i class="fas fa-bolt me-1"></i> Start Free Trial</a>
@@ -139,21 +162,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="container">
             <div class="row">
                 <div class="col-xl-7 col-lg-9 mx-auto">
-                    <div class="banner-style-two-items">
-                        <h1 class="wow fadeInUp">Run Your Business</h1>
+                    <div class="banner-style-two-items text-center">
+                        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3 wow fadeInUp" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); font-size: 13px; font-weight: 700; color: #059669;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; box-shadow: 0 0 10px #10b981;"></span>
+                            <span>India's #1 Cloud Business OS for Gyms & Academies &bull; ⭐ 4.9/5 Rating (500+ Clubs)</span>
+                        </div>
+                        <h1 class="wow fadeInUp" style="line-height: 1.15;">Run Your Gym & Academy</h1>
                         <div class="gradient-text wow fadeInUp" data-wow-delay="300ms">
-                            On Autopilot
+                            On 100% Autopilot
                             <div class="thumb"><img src="assets/img/shape/11.png" alt="image not found"></div>
                         </div>
                         <div class="content wow fadeInUp" data-wow-delay="600ms">
-                            <h2>Webin10 Business OS</h2>
-                            <p>
-                                The ultimate cloud platform for Indian fitness clubs, gyms, yoga studios and coaching academies. Automate fee renewals, GST invoices and QR attendance.
+                            <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Webin10 Business OS</h2>
+                            <p style="font-size: 16px; line-height: 1.6; color: #64748b; max-width: 620px; margin: 0 auto 25px;">
+                                Eliminate spreadsheets and manual follow-ups. Automate customer CRM, WhatsApp renewal reminders, Indian GST tax invoices, and QR attendance with Webin10 OS.
                             </p>
-                            <form action="#">
-                                <input class="form-control" type="text" name="name" placeholder="Enter your gym or business name...">
-                                <a href="/register" class="btn btn-style-one circle">START FREE TRIAL</a>
+                            <form action="/register" method="GET" class="d-flex flex-column flex-sm-row gap-2 justify-content-center align-items-center mx-auto" style="max-width: 580px;">
+                                <input class="form-control" type="text" name="name" placeholder="Enter your gym or business name..." required style="height: 54px; border-radius: 30px; padding: 0 24px; font-size: 15px; border: 2px solid #e2e8f0;">
+                                <button type="submit" class="btn btn-style-one circle text-nowrap" style="height: 54px; padding: 0 28px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                                    <i class="fas fa-bolt"></i> Start Free Trial &rarr;
+                                </button>
                             </form>
+                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 gap-md-4 mt-3 text-muted" style="font-size: 12px; font-weight: 600;">
+                                <span><i class="fas fa-check-circle text-success me-1"></i> 14-Day Free Trial</span>
+                                <span><i class="fas fa-check-circle text-success me-1"></i> No Credit Card Required</span>
+                                <span><i class="fas fa-check-circle text-success me-1"></i> 2-Minute Quick Setup</span>
+                                <span><i class="fas fa-check-circle text-success me-1"></i> Official WhatsApp API</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -199,7 +234,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <div class="info">
                             <h2>100% GST Invoices</h2>
                             <p>
-                                Send 3-day prior fee reminders, welcome kits, invoice receipts, and class schedules directly to member phones.
+                                SAC 998314 compliant tax invoices with CGST & SGST breakdown, discount promo coupons, and 1-click PDF downloads.
                             </p>
                         </div>
                     </div>
@@ -212,7 +247,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <div class="info">
                             <h2>QR & Biometrics</h2>
                             <p>
-                                Send 3-day prior fee reminders, welcome kits, invoice receipts, and class schedules directly to member phones.
+                                Instant real-time attendance logging, multi-branch check-in, and automated absent notifications for members.
                             </p>
                         </div>
                     </div>
@@ -220,12 +255,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="col-xl-3 col-lg-6 col-md-6 expertise-style-one-item mb-30">
                     <div class="item wow fadeInUp" data-wow-delay="700ms">
                         <div class="icon">
-                            <h1>98%</h1>
+                            <h1>99%</h1>
                         </div>
                         <div class="info">
                             <h2>Zero Churn CRM</h2>
                             <p>
-                                Send 3-day prior fee reminders, welcome kits, invoice receipts, and class schedules directly to member phones.
+                                Spot drop-out risk before it happens and re-engage members with 1-click targeted renewal broadcasts.
                             </p>
                         </div>
                     </div>
