@@ -143,17 +143,17 @@ export default function BusinessDashboard() {
 
             <Link
               href="/whatsapp"
-              className="px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs"
+              className="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-full text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm shadow-emerald-600/20 active:scale-95"
             >
-              <Send className="w-3.5 h-3.5 text-emerald-600" />
+              <Send className="w-3.5 h-3.5" />
               <span>WhatsApp Blast</span>
             </Link>
 
             <Link
               href="/customers"
-              className="px-4 py-2 bg-[#0f172a] hover:bg-slate-800 text-white rounded-full text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm"
+              className="px-4 py-2 bg-[#0f172a] hover:bg-slate-800 text-white rounded-full text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm active:scale-95 border border-slate-700/50"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-3.5 h-3.5 text-cyan-400" />
               <span>+ Add Customer</span>
             </Link>
           </div>
@@ -162,10 +162,10 @@ export default function BusinessDashboard() {
         {/* 4 Clean High-Impact Metric Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {/* 1. Active Members */}
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs card-hover-lift">
+          <div className="bg-white border border-slate-200/80 border-t-2 border-t-emerald-500 rounded-2xl p-5 shadow-xs card-hover-lift">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">Active Members</span>
-              <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-500/20 flex items-center justify-center">
                 <Users className="w-4 h-4" />
               </div>
             </div>
@@ -177,10 +177,10 @@ export default function BusinessDashboard() {
           </div>
 
           {/* 2. Overdue / Due Fees */}
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs card-hover-lift">
+          <div className="bg-white border border-slate-200/80 border-t-2 border-t-rose-500 rounded-2xl p-5 shadow-xs card-hover-lift">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">Overdue Fees</span>
-              <div className="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 ring-1 ring-rose-500/20 flex items-center justify-center">
                 <AlertCircle className="w-4 h-4" />
               </div>
             </div>
@@ -194,10 +194,10 @@ export default function BusinessDashboard() {
           </div>
 
           {/* 3. WhatsApp Automations */}
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs card-hover-lift">
+          <div className="bg-white border border-slate-200/80 border-t-2 border-t-indigo-600 rounded-2xl p-5 shadow-xs card-hover-lift">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">WhatsApp Hub</span>
-              <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-500/20 flex items-center justify-center">
                 <MessageSquare className="w-4 h-4" />
               </div>
             </div>
@@ -212,10 +212,10 @@ export default function BusinessDashboard() {
           </div>
 
           {/* 4. GST Paid Revenue */}
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs card-hover-lift">
+          <div className="bg-white border border-slate-200/80 border-t-2 border-t-cyan-500 rounded-2xl p-5 shadow-xs card-hover-lift">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">Revenue (Paid)</span>
-              <div className="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-cyan-50 text-cyan-600 ring-1 ring-cyan-500/20 flex items-center justify-center">
                 <CreditCard className="w-4 h-4" />
               </div>
             </div>
@@ -224,7 +224,7 @@ export default function BusinessDashboard() {
             </p>
             <div className="mt-2 flex items-center justify-between text-[11px]">
               <span className="text-slate-500 font-medium">GST Invoices</span>
-              <span className="font-bold text-teal-700">100% Compliant</span>
+              <span className="font-bold text-cyan-700">100% Compliant</span>
             </div>
           </div>
         </div>
