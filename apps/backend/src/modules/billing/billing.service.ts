@@ -238,17 +238,29 @@ export class BillingService {
       throw new NotFoundException(`Invoice with ID '${id}' not found`);
     }
 
-    // Company (Seller) Details
+    // Company (Seller) Details dynamically from systemSetting
+    const [generalSetting, themeSetting, paymentSetting] = await Promise.all([
+      this.prisma.systemSetting.findFirst({ where: { OR: [{ key: 'general_settings' }, { group: 'general' }] } }),
+      this.prisma.systemSetting.findFirst({ where: { OR: [{ key: 'theme_settings' }, { group: 'theme' }] } }),
+      this.prisma.systemSetting.findFirst({ where: { OR: [{ key: 'payment_settings' }, { group: 'payment' }] } }),
+    ]);
+
+    const generalVal = (generalSetting?.value as any) || {};
+    const themeVal = (themeSetting?.value as any) || {};
+    const paymentVal = (paymentSetting?.value as any) || {};
+
     const sellerInfo = {
-      legalName: 'Webin10 Technologies India Pvt Ltd',
-      tradeName: 'Webin10 SaaS Platform',
-      gstin: '07AAAAW1010A1Z5',
-      pan: 'AAAAW1010A',
-      sacCode: '998313', // Information Technology & SaaS Software
-      address: 'Plot 42, Cyber City Tech Hub, Gurugram, Haryana - 122002',
-      email: 'billing@webin10.com',
-      supportPhone: '+91 70796 83967',
-      website: 'https://webin10.com',
+      legalName: generalVal.appName || 'Webin10',
+      tradeName: generalVal.appName || 'Webin10',
+      gstin: generalVal.gstin || paymentVal.gstin || '10AAACW1234F1Z8',
+      pan: generalVal.pan || 'AAAAW1010A',
+      sacCode: '998314', // Information Technology & SaaS Software
+      address: generalVal.address || 'Narkatiaganj, West Champaran, Bihar, 845455',
+      state: generalVal.state || 'Bihar (10)',
+      email: generalVal.email || 'webin10.in@gmail.com',
+      supportPhone: generalVal.phone || '+91 7070799200',
+      website: generalVal.website || 'https://webin10.in',
+      logoUrl: themeVal.logoUrl || null,
     };
 
     return {
