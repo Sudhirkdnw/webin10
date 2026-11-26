@@ -48,7 +48,7 @@ interface BusinessShellProps {
 export function BusinessShell({ children }: BusinessShellProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { tenantId, tenantName, isImpersonating, isReady, exitImpersonation } = useActiveTenant();
+  const { tenantId, tenantName, logoUrl, isImpersonating, isReady, exitImpersonation } = useActiveTenant();
   const { activeKeys, crmLabel, categoryName } = useTenantModules(tenantId);
   const [subInfo, setSubInfo] = useState<{ planName: string; status: string; daysRemaining: number } | null>(null);
 
@@ -252,9 +252,17 @@ interface NavGroup {
           {/* Brand Header */}
           <div className="h-16 flex items-center justify-between px-5 border-b border-slate-100 bg-white">
             <Link href="/dashboard" className="flex items-center gap-2.5 min-w-0 group">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-md shadow-emerald-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                W
-              </div>
+              {logoUrl ? (
+                <img
+                  src={logoUrl}
+                  alt={tenantName || 'Brand Logo'}
+                  className="w-9 h-9 rounded-xl object-contain bg-white border border-slate-200/80 shadow-xs shrink-0 group-hover:scale-105 transition-transform p-0.5"
+                />
+              ) : (
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-md shadow-emerald-500/20 shrink-0 group-hover:scale-105 transition-transform">
+                  {(tenantName || 'W').charAt(0).toUpperCase()}
+                </div>
+              )}
               <div className="min-w-0">
                 <span className="font-extrabold text-slate-900 tracking-tight text-sm block leading-tight truncate">
                   {tenantName || 'Webin10'}
@@ -356,9 +364,17 @@ interface NavGroup {
           <div className="p-3 border-t border-slate-100 bg-slate-50/60">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-full bg-[#0f172a] text-white font-bold flex items-center justify-center text-xs shrink-0 shadow-2xs">
-                  {initials}
-                </div>
+                {logoUrl ? (
+                  <img
+                    src={logoUrl}
+                    alt={tenantName || 'Profile'}
+                    className="w-8 h-8 rounded-full object-cover bg-white border border-slate-200 shadow-2xs shrink-0"
+                  />
+                ) : (
+                  <div className="w-8 h-8 rounded-full bg-[#0f172a] text-white font-bold flex items-center justify-center text-xs shrink-0 shadow-2xs">
+                    {initials}
+                  </div>
+                )}
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-bold text-slate-900 truncate">{tenantName}</p>
                   <p className="text-[10px] text-slate-500 truncate">
@@ -418,9 +434,17 @@ interface NavGroup {
               <div className="h-4 w-px bg-slate-200"></div>
 
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-violet-600 text-white text-xs font-bold flex items-center justify-center shadow-xs">
-                  {initials}
-                </div>
+                {logoUrl ? (
+                  <img
+                    src={logoUrl}
+                    alt={tenantName || 'Account Avatar'}
+                    className="w-8 h-8 rounded-full object-cover bg-white border border-slate-200 shadow-xs shrink-0"
+                  />
+                ) : (
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-violet-600 text-white text-xs font-bold flex items-center justify-center shadow-xs">
+                    {initials}
+                  </div>
+                )}
                 <button
                   type="button"
                   onClick={handleLogout}
@@ -455,9 +479,17 @@ interface NavGroup {
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2.5 min-w-0"
               >
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-sm">
-                  W
-                </div>
+                {logoUrl ? (
+                  <img
+                    src={logoUrl}
+                    alt={tenantName || 'Brand Logo'}
+                    className="w-9 h-9 rounded-xl object-contain bg-white border border-slate-200 shadow-xs shrink-0 p-0.5"
+                  />
+                ) : (
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-sm">
+                    {(tenantName || 'W').charAt(0).toUpperCase()}
+                  </div>
+                )}
                 <div className="min-w-0">
                   <span className="font-extrabold text-slate-900 tracking-tight text-sm block leading-tight truncate">
                     {tenantName || 'Webin10'}

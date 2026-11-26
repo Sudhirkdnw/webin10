@@ -398,7 +398,13 @@ export default function OnboardingPage() {
               <div className="p-4 sm:p-5 bg-slate-50 border border-slate-200 rounded-2xl">
                 <ImageUpload
                   value={profile.logoUrl}
-                  onChange={(url) => setProfile({ ...profile, logoUrl: url })}
+                  onChange={(url) => {
+                    setProfile({ ...profile, logoUrl: url });
+                    if (typeof window !== 'undefined') {
+                      localStorage.setItem('webin10_active_tenant_logo', url);
+                      window.dispatchEvent(new CustomEvent('webin10_tenant_logo_updated', { detail: { logoUrl: url } }));
+                    }
+                  }}
                   label="Official Brand / Business Logo"
                   helperText="Upload transparent PNG or JPG for customer receipts, WhatsApp messages & desk standees"
                   shape="square"

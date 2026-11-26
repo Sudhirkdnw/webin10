@@ -121,6 +121,10 @@ export default function BusinessSettingsPage() {
         if (form.name.trim()) {
           localStorage.setItem('webin10_active_tenant_name', form.name.trim());
         }
+        if (form.logoUrl.trim()) {
+          localStorage.setItem('webin10_active_tenant_logo', form.logoUrl.trim());
+          window.dispatchEvent(new CustomEvent('webin10_tenant_logo_updated', { detail: { logoUrl: form.logoUrl.trim() } }));
+        }
       } else {
         setErrorMsg(json.error?.message || 'Failed to update profile settings.');
       }
@@ -194,7 +198,13 @@ export default function BusinessSettingsPage() {
             <div className="pt-2">
               <ImageUpload
                 value={form.logoUrl}
-                onChange={(url) => setForm({ ...form, logoUrl: url })}
+                onChange={(url) => {
+                  setForm({ ...form, logoUrl: url });
+                  if (typeof window !== 'undefined') {
+                    localStorage.setItem('webin10_active_tenant_logo', url);
+                    window.dispatchEvent(new CustomEvent('webin10_tenant_logo_updated', { detail: { logoUrl: url } }));
+                  }
+                }}
                 label="Brand Logo Upload"
                 helperText="Upload transparent PNG or JPG for receipts, invoices & WhatsApp (max 5MB)"
                 shape="square"
