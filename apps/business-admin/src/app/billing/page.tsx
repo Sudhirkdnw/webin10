@@ -1090,12 +1090,12 @@ export default function BillingPage() {
                       {viewInvoice.company?.tagline || 'Cloud Enterprise Software Solutions'}
                     </p>
                     <p className="text-slate-500">
-                      {viewInvoice.company?.address || 'Narkatiaganj, West Champaran, Bihar, 845455'}
+                      {viewInvoice.company?.address || 'Greater Noida West, 201009'}
                     </p>
                     <p className="text-slate-500 font-mono mt-1">
                       GSTIN: <strong>{viewInvoice.company?.gstin || '10AAACW1234F1Z8'}</strong>
                     </p>
-                    <p className="text-slate-500">State: {viewInvoice.company?.state || 'Bihar (10)'}</p>
+                    <p className="text-slate-500">State: {viewInvoice.company?.state || 'UTTAR PRADESH (35)'}</p>
                   </div>
 
                   <div className="text-right">

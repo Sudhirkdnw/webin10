@@ -109,31 +109,32 @@ export default function BusinessDashboard() {
     <BusinessShell>
       <div className="space-y-6">
         {/* Welcome Banner */}
-        <div className="bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+        <div className="bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-indigo-900/40 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-indigo-500/10 via-purple-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-emerald-200 text-xs font-bold mb-3 border border-white/10">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
-              <span>Smart Business Operating System Active</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md text-emerald-300 text-xs font-bold mb-3 border border-white/10 shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Webin10 Business OS Active</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
               {timeGreeting}, {tenantName || 'Business Owner'} 👋
             </h1>
-            <p className="text-emerald-100 text-xs sm:text-sm mt-2 leading-relaxed">
+            <p className="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
               Your automated WhatsApp reminders, customer CRM, and Indian GST billing systems are operational in real-time.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/whatsapp"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-emerald-800 hover:bg-emerald-50 transition-all shadow-md shadow-black/10"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 hover:from-emerald-400 hover:to-teal-400 transition-all shadow-md shadow-emerald-500/20 card-hover-lift"
               >
-                <Send className="w-3.5 h-3.5 text-emerald-600" />
+                <Send className="w-3.5 h-3.5 text-slate-950" />
                 <span>Launch WhatsApp Blast</span>
               </Link>
 
               <Link
                 href="/onboarding"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-900/90 hover:bg-emerald-950 text-white border border-emerald-400/40 transition-all shadow-sm"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all backdrop-blur-sm card-hover-lift"
               >
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                 <span>Setup Wizard & Standee 🪄</span>
@@ -141,15 +142,15 @@ export default function BusinessDashboard() {
 
               <Link
                 href="/customers"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-800/80 hover:bg-emerald-800 text-white border border-emerald-600/50 transition-all"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all backdrop-blur-sm card-hover-lift"
               >
-                <Users className="w-3.5 h-3.5" />
+                <Users className="w-3.5 h-3.5 text-indigo-300" />
                 <span>Manage Members ({counts.total})</span>
               </Link>
 
               <button
                 onClick={loadDashboardData}
-                className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer"
                 title="Refresh Live Metrics"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -160,55 +161,57 @@ export default function BusinessDashboard() {
         </div>
 
         {/* 4 Main KPI Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-xs card-hover-lift">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-slate-500 font-semibold">Active Members</span>
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <span className="text-xs text-slate-500 font-bold uppercase tracking-wider">Active Members</span>
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shadow-2xs">
                 <Users className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-2xl font-bold text-slate-900 mt-2">{counts.active}</p>
-            <p className="text-[11px] text-emerald-600 font-semibold mt-1">Out of {counts.total} registered</p>
-          </div>
-
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-slate-500 font-semibold">Fee Overdue / Pending</span>
-              <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
-                <AlertCircle className="w-4 h-4" />
-              </div>
-            </div>
-            <p className="text-2xl font-bold text-rose-600 mt-2">{counts.feeDue}</p>
-            <p className="text-[11px] text-slate-500 mt-1">
-              {counts.feeDue > 0 ? 'Action required' : 'All accounts clear'}
+            <p className="text-3xl font-black text-slate-900 mt-3 tracking-tight">{counts.active}</p>
+            <p className="text-[11px] text-emerald-600 font-bold mt-1.5 flex items-center gap-1">
+              <span>●</span> Out of {counts.total} registered
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-xs card-hover-lift">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-slate-500 font-semibold">WhatsApp Campaigns</span>
-              <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <span className="text-xs text-slate-500 font-bold uppercase tracking-wider">Fee Overdue / Pending</span>
+              <div className="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shadow-2xs">
+                <AlertCircle className="w-4 h-4" />
+              </div>
+            </div>
+            <p className="text-3xl font-black text-rose-600 mt-3 tracking-tight">{counts.feeDue}</p>
+            <p className="text-[11px] text-slate-500 font-semibold mt-1.5">
+              {counts.feeDue > 0 ? '⚠️ Action required' : '✓ All accounts clear'}
+            </p>
+          </div>
+
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-xs card-hover-lift">
+            <div className="flex items-center justify-between">
+              <span className="text-xs text-slate-500 font-bold uppercase tracking-wider">WhatsApp Broadcasts</span>
+              <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shadow-2xs">
                 <MessageSquare className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-2xl font-bold text-slate-900 mt-2">{campaigns.length}</p>
-            <p className="text-[11px] text-slate-500 font-semibold mt-1">
+            <p className="text-3xl font-black text-slate-900 mt-3 tracking-tight">{campaigns.length}</p>
+            <p className="text-[11px] text-indigo-600 font-bold mt-1.5">
               {campaigns.length > 0 ? 'Broadcasts sent' : 'Ready to launch'}
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-xs card-hover-lift">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-slate-500 font-semibold">Total Revenue (GST Paid)</span>
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <span className="text-xs text-slate-500 font-bold uppercase tracking-wider">Total Revenue (GST)</span>
+              <div className="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shadow-2xs">
                 <CreditCard className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-2xl font-bold text-slate-900 mt-2">
+            <p className="text-3xl font-black text-slate-900 mt-3 tracking-tight">
               ₹{revenueTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
             </p>
-            <p className="text-[11px] text-emerald-600 font-semibold mt-1">Real-time ledger</p>
+            <p className="text-[11px] text-teal-600 font-bold mt-1.5">Real-time ledger</p>
           </div>
         </div>
 
