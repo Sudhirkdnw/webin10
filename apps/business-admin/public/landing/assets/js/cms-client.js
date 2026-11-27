@@ -19,6 +19,32 @@
   function applyCmsData(cms) {
     if (!cms) return;
 
+    // 0. BRANDING (Logos & Favicon)
+    if (cms.branding) {
+      if (cms.branding.logoUrl) {
+        var navImg = document.getElementById('cms-nav-logo-img');
+        var navFallback = document.getElementById('cms-nav-logo-fallback');
+        if (navImg) {
+          navImg.src = cms.branding.logoUrl;
+          navImg.style.display = 'inline-block';
+          if (navFallback) navFallback.style.display = 'none';
+        }
+      }
+      if (cms.branding.footerLogoUrl) {
+        var ftImg = document.getElementById('cms-footer-logo-img');
+        var ftFallback = document.getElementById('cms-footer-logo-fallback');
+        if (ftImg) {
+          ftImg.src = cms.branding.footerLogoUrl;
+          ftImg.style.display = 'inline-block';
+          if (ftFallback) ftFallback.style.display = 'none';
+        }
+      }
+      if (cms.branding.faviconUrl) {
+        var fav = document.querySelector('link[rel="shortcut icon"], link[rel="icon"]');
+        if (fav) fav.href = cms.branding.faviconUrl;
+      }
+    }
+
     // 1. TOP ANNOUNCEMENT BANNER
     if (cms.hero && cms.hero.noticeBannerText) {
       var bannerEl = document.getElementById('cms-top-announcement');
@@ -119,6 +145,11 @@
         if (cms.about.ctaText) abBtn.textContent = cms.about.ctaText;
         if (cms.about.ctaLink) abBtn.href = cms.about.ctaLink;
       }
+
+      if (cms.about.image) {
+        var abImg = document.getElementById('cms-about-img');
+        if (abImg) abImg.src = cms.about.image;
+      }
     }
 
     // 6. SERVICES / CAPABILITIES
@@ -142,8 +173,19 @@
 
     // 7. WHY CHOOSE US
     if (cms.whyChoose) {
+      var wcSub = document.getElementById('cms-whychoose-sub');
+      if (wcSub && cms.whyChoose.subTitle) wcSub.textContent = cms.whyChoose.subTitle;
+
+      var wcTitle = document.getElementById('cms-whychoose-title');
+      if (wcTitle && cms.whyChoose.title) wcTitle.textContent = cms.whyChoose.title;
+
       var wcDesc = document.getElementById('cms-whychoose-desc');
       if (wcDesc && cms.whyChoose.description) wcDesc.textContent = cms.whyChoose.description;
+
+      if (cms.whyChoose.image) {
+        var wcImg = document.getElementById('cms-whychoose-img');
+        if (wcImg) wcImg.src = cms.whyChoose.image;
+      }
 
       if (cms.whyChoose.stats && cms.whyChoose.stats.length >= 3) {
         for (var w = 0; w < cms.whyChoose.stats.length; w++) {
@@ -155,16 +197,96 @@
       }
     }
 
-    // 8. TESTIMONIALS
-    if (cms.testimonials && cms.testimonials.items && cms.testimonials.items.length >= 2) {
-      for (var t = 0; t < cms.testimonials.items.length; t++) {
-        var tItem = cms.testimonials.items[t];
-        var tName = document.getElementById('cms-test-name-' + t);
-        var tRole = document.getElementById('cms-test-role-' + t);
-        var tQuote = document.getElementById('cms-test-quote-' + t);
-        if (tName && tItem.name) tName.textContent = tItem.name;
-        if (tRole && tItem.role) tRole.textContent = tItem.role;
-        if (tQuote && tItem.quote) tQuote.textContent = tItem.quote;
+    // 7.5. TEAM MEMBERS (Unlimited Dynamic CMS items)
+    if (cms.team) {
+      var tmSub = document.getElementById('cms-team-sub');
+      if (tmSub && cms.team.subTitle) tmSub.textContent = cms.team.subTitle;
+
+      var tmTitle = document.getElementById('cms-team-title');
+      if (tmTitle && cms.team.title) tmTitle.textContent = cms.team.title;
+
+      var tmContainer = document.getElementById('cms-team-container');
+      if (tmContainer && cms.team.members && cms.team.members.length) {
+        tmContainer.innerHTML = cms.team.members
+          .map(function (m, idx) {
+            var delay = (idx % 3) * 200;
+            var photoUrl = m.photo || 'assets/img/team/' + ((idx % 5) + 6) + '.jpg';
+            var socialHtml = m.socialLink
+              ? '<li><a href="' + m.socialLink + '" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a></li>'
+              : '';
+
+            return (
+              '<div class="col-lg-4 col-md-6 mb-30">' +
+              '  <div class="team-style-one-item wow fadeInUp" data-wow-delay="' + delay + 'ms">' +
+              '    <div class="thumb">' +
+              '      <img src="' + photoUrl + '" alt="' + (m.name || 'Team') + '" style="height: 320px; width: 100%; object-fit: cover; border-radius: 20px;">' +
+              '      <div class="shape"><img src="assets/img/shape/19.png" alt="shape"></div>' +
+              '    </div>' +
+              '    <div class="info">' +
+              '      <h3><a href="#about">' + (m.name || '') + '</a></h3>' +
+              '      <span>' + (m.role || '') + '</span>' +
+              (m.bio ? '      <p style="font-size: 13px; color: #64748b; margin-top: 6px;">' + m.bio + '</p>' : '') +
+              (socialHtml ? '      <ul class="social" style="margin-top: 10px;">' + socialHtml + '</ul>' : '') +
+              '    </div>' +
+              '  </div>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+    }
+
+    // 8. TESTIMONIALS (Unlimited Dynamic CMS items with Avatars)
+    if (cms.testimonials) {
+      var tsSub = document.getElementById('cms-test-sub');
+      if (tsSub && cms.testimonials.subTitle) tsSub.textContent = cms.testimonials.subTitle;
+
+      var tsTitle = document.getElementById('cms-test-title');
+      if (tsTitle && cms.testimonials.title) tsTitle.textContent = cms.testimonials.title;
+
+      var tsContainer = document.getElementById('cms-testimonials-container');
+      if (tsContainer && cms.testimonials.items && cms.testimonials.items.length) {
+        tsContainer.innerHTML = cms.testimonials.items
+          .map(function (t, idx) {
+            var avatarUrl = t.avatar || 'assets/img/team/' + ((idx % 3) + 11) + '.jpg';
+            var stars = Math.min(5, Math.max(1, t.rating || 5));
+            var starsHtml = '';
+            for (var s = 0; s < stars; s++) {
+              starsHtml += '<i class="fa-solid fa-star text-warning"></i> ';
+            }
+
+            return (
+              '<div class="swiper-slide">' +
+              '  <div class="testimonial-style-two-item">' +
+              '    <div class="testimonial-provider">' +
+              '      <div class="thumb">' +
+              '        <img src="' + avatarUrl + '" alt="' + (t.name || 'Customer') + '" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover;">' +
+              '      </div>' +
+              '      <div class="info">' +
+              '        <h2>' + (t.name || '') + '</h2>' +
+              '        <span class="sub-title">' + (t.role || '') + '</span>' +
+              '      </div>' +
+              '    </div>' +
+              '    <div class="testimonial-style-two-info">' +
+              '      <div class="review">' +
+              '        <div class="qoute"><i class="icon-icon-1"></i></div>' +
+              '        <div class="info"><div class="ratings">' + starsHtml + '</div></div>' +
+              '      </div>' +
+              '      <p>' + (t.quote || '') + '</p>' +
+              '    </div>' +
+              '  </div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        // If swiper is initialized on page, update it
+        try {
+          var swiperEl = document.querySelector('.testimonial-style-two-carousel');
+          if (swiperEl && swiperEl.swiper) {
+            swiperEl.swiper.update();
+          }
+        } catch (e) {}
       }
     }
 

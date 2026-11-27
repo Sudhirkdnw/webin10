@@ -23,14 +23,17 @@ import {
   Check,
   BookOpen,
   ArrowRight,
+  Users,
+  ImageIcon,
 } from 'lucide-react';
 import Link from 'next/link';
+import { ImageUploader } from '@/components/image-uploader';
 
 export default function LandingCmsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
-  const [activeTab, setActiveTab] = useState<'hero' | 'metrics' | 'features' | 'about' | 'services' | 'whyChoose' | 'testimonials' | 'pricing' | 'footer'>('hero');
+  const [activeTab, setActiveTab] = useState<'branding' | 'hero' | 'metrics' | 'features' | 'about' | 'services' | 'whyChoose' | 'team' | 'testimonials' | 'pricing' | 'footer'>('branding');
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [data, setData] = useState<any>(null);
 
@@ -191,15 +194,17 @@ export default function LandingCmsPage() {
         {/* Tab Navigation Navigation Bar */}
         <div className="flex items-center gap-1.5 p-1.5 bg-slate-100 dark:bg-slate-900/60 rounded-2xl overflow-x-auto border border-slate-200/70 dark:border-slate-800">
           {[
+            { id: 'branding', label: '0. Branding & Logos', icon: ImageIcon },
             { id: 'hero', label: '1. Hero & Alert Bar', icon: Sparkles },
             { id: 'metrics', label: '2. Metrics Bar', icon: BarChart3 },
             { id: 'features', label: '3. Core Features', icon: Layers },
             { id: 'about', label: '4. About Us', icon: BookOpen },
             { id: 'services', label: '5. Capabilities', icon: CheckCircle2 },
             { id: 'whyChoose', label: '6. Why Choose Us', icon: HelpCircle },
-            { id: 'testimonials', label: '7. Reviews', icon: MessageSquare },
-            { id: 'pricing', label: '8. Pricing Plans', icon: DollarSign },
-            { id: 'footer', label: '9. Footer & Contact', icon: Building },
+            { id: 'team', label: '7. Team Members', icon: Users },
+            { id: 'testimonials', label: '8. Reviews & Ratings', icon: MessageSquare },
+            { id: 'pricing', label: '9. Pricing Plans', icon: DollarSign },
+            { id: 'footer', label: '10. Footer & Contact', icon: Building },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -219,6 +224,77 @@ export default function LandingCmsPage() {
             );
           })}
         </div>
+
+        {/* TAB 0: BRANDING & LOGOS */}
+        {activeTab === 'branding' && (
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
+            <div>
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">Brand Logos & Identity</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Upload official logos shown across landing page navbar, footer, and browser favicon.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+              <div className="space-y-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                  Header Navigation Logo
+                </label>
+                <ImageUploader
+                  value={data.branding?.logoUrl || ''}
+                  onChange={(url) =>
+                    setData({
+                      ...data,
+                      branding: { ...(data.branding || {}), logoUrl: url },
+                    })
+                  }
+                  folder="branding"
+                  aspect="square"
+                  placeholderText="Upload Navbar Logo (PNG/SVG)"
+                />
+                <p className="text-[11px] text-slate-400">Replaces default 'W' emblem on public header.</p>
+              </div>
+
+              <div className="space-y-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                  Footer Brand Logo
+                </label>
+                <ImageUploader
+                  value={data.branding?.footerLogoUrl || ''}
+                  onChange={(url) =>
+                    setData({
+                      ...data,
+                      branding: { ...(data.branding || {}), footerLogoUrl: url },
+                    })
+                  }
+                  folder="branding"
+                  aspect="square"
+                  placeholderText="Upload Footer Logo"
+                />
+                <p className="text-[11px] text-slate-400">Appears next to Webin10 company credentials.</p>
+              </div>
+
+              <div className="space-y-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                  Browser Favicon
+                </label>
+                <ImageUploader
+                  value={data.branding?.faviconUrl || ''}
+                  onChange={(url) =>
+                    setData({
+                      ...data,
+                      branding: { ...(data.branding || {}), faviconUrl: url },
+                    })
+                  }
+                  folder="branding"
+                  aspect="circle"
+                  placeholderText="Upload Favicon (32x32 / 64x64)"
+                />
+                <p className="text-[11px] text-slate-400">Browser tab icon shown to visitors.</p>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* TAB 1: HERO */}
         {activeTab === 'hero' && (
@@ -358,6 +434,21 @@ export default function LandingCmsPage() {
                     />
                   </div>
                 </div>
+              </div>
+
+              <div className="pt-2">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Hero Section Visual Graphic / Screenshot
+                </label>
+                <ImageUploader
+                  value={data.hero?.heroImage || ''}
+                  onChange={(url) =>
+                    setData({ ...data, hero: { ...data.hero, heroImage: url } })
+                  }
+                  folder="landing-hero"
+                  aspect="video"
+                  placeholderText="Upload Hero illustration or platform screenshot"
+                />
               </div>
             </div>
           </div>
@@ -610,6 +701,21 @@ export default function LandingCmsPage() {
                   />
                 </div>
               </div>
+
+              <div className="pt-2">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  About Us Section Illustration / Graphic
+                </label>
+                <ImageUploader
+                  value={data.about?.image || ''}
+                  onChange={(url) =>
+                    setData({ ...data, about: { ...data.about, image: url } })
+                  }
+                  folder="landing-about"
+                  aspect="video"
+                  placeholderText="Upload About Us illustration or graphic"
+                />
+              </div>
             </div>
           </div>
         )}
@@ -742,68 +848,402 @@ export default function LandingCmsPage() {
                   </div>
                 ))}
               </div>
+
+              <div className="pt-2">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Why Choose Us Graphic / Illustration
+                </label>
+                <ImageUploader
+                  value={data.whyChoose?.image || ''}
+                  onChange={(url) =>
+                    setData({ ...data, whyChoose: { ...data.whyChoose, image: url } })
+                  }
+                  folder="landing-whychoose"
+                  aspect="video"
+                  placeholderText="Upload Why Choose Us graphic"
+                />
+              </div>
             </div>
           </div>
         )}
 
-        {/* TAB 6: TESTIMONIALS */}
-        {activeTab === 'testimonials' && (
+        {/* TAB 7: TEAM MEMBERS */}
+        {activeTab === 'team' && (
           <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
-            <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">Customer Testimonials & Social Proof</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Authentic quotes from real gym founders and coaching academy directors.</p>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">Leadership & Support Team</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Introduce your founders, engineers, and customer onboarding specialists with photos and bios.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const copy = [...(data.team?.members || [])];
+                  copy.push({
+                    name: 'New Team Member',
+                    role: 'Product Specialist',
+                    bio: 'Passionate about customer success and business automation.',
+                    photo: '',
+                    socialLink: 'https://linkedin.com',
+                  });
+                  setData({
+                    ...data,
+                    team: { ...(data.team || {}), members: copy },
+                  });
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-2xs self-start"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>+ Add Team Member</span>
+              </button>
             </div>
 
             <div className="space-y-4">
-              {(data.testimonials?.items || []).map((t: any, idx: number) => (
-                <div key={idx} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Review #{idx + 1}</span>
-                    <span className="text-xs text-amber-500 font-bold">★ {t.rating || 5}.0 Stars</span>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-[11px] font-medium text-slate-500 mb-1">Author Name</label>
-                      <input
-                        type="text"
-                        value={t.name}
-                        onChange={(e) => {
-                          const copy = [...data.testimonials.items];
-                          copy[idx].name = e.target.value;
-                          setData({ ...data, testimonials: { ...data.testimonials, items: copy } });
-                        }}
-                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-semibold"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-medium text-slate-500 mb-1">Role / Business / City</label>
-                      <input
-                        type="text"
-                        value={t.role}
-                        onChange={(e) => {
-                          const copy = [...data.testimonials.items];
-                          copy[idx].role = e.target.value;
-                          setData({ ...data, testimonials: { ...data.testimonials, items: copy } });
-                        }}
-                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-medium text-slate-500 mb-1">Customer Quote</label>
-                    <textarea
-                      rows={3}
-                      value={t.quote}
-                      onChange={(e) => {
-                        const copy = [...data.testimonials.items];
-                        copy[idx].quote = e.target.value;
-                        setData({ ...data, testimonials: { ...data.testimonials, items: copy } });
-                      }}
-                      className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 italic"
-                    />
-                  </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Section Sub-title
+                  </label>
+                  <input
+                    type="text"
+                    value={data.team?.subTitle || ''}
+                    onChange={(e) =>
+                      setData({ ...data, team: { ...(data.team || {}), subTitle: e.target.value } })
+                    }
+                    placeholder="e.g. EXPERT LEADERSHIP"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
                 </div>
-              ))}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Headline Title
+                  </label>
+                  <input
+                    type="text"
+                    value={data.team?.title || ''}
+                    onChange={(e) =>
+                      setData({ ...data, team: { ...(data.team || {}), title: e.target.value } })
+                    }
+                    placeholder="e.g. Meet The Team Driving Webin10"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Team Introduction Pitch
+                </label>
+                <textarea
+                  rows={2}
+                  value={data.team?.description || ''}
+                  onChange={(e) =>
+                    setData({ ...data, team: { ...(data.team || {}), description: e.target.value } })
+                  }
+                  placeholder="Short introductory message about the team..."
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                />
+              </div>
+
+              {/* Members List */}
+              <div className="space-y-4 pt-2">
+                {(data.team?.members || []).map((m: any, idx: number) => (
+                  <div
+                    key={idx}
+                    className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-4"
+                  >
+                    <div className="flex items-center justify-between border-b border-slate-200/60 dark:border-slate-800/60 pb-3">
+                      <span className="text-xs font-bold text-slate-900 dark:text-white">
+                        Team Member #{idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const copy = [...(data.team?.members || [])];
+                          copy.splice(idx, 1);
+                          setData({ ...data, team: { ...(data.team || {}), members: copy } });
+                        }}
+                        className="text-xs text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/40 p-1.5 rounded-lg transition-colors flex items-center gap-1 font-semibold"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Remove</span>
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                          Member Photo
+                        </label>
+                        <ImageUploader
+                          value={m.photo || ''}
+                          onChange={(url) => {
+                            const copy = [...(data.team?.members || [])];
+                            copy[idx].photo = url;
+                            setData({ ...data, team: { ...(data.team || {}), members: copy } });
+                          }}
+                          folder="team"
+                          aspect="square"
+                          placeholderText="Upload Member Photo"
+                        />
+                      </div>
+
+                      <div className="md:col-span-2 space-y-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div>
+                            <label className="block text-[11px] font-medium text-slate-500 mb-1">Full Name *</label>
+                            <input
+                              type="text"
+                              value={m.name || ''}
+                              onChange={(e) => {
+                                const copy = [...(data.team?.members || [])];
+                                copy[idx].name = e.target.value;
+                                setData({ ...data, team: { ...(data.team || {}), members: copy } });
+                              }}
+                              placeholder="e.g. Rajesh Kumar"
+                              className="w-full px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-medium text-slate-500 mb-1">Role / Designation *</label>
+                            <input
+                              type="text"
+                              value={m.role || ''}
+                              onChange={(e) => {
+                                const copy = [...(data.team?.members || [])];
+                                copy[idx].role = e.target.value;
+                                setData({ ...data, team: { ...(data.team || {}), members: copy } });
+                              }}
+                              placeholder="e.g. Lead WhatsApp Engineer"
+                              className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] font-medium text-slate-500 mb-1">Short Bio</label>
+                          <textarea
+                            rows={2}
+                            value={m.bio || ''}
+                            onChange={(e) => {
+                              const copy = [...(data.team?.members || [])];
+                              copy[idx].bio = e.target.value;
+                              setData({ ...data, team: { ...(data.team || {}), members: copy } });
+                            }}
+                            placeholder="Brief description of expertise and responsibilities..."
+                            className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] font-medium text-slate-500 mb-1">LinkedIn Profile Link</label>
+                          <input
+                            type="text"
+                            value={m.socialLink || ''}
+                            onChange={(e) => {
+                              const copy = [...(data.team?.members || [])];
+                              copy[idx].socialLink = e.target.value;
+                              setData({ ...data, team: { ...(data.team || {}), members: copy } });
+                            }}
+                            placeholder="https://linkedin.com/in/..."
+                            className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {(data.team?.members || []).length === 0 && (
+                  <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+                    <p className="text-xs text-slate-400">No team members added yet.</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 8: TESTIMONIALS */}
+        {activeTab === 'testimonials' && (
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">Customer Testimonials & Social Proof</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Authentic reviews, star ratings, and founder quotes with photo uploads. Add as many reviews as needed.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const copy = [...(data.testimonials?.items || [])];
+                  copy.push({
+                    name: 'Customer Name',
+                    role: 'Founder, Business Name (City)',
+                    avatar: '',
+                    quote: '“Webin10 automated our entire customer management and fee collection flawlessly.”',
+                    rating: 5,
+                  });
+                  setData({
+                    ...data,
+                    testimonials: { ...(data.testimonials || {}), items: copy },
+                  });
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-2xs self-start"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>+ Add Review / Testimonial</span>
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Section Sub-title
+                  </label>
+                  <input
+                    type="text"
+                    value={data.testimonials?.subTitle || ''}
+                    onChange={(e) =>
+                      setData({ ...data, testimonials: { ...(data.testimonials || {}), subTitle: e.target.value } })
+                    }
+                    placeholder="e.g. TESTIMONIALS"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Section Title
+                  </label>
+                  <input
+                    type="text"
+                    value={data.testimonials?.title || ''}
+                    onChange={(e) =>
+                      setData({ ...data, testimonials: { ...(data.testimonials || {}), title: e.target.value } })
+                    }
+                    placeholder="e.g. Loved By 500+ Fitness & Coaching Leaders"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
+                </div>
+              </div>
+
+              {/* Reviews List */}
+              <div className="space-y-4 pt-2">
+                {(data.testimonials?.items || []).map((t: any, idx: number) => (
+                  <div
+                    key={idx}
+                    className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-4"
+                  >
+                    <div className="flex items-center justify-between border-b border-slate-200/60 dark:border-slate-800/60 pb-3">
+                      <span className="text-xs font-bold text-slate-900 dark:text-white">
+                        Review #{idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const copy = [...(data.testimonials?.items || [])];
+                          copy.splice(idx, 1);
+                          setData({ ...data, testimonials: { ...(data.testimonials || {}), items: copy } });
+                        }}
+                        className="text-xs text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/40 p-1.5 rounded-lg transition-colors flex items-center gap-1 font-semibold"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Remove</span>
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                          Reviewer Avatar
+                        </label>
+                        <ImageUploader
+                          value={t.avatar || ''}
+                          onChange={(url) => {
+                            const copy = [...(data.testimonials?.items || [])];
+                            copy[idx].avatar = url;
+                            setData({ ...data, testimonials: { ...(data.testimonials || {}), items: copy } });
+                          }}
+                          folder="testimonials"
+                          aspect="circle"
+                          placeholderText="Upload Avatar"
+                        />
+                      </div>
+
+                      <div className="md:col-span-3 space-y-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                          <div>
+                            <label className="block text-[11px] font-medium text-slate-500 mb-1">Author Name *</label>
+                            <input
+                              type="text"
+                              value={t.name || ''}
+                              onChange={(e) => {
+                                const copy = [...(data.testimonials?.items || [])];
+                                copy[idx].name = e.target.value;
+                                setData({ ...data, testimonials: { ...(data.testimonials || {}), items: copy } });
+                              }}
+                              className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-semibold"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-medium text-slate-500 mb-1">Role / Business / City *</label>
+                            <input
+                              type="text"
+                              value={t.role || ''}
+                              onChange={(e) => {
+                                const copy = [...(data.testimonials?.items || [])];
+                                copy[idx].role = e.target.value;
+                                setData({ ...data, testimonials: { ...(data.testimonials || {}), items: copy } });
+                              }}
+                              className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-medium text-slate-500 mb-1">Star Rating</label>
+                            <select
+                              value={t.rating || 5}
+                              onChange={(e) => {
+                                const copy = [...(data.testimonials?.items || [])];
+                                copy[idx].rating = parseInt(e.target.value, 10);
+                                setData({ ...data, testimonials: { ...(data.testimonials || {}), items: copy } });
+                              }}
+                              className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-bold text-amber-500"
+                            >
+                              <option value={5}>★★★★★ (5 Stars)</option>
+                              <option value={4}>★★★★☆ (4 Stars)</option>
+                              <option value={3}>★★★☆☆ (3 Stars)</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] font-medium text-slate-500 mb-1">Customer Quote *</label>
+                          <textarea
+                            rows={3}
+                            value={t.quote || ''}
+                            onChange={(e) => {
+                              const copy = [...(data.testimonials?.items || [])];
+                              copy[idx].quote = e.target.value;
+                              setData({ ...data, testimonials: { ...(data.testimonials || {}), items: copy } });
+                            }}
+                            className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 italic"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {(data.testimonials?.items || []).length === 0 && (
+                  <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+                    <p className="text-xs text-slate-400">No testimonials added yet.</p>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )}

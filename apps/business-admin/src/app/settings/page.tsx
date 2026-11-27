@@ -41,7 +41,7 @@ interface BusinessProfileData {
 
 export default function BusinessSettingsPage() {
   const API_BASE = getApiBaseUrl();
-  const { tenantId, tenantName } = useActiveTenant();
+  const { tenantId, tenantName, updateLogo } = useActiveTenant();
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -198,11 +198,22 @@ export default function BusinessSettingsPage() {
             <div className="pt-2">
               <ImageUpload
                 value={form.logoUrl}
-                onChange={(url) => {
-                  setForm({ ...form, logoUrl: url });
-                  if (typeof window !== 'undefined') {
-                    localStorage.setItem('webin10_active_tenant_logo', url);
-                    window.dispatchEvent(new CustomEvent('webin10_tenant_logo_updated', { detail: { logoUrl: url } }));
+                onChange={async (url) => {
+                  setForm((prev) => ({ ...prev, logoUrl: url }));
+                  updateLogo(url);
+
+                  // Auto-save logo to backend profile immediately
+                  if (tenantId) {
+                    try {
+                      await fetch(`${API_BASE}/tenants/${tenantId}/profile`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ logoUrl: url }),
+                      });
+                      setSuccessMsg('Logo updated & saved live to business profile!');
+                    } catch (err) {
+                      console.error('Failed to auto-save logo to profile:', err);
+                    }
                   }
                 }}
                 label="Brand Logo Upload"

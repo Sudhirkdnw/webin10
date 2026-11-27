@@ -4,6 +4,11 @@ import { AuditService } from '../audit/audit.service';
 import { UpdateLandingCmsDto } from './dto/landing-cms.dto';
 
 export const DEFAULT_LANDING_PAGE_CMS = {
+  branding: {
+    logoUrl: '/landing/assets/images/logo.png',
+    footerLogoUrl: '/landing/assets/images/logo.png',
+    faviconUrl: '/landing/assets/images/favicon.png',
+  },
   hero: {
     badge: 'Run Your Gym & Academy',
     gradientText: 'On 100% Autopilot',
@@ -15,6 +20,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
     secondaryCtaText: 'Sign In',
     secondaryCtaLink: '/login',
     noticeBannerText: '🔥 Special Launch Offer: 14-Day Full Access Free Trial. Zero Credit Card Required!',
+    heroImage: '/landing/assets/images/home_4/hero-img.png',
   },
   metrics: [
     { value: '99.4%', label: 'On-time Fee Renewals' },
@@ -60,6 +66,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
     bullet2: 'Multi-Branch & Multi-Role Staff Security with Granular Permissions',
     ctaText: 'START 14-DAY FREE TRIAL',
     ctaLink: '/register',
+    image: '/landing/assets/images/home_4/about-img.png',
   },
   services: {
     subTitle: 'PLATFORM CAPABILITIES',
@@ -105,10 +112,39 @@ export const DEFAULT_LANDING_PAGE_CMS = {
     title: 'Enterprise Reliability For Indian Scale',
     description:
       'Unlike generic international software that lacks Indian GST invoicing, WhatsApp automation, and regional payment modes, Webin10 is crafted specifically for Indian gym owners, coaching faculties, and sports academies.',
+    image: '/landing/assets/images/home_4/why-choose-us.png',
     stats: [
       { value: '99.9%', label: 'Cloud Uptime' },
       { value: '100%', label: 'GST Compliant' },
       { value: '0%', label: 'Spreadsheets' },
+    ],
+  },
+  team: {
+    subTitle: 'EXPERT LEADERSHIP',
+    title: 'Meet The Team Driving Webin10',
+    description: "Passionate engineers and business growth experts dedicated to building India's finest business operating system.",
+    members: [
+      {
+        name: 'Vikas Kumar',
+        role: 'Founder & Product Architect',
+        bio: '10+ years architecting enterprise SaaS platforms and automated WhatsApp workflow engines.',
+        photo: '/landing/assets/images/team/member-1.jpg',
+        socialLink: 'https://linkedin.com',
+      },
+      {
+        name: 'Priyanka Sharma',
+        role: 'Head of Customer Success',
+        bio: 'Leads 24/7 onboarding, customer training, and Indian GST billing compliance assistance.',
+        photo: '/landing/assets/images/team/member-2.jpg',
+        socialLink: 'https://linkedin.com',
+      },
+      {
+        name: 'Amit Patel',
+        role: 'Chief Technology Officer',
+        bio: 'Spearheads high-concurrency microservices, database optimizations, and biometric device SDKs.',
+        photo: '/landing/assets/images/team/member-3.jpg',
+        socialLink: 'https://linkedin.com',
+      },
     ],
   },
   testimonials: {
@@ -118,6 +154,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
       {
         name: 'Rajesh Sharma',
         role: 'Founder, IronFit Club (Patna)',
+        avatar: '/landing/assets/images/testimonials/avatar-1.jpg',
         quote:
           '“Webin10 completely automated our member renewal reminders. Earlier we lost 25% renewals because of forgotten due dates. With WhatsApp automation, 92% of members renew before the 1st of every month!”',
         rating: 5,
@@ -125,6 +162,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
       {
         name: 'Er. Alok Verma',
         role: 'Director, Apex Science Academy (Delhi)',
+        avatar: '/landing/assets/images/testimonials/avatar-2.jpg',
         quote:
           '“Managing 400+ students across multiple batches and faculty schedules used to be chaos. Webin10 simplified our entire fee collection, batch occupancy, and attendance reporting in minutes.”',
         rating: 5,
@@ -132,6 +170,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
       {
         name: 'Pooja Deshmukh',
         role: 'Owner, Prana Yoga & Wellness Studio (Pune)',
+        avatar: '/landing/assets/images/testimonials/avatar-3.jpg',
         quote:
           '“The customer onboarding and WhatsApp fee alerts are flawless. Our members love receiving professional GST invoices and payment receipts on their phones instantly.”',
         rating: 5,
@@ -265,11 +304,13 @@ export class CmsService {
     const merged = {
       ...DEFAULT_LANDING_PAGE_CMS,
       ...saved,
+      branding: { ...DEFAULT_LANDING_PAGE_CMS.branding, ...(saved.branding || {}) },
       hero: { ...DEFAULT_LANDING_PAGE_CMS.hero, ...(saved.hero || {}) },
       features: { ...DEFAULT_LANDING_PAGE_CMS.features, ...(saved.features || {}) },
       about: { ...DEFAULT_LANDING_PAGE_CMS.about, ...(saved.about || {}) },
       services: { ...DEFAULT_LANDING_PAGE_CMS.services, ...(saved.services || {}) },
       whyChoose: { ...DEFAULT_LANDING_PAGE_CMS.whyChoose, ...(saved.whyChoose || {}) },
+      team: { ...DEFAULT_LANDING_PAGE_CMS.team, ...(saved.team || {}) },
       testimonials: { ...DEFAULT_LANDING_PAGE_CMS.testimonials, ...(saved.testimonials || {}) },
       pricing: { ...DEFAULT_LANDING_PAGE_CMS.pricing, ...(saved.pricing || {}) },
       footer: { ...DEFAULT_LANDING_PAGE_CMS.footer, ...(saved.footer || {}) },

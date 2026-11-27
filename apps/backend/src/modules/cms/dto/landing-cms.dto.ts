@@ -1,6 +1,14 @@
-import { IsString, IsOptional, IsArray, IsObject, IsNumber, IsBoolean } from 'class-validator';
+import { IsOptional, IsArray, IsObject } from 'class-validator';
 
 export class UpdateLandingCmsDto {
+  @IsOptional()
+  @IsObject()
+  branding?: {
+    headerLogo?: string;
+    footerLogo?: string;
+    favicon?: string;
+  };
+
   @IsObject()
   hero!: {
     badge: string;
@@ -12,6 +20,7 @@ export class UpdateLandingCmsDto {
     secondaryCtaText: string;
     secondaryCtaLink: string;
     noticeBannerText?: string;
+    heroImage?: string;
   };
 
   @IsArray()
@@ -40,6 +49,7 @@ export class UpdateLandingCmsDto {
     bullet2: string;
     ctaText: string;
     ctaLink: string;
+    image?: string;
   };
 
   @IsObject()
@@ -50,6 +60,7 @@ export class UpdateLandingCmsDto {
       title: string;
       description: string;
       bulletPoints: string[];
+      icon?: string;
     }>;
   };
 
@@ -58,9 +69,24 @@ export class UpdateLandingCmsDto {
     subTitle: string;
     title: string;
     description: string;
+    image?: string;
     stats: Array<{
       value: string;
       label: string;
+    }>;
+  };
+
+  @IsOptional()
+  @IsObject()
+  team?: {
+    subTitle: string;
+    title: string;
+    items: Array<{
+      name: string;
+      role: string;
+      photo?: string;
+      bio?: string;
+      socialLink?: string;
     }>;
   };
 
@@ -73,6 +99,8 @@ export class UpdateLandingCmsDto {
       role: string;
       quote: string;
       rating: number;
+      avatar?: string;
+      brandLogo?: string;
     }>;
   };
 

@@ -35,6 +35,8 @@ import {
   ShoppingBag,
   CheckCheck,
   Plus,
+  Camera,
+  Loader2,
 } from 'lucide-react';
 import { useActiveTenant } from '@/lib/tenant';
 import { useTenantModules } from '@/lib/modules';
@@ -48,9 +50,41 @@ interface BusinessShellProps {
 export function BusinessShell({ children }: BusinessShellProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { tenantId, tenantName, logoUrl, isImpersonating, isReady, exitImpersonation } = useActiveTenant();
+  const { tenantId, tenantName, logoUrl, isImpersonating, isReady, exitImpersonation, updateLogo } = useActiveTenant();
   const { activeKeys, crmLabel, categoryName } = useTenantModules(tenantId);
   const [subInfo, setSubInfo] = useState<{ planName: string; status: string; daysRemaining: number } | null>(null);
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const [isHeaderUploading, setIsHeaderUploading] = useState(false);
+
+  const handleHeaderLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !tenantId) return;
+    try {
+      setIsHeaderUploading(true);
+      const formData = new FormData();
+      formData.append('file', file);
+      const API_BASE = getApiBaseUrl();
+      const res = await fetch(`${API_BASE}/uploads/image?folder=tenant-logos`, {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      const newUrl = data.url || data.data?.url;
+      if (newUrl) {
+        updateLogo(newUrl);
+        await fetch(`${API_BASE}/tenants/${tenantId}/profile`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ logoUrl: newUrl }),
+        });
+      }
+    } catch (err) {
+      console.error('Failed to upload logo from header:', err);
+    } finally {
+      setIsHeaderUploading(false);
+      if (e.target) e.target.value = '';
+    }
+  };
 
   useEffect(() => {
     if (!tenantId) return;
@@ -434,17 +468,43 @@ interface NavGroup {
               <div className="h-4 w-px bg-slate-200"></div>
 
               <div className="flex items-center gap-2">
-                {logoUrl ? (
-                  <img
-                    src={logoUrl}
-                    alt={tenantName || 'Account Avatar'}
-                    className="w-8 h-8 rounded-full object-cover bg-white border border-slate-200 shadow-xs shrink-0"
-                  />
-                ) : (
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-violet-600 text-white text-xs font-bold flex items-center justify-center shadow-xs">
-                    {initials}
-                  </div>
-                )}
+                {/* Hidden File Input for instant 1-click header photo change */}
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handleHeaderLogoUpload}
+                />
+
+                <div className="relative group">
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={isHeaderUploading}
+                    className="relative cursor-pointer block rounded-full focus:outline-none"
+                    title="Click to change logo/avatar instantly"
+                  >
+                    {isHeaderUploading ? (
+                      <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-xs">
+                        <Loader2 className="w-4 h-4 animate-spin text-cyan-400" />
+                      </div>
+                    ) : logoUrl ? (
+                      <img
+                        src={logoUrl}
+                        alt={tenantName || 'Account Avatar'}
+                        className="w-8 h-8 rounded-full object-cover bg-white border border-slate-200 shadow-xs shrink-0 group-hover:ring-2 group-hover:ring-indigo-500 transition-all"
+                      />
+                    ) : (
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-violet-600 text-white text-xs font-bold flex items-center justify-center shadow-xs group-hover:ring-2 group-hover:ring-indigo-500 transition-all">
+                        {initials}
+                      </div>
+                    )}
+                    <span className="absolute -bottom-0.5 -right-0.5 bg-white rounded-full p-0.5 shadow-xs border border-slate-200 text-slate-500 group-hover:text-indigo-600 transition-colors">
+                      <Camera className="w-2.5 h-2.5" />
+                    </span>
+                  </button>
+                </div>
                 <button
                   type="button"
                   onClick={handleLogout}
@@ -554,9 +614,17 @@ interface NavGroup {
             {/* Drawer Footer with Logout */}
             <div className="p-3 border-t border-slate-100 bg-slate-50/60 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs">
-                  {initials}
-                </div>
+                {logoUrl ? (
+                  <img
+                    src={logoUrl}
+                    alt={tenantName || 'Profile'}
+                    className="w-8 h-8 rounded-full object-cover bg-white border border-slate-200 shadow-2xs shrink-0"
+                  />
+                ) : (
+                  <div className="w-8 h-8 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs shrink-0">
+                    {initials}
+                  </div>
+                )}
                 <span className="text-xs font-bold text-slate-800 truncate">{tenantName}</span>
               </div>
               <button
