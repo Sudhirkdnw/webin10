@@ -18,6 +18,7 @@ import { SuperAdminLoginDto } from './dto/login.dto';
 import { RefreshTokenDto } from './dto/refresh.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
+import { RequestEmailChangeOtpDto, VerifyEmailChangeOtpDto } from './dto/change-email.dto';
 import { JwtPlatformGuard } from '@/common/guards/jwt-platform.guard';
 import { CurrentUser } from '@/common/decorators/current-user.decorator';
 import { AuthenticatedUser } from '@webin10/shared-types';
@@ -76,6 +77,34 @@ export class AuthController {
   ) {
     const ip = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress;
     return this.authService.updateProfile(user.id, dto, ip);
+  }
+
+  @Post('email/request-otp')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(JwtPlatformGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Request OTP verification code to change administrator email' })
+  async requestEmailChangeOtp(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: RequestEmailChangeOtpDto,
+    @Req() req: Request,
+  ) {
+    const ip = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress;
+    return this.authService.requestEmailChangeOtp(user.id, dto, ip);
+  }
+
+  @Post('email/verify-otp')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(JwtPlatformGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Verify OTP code and commit administrator email update' })
+  async verifyEmailChangeOtp(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: VerifyEmailChangeOtpDto,
+    @Req() req: Request,
+  ) {
+    const ip = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress;
+    return this.authService.verifyEmailChangeOtp(user.id, dto, ip);
   }
 
   @Post('change-password')
