@@ -53,7 +53,6 @@ export default function ProfilePage() {
   const [emailError, setEmailError] = useState<string | null>(null);
   const [emailSuccess, setEmailSuccess] = useState<string | null>(null);
   const [resendCountdown, setResendCountdown] = useState(0);
-  const [devOtpHint, setDevOtpHint] = useState<string | null>(null);
 
   // Timer for OTP resend countdown
   useEffect(() => {
@@ -153,7 +152,6 @@ export default function ProfilePage() {
     if (e) e.preventDefault();
     setEmailError(null);
     setEmailSuccess(null);
-    setDevOtpHint(null);
 
     const trimmed = newEmail.trim().toLowerCase();
     if (!trimmed || !trimmed.includes('@')) {
@@ -175,12 +173,9 @@ export default function ProfilePage() {
     if (res.success) {
       setEmailStep('otp');
       setResendCountdown(60);
-      if (res.data?.devOtp) {
-        setDevOtpHint(res.data.devOtp);
-      }
-      setEmailSuccess(`Verification code dispatched to ${trimmed}!`);
+      setEmailSuccess(`Verification code dispatched to ${trimmed}! Please check your email inbox.`);
     } else {
-      setEmailError(res.error || 'Failed to send verification code. Please try again.');
+      setEmailError(res.error || 'Failed to send verification code. Please check your email and SMTP settings.');
     }
     setSendingOtp(false);
   };
@@ -220,7 +215,6 @@ export default function ProfilePage() {
       setEmailStep('input');
       setNewEmail('');
       setOtpCode('');
-      setDevOtpHint(null);
       setTimeout(() => setEmailSuccess(null), 5000);
     } else {
       setEmailError(res.error || 'Failed to verify code. Please check and try again.');
@@ -234,7 +228,6 @@ export default function ProfilePage() {
     setNewEmail('');
     setOtpCode('');
     setEmailError(null);
-    setDevOtpHint(null);
   };
 
   return (
@@ -447,18 +440,10 @@ export default function ProfilePage() {
                     </p>
                   </div>
 
-                  {devOtpHint && (
-                    <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 font-mono flex items-center justify-between">
-                      <span>Dev Simulation Code: <strong>{devOtpHint}</strong></span>
-                      <button
-                        type="button"
-                        onClick={() => setOtpCode(devOtpHint)}
-                        className="text-[11px] text-amber-700 font-bold underline cursor-pointer"
-                      >
-                        Auto-Fill
-                      </button>
-                    </div>
-                  )}
+                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-800 flex items-center gap-2">
+                    <Mail className="w-4 h-4 text-blue-600 shrink-0" />
+                    <span>Real-time verification: Enter the 6-digit OTP code received in <strong>{newEmail}</strong> inbox.</span>
+                  </div>
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">

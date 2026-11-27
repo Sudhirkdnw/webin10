@@ -384,36 +384,39 @@ export class AuthService {
       },
     });
 
-    // Send verification email via MailService
-    try {
-      await this.mailService.sendMail({
-        to: newEmail,
-        subject: `🔐 Webin10 Security: Verification Code ${otp} to update your Admin Email`,
-        html: `
-          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 540px; margin: 0 auto; padding: 32px 24px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;">
-            <div style="text-align: center; margin-bottom: 24px;">
-              <div style="display: inline-block; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); line-height: 44px; color: #0f172a; font-weight: 900; font-size: 22px;">W</div>
-              <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 12px 0 4px 0;">Verify Your New Email Address</h2>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">Webin10 Super Administrator Security</p>
-            </div>
-            <p style="font-size: 14px; color: #334155; line-height: 1.6;">Hello <strong>${admin.name || 'Administrator'}</strong>,</p>
-            <p style="font-size: 14px; color: #334155; line-height: 1.6;">You have requested to change your platform administrator email address from <strong>${currentEmail}</strong> to <strong>${newEmail}</strong>.</p>
-            <p style="font-size: 14px; color: #334155; line-height: 1.6;">Please enter the 6-digit verification code below to authorize this update:</p>
-            <div style="text-align: center; margin: 28px 0;">
-              <span style="display: inline-block; font-size: 32px; font-weight: 900; letter-spacing: 6px; color: #0f172a; background: #f1f5f9; padding: 14px 28px; border-radius: 12px; border: 2px dashed #cbd5e1; font-family: monospace;">${otp}</span>
-            </div>
-            <p style="font-size: 13px; color: #64748b; line-height: 1.6;">This code is valid for <strong>10 minutes</strong>. If you did not make this request, please ignore this email and verify your account security immediately.</p>
-            <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 24px 0;" />
-            <p style="font-size: 11px; color: #94a3b8; text-align: center; margin: 0;">© 2026 Webin10 Platform OS. All rights reserved.</p>
+    // Send verification email via MailService (Real Production SMTP)
+    const mailResult = await this.mailService.sendMail({
+      to: newEmail,
+      subject: `🔐 Webin10 Security: Verification Code ${otp} to update your Admin Email`,
+      html: `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 540px; margin: 0 auto; padding: 32px 24px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;">
+          <div style="text-align: center; margin-bottom: 24px;">
+            <div style="display: inline-block; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); line-height: 44px; color: #0f172a; font-weight: 900; font-size: 22px;">W</div>
+            <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 12px 0 4px 0;">Verify Your New Email Address</h2>
+            <p style="font-size: 13px; color: #64748b; margin: 0;">Webin10 Super Administrator Security</p>
           </div>
-        `,
-        text: `Your Webin10 email change verification code is: ${otp}. Valid for 10 minutes.`,
-      });
-    } catch (mailErr: any) {
-      this.logger.warn(`Could not dispatch email via SMTP: ${mailErr.message}. Fallback logged.`);
+          <p style="font-size: 14px; color: #334155; line-height: 1.6;">Hello <strong>${admin.name || 'Administrator'}</strong>,</p>
+          <p style="font-size: 14px; color: #334155; line-height: 1.6;">You have requested to change your platform administrator email address from <strong>${currentEmail}</strong> to <strong>${newEmail}</strong>.</p>
+          <p style="font-size: 14px; color: #334155; line-height: 1.6;">Please enter the 6-digit verification code below to authorize this update:</p>
+          <div style="text-align: center; margin: 28px 0;">
+            <span style="display: inline-block; font-size: 32px; font-weight: 900; letter-spacing: 6px; color: #0f172a; background: #f1f5f9; padding: 14px 28px; border-radius: 12px; border: 2px dashed #cbd5e1; font-family: monospace;">${otp}</span>
+          </div>
+          <p style="font-size: 13px; color: #64748b; line-height: 1.6;">This code is valid for <strong>10 minutes</strong>. If you did not make this request, please ignore this email and verify your account security immediately.</p>
+          <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 24px 0;" />
+          <p style="font-size: 11px; color: #94a3b8; text-align: center; margin: 0;">© 2026 Webin10 Platform OS. All rights reserved.</p>
+        </div>
+      `,
+      text: `Your Webin10 email change verification code is: ${otp}. Valid for 10 minutes.`,
+    });
+
+    if (!mailResult.success) {
+      this.logger.error(`[Email Verification Failed] Could not dispatch OTP email to ${newEmail}: ${mailResult.message}`);
+      throw new BadRequestException(
+        `Failed to send verification code to ${newEmail}: ${mailResult.message}. Please verify your email address and ensure SMTP is configured.`
+      );
     }
 
-    this.logger.log(`[Email Change OTP] Admin '${adminId}' requested change to '${newEmail}'. OTP: ${otp}`);
+    this.logger.log(`[Email Change OTP Dispatched] 6-digit code sent to '${newEmail}'. MessageId: ${mailResult.messageId}`);
 
     await this.auditService.log({
       actorId: adminId,
@@ -421,15 +424,14 @@ export class AuthService {
       action: 'profile.email_change_requested',
       entity: 'platform_admins',
       entityId: adminId,
-      details: { currentEmail, newEmail },
+      details: { currentEmail, newEmail, messageId: mailResult.messageId },
       ipAddress: ip,
     });
 
     return {
       success: true,
-      message: `A 6-digit verification code has been sent to ${newEmail}`,
+      message: `A 6-digit verification code has been dispatched to ${newEmail}. Please check your inbox.`,
       expiresIn: 600,
-      devOtp: process.env.NODE_ENV !== 'production' ? otp : undefined,
     };
   }
 

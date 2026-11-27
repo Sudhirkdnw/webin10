@@ -47,27 +47,26 @@ export class MailService {
   constructor(private readonly prisma: PrismaService) {}
 
   /**
-   * Fetch current SMTP configuration from system settings.
+   * Fetch current SMTP configuration from system settings and fallback to environment variables.
    */
   async getMailConfig(): Promise<SmtpConfig> {
     const setting = await this.prisma.systemSetting.findUnique({
       where: { key: 'mail_settings' },
     });
 
-    if (!setting || !setting.value) {
-      return {
-        provider: 'google',
-        host: 'smtp.gmail.com',
-        port: 587,
-        secure: false,
-        username: 'webin10.in@gmail.com',
-        fromEmail: 'webin10.in@gmail.com',
-        fromName: 'Webin10 Platform',
-        replyTo: 'support@webin10.com',
-      };
-    }
+    const dbConfig = (setting?.value || {}) as Partial<SmtpConfig>;
 
-    return setting.value as unknown as SmtpConfig;
+    return {
+      provider: dbConfig.provider || process.env.SMTP_PROVIDER || 'google',
+      host: dbConfig.host || process.env.SMTP_HOST || 'smtp.gmail.com',
+      port: Number(dbConfig.port || process.env.SMTP_PORT) || 587,
+      secure: dbConfig.secure !== undefined ? Boolean(dbConfig.secure) : (process.env.SMTP_SECURE === 'true'),
+      username: dbConfig.username || process.env.SMTP_USER || 'webin10.in@gmail.com',
+      password: dbConfig.password || process.env.SMTP_PASSWORD || '',
+      fromEmail: dbConfig.fromEmail || process.env.SMTP_FROM_EMAIL || dbConfig.username || 'webin10.in@gmail.com',
+      fromName: dbConfig.fromName || process.env.SMTP_FROM_NAME || 'Webin10 Platform',
+      replyTo: dbConfig.replyTo || process.env.SMTP_REPLY_TO || 'support@webin10.com',
+    };
   }
 
   /**
@@ -153,12 +152,11 @@ export class MailService {
     let messageId = `msg_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     let status: EmailMessageStatus = EmailMessageStatus.SENT;
     let errorMessage: string | null = null;
-    let isMock = false;
 
     if (!config.password) {
-      // In development / local testing without SMTP password, gracefully simulate success
-      this.logger.log(`[Dev Simulation] SMTP password not set. Simulating email dispatch to ${options.to}`);
-      isMock = true;
+      status = EmailMessageStatus.FAILED;
+      errorMessage = 'SMTP configuration is incomplete (missing password). Please configure SMTP in Super Admin Settings -> Mail Settings or set SMTP_PASSWORD in .env';
+      this.logger.error(`[SMTP Error] Cannot dispatch email to ${options.to}: ${errorMessage}`);
     } else {
       try {
         const transporter = this.createTransporter(config);
@@ -174,7 +172,7 @@ export class MailService {
         });
 
         messageId = info.messageId;
-        this.logger.log(`Email dispatched to ${options.to}. MessageId: ${messageId}`);
+        this.logger.log(`[Production SMTP] Real email dispatched to ${options.to}. MessageId: ${messageId}`);
       } catch (err: any) {
         this.logger.error(`Failed to send email to ${options.to}: ${err.message}`);
         status = EmailMessageStatus.FAILED;
@@ -205,9 +203,9 @@ export class MailService {
         success: status === EmailMessageStatus.SENT,
         messageId,
         logId: log.id,
-        isMock,
+        isMock: false,
         message: status === EmailMessageStatus.SENT
-          ? (isMock ? 'Email simulated successfully (Mock mode)' : 'Email dispatched successfully')
+          ? 'Email dispatched successfully via SMTP'
           : `Failed: ${errorMessage}`,
       };
     } catch (dbErr: any) {
@@ -215,8 +213,10 @@ export class MailService {
       return {
         success: status === EmailMessageStatus.SENT,
         messageId,
-        isMock,
-        message: 'Email processed',
+        isMock: false,
+        message: status === EmailMessageStatus.SENT
+          ? 'Email dispatched successfully via SMTP'
+          : `Failed: ${errorMessage}`,
       };
     }
   }
