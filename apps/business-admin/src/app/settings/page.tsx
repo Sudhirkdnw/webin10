@@ -79,6 +79,9 @@ export default function BusinessSettingsPage() {
           logoUrl: d.logoUrl || '',
           categoryName: d.categoryName || 'Fitness & Wellness',
         });
+        if (d.logoUrl) {
+          updateLogo(d.logoUrl);
+        }
       }
     } catch (err) {
       console.error('Failed to load profile:', err);
@@ -121,10 +124,7 @@ export default function BusinessSettingsPage() {
         if (form.name.trim()) {
           localStorage.setItem('webin10_active_tenant_name', form.name.trim());
         }
-        if (form.logoUrl.trim()) {
-          localStorage.setItem('webin10_active_tenant_logo', form.logoUrl.trim());
-          window.dispatchEvent(new CustomEvent('webin10_tenant_logo_updated', { detail: { logoUrl: form.logoUrl.trim() } }));
-        }
+        updateLogo(form.logoUrl.trim());
       } else {
         setErrorMsg(json.error?.message || 'Failed to update profile settings.');
       }

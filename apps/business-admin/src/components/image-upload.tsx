@@ -56,8 +56,9 @@ export function ImageUpload({
       });
 
       const json = await res.json();
-      if (json.success && json.url) {
-        onChange(json.url);
+      const uploadedUrl = json.data?.url || json.url;
+      if (uploadedUrl) {
+        onChange(uploadedUrl);
       } else {
         // Fallback to Base64 Data URL if server upload endpoint encounters an issue
         const reader = new FileReader();

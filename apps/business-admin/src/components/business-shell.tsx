@@ -280,33 +280,61 @@ interface NavGroup {
         </div>
       )}
 
+      {/* Global Hidden File Input for instant 1-click brand logo / avatar upload */}
+      <input
+        type="file"
+        ref={fileInputRef}
+        accept="image/*"
+        className="hidden"
+        onChange={handleHeaderLogoUpload}
+      />
+
       <div className="flex-1 flex">
         {/* SIDEBAR (Desktop) */}
         <aside className={`hidden lg:flex lg:flex-col lg:w-64 bg-white border-r border-slate-200/80 fixed z-30 ${isImpersonating ? 'top-10 bottom-0' : 'inset-y-0'}`}>
           {/* Brand Header */}
           <div className="h-16 flex items-center justify-between px-5 border-b border-slate-100 bg-white">
-            <Link href="/dashboard" className="flex items-center gap-2.5 min-w-0 group">
-              {logoUrl ? (
-                <img
-                  src={logoUrl}
-                  alt={tenantName || 'Brand Logo'}
-                  className="w-9 h-9 rounded-xl object-contain bg-white border border-slate-200/80 shadow-xs shrink-0 group-hover:scale-105 transition-transform p-0.5"
-                />
-              ) : (
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-md shadow-emerald-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                  {(tenantName || 'W').charAt(0).toUpperCase()}
-                </div>
-              )}
-              <div className="min-w-0">
-                <span className="font-extrabold text-slate-900 tracking-tight text-sm block leading-tight truncate">
+            <div className="flex items-center gap-2.5 min-w-0">
+              {/* Click to Upload Brand Logo */}
+              <div className="relative group shrink-0">
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isHeaderUploading}
+                  className="relative cursor-pointer block rounded-xl focus:outline-none"
+                  title="Click to upload/change brand logo instantly"
+                >
+                  {isHeaderUploading ? (
+                    <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-xs">
+                      <Loader2 className="w-4 h-4 animate-spin text-cyan-400" />
+                    </div>
+                  ) : logoUrl ? (
+                    <img
+                      src={logoUrl}
+                      alt={tenantName || 'Brand Logo'}
+                      className="w-9 h-9 rounded-xl object-contain bg-white border border-slate-200/80 shadow-xs shrink-0 group-hover:scale-105 group-hover:ring-2 group-hover:ring-emerald-500 transition-all p-0.5"
+                    />
+                  ) : (
+                    <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-md shadow-emerald-500/20 shrink-0 group-hover:scale-105 group-hover:ring-2 group-hover:ring-emerald-500 transition-all">
+                      {(tenantName || 'W').charAt(0).toUpperCase()}
+                    </div>
+                  )}
+                  <span className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 shadow-xs border border-slate-200 text-slate-500 group-hover:text-emerald-600 transition-colors">
+                    <Camera className="w-2.5 h-2.5" />
+                  </span>
+                </button>
+              </div>
+
+              <Link href="/dashboard" className="min-w-0 group hover:opacity-85 transition-opacity">
+                <span className="font-extrabold text-slate-900 tracking-tight text-sm block leading-tight truncate group-hover:text-emerald-600 transition-colors">
                   {tenantName || 'Webin10'}
                 </span>
                 <span className="text-[10px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                   <span>{categoryName || 'Business OS'}</span>
                 </span>
-              </div>
-            </Link>
+              </Link>
+            </div>
           </div>
 
           {/* Plan Pill */}
@@ -468,15 +496,6 @@ interface NavGroup {
               <div className="h-4 w-px bg-slate-200"></div>
 
               <div className="flex items-center gap-2">
-                {/* Hidden File Input for instant 1-click header photo change */}
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  accept="image/*"
-                  className="hidden"
-                  onChange={handleHeaderLogoUpload}
-                />
-
                 <div className="relative group">
                   <button
                     type="button"
@@ -534,23 +553,34 @@ interface NavGroup {
           >
             {/* Header with Close Button */}
             <div className="h-16 flex items-center justify-between px-5 border-b border-slate-100 bg-white shrink-0">
-              <Link
-                href="/dashboard"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2.5 min-w-0"
-              >
-                {logoUrl ? (
-                  <img
-                    src={logoUrl}
-                    alt={tenantName || 'Brand Logo'}
-                    className="w-9 h-9 rounded-xl object-contain bg-white border border-slate-200 shadow-xs shrink-0 p-0.5"
-                  />
-                ) : (
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-sm">
-                    {(tenantName || 'W').charAt(0).toUpperCase()}
-                  </div>
-                )}
-                <div className="min-w-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isHeaderUploading}
+                  className="relative cursor-pointer block rounded-xl focus:outline-none shrink-0"
+                  title="Click to change brand logo"
+                >
+                  {logoUrl ? (
+                    <img
+                      src={logoUrl}
+                      alt={tenantName || 'Brand Logo'}
+                      className="w-9 h-9 rounded-xl object-contain bg-white border border-slate-200 shadow-xs shrink-0 p-0.5"
+                    />
+                  ) : (
+                    <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-sm">
+                      {(tenantName || 'W').charAt(0).toUpperCase()}
+                    </div>
+                  )}
+                  <span className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 shadow-xs border border-slate-200 text-slate-500">
+                    <Camera className="w-2.5 h-2.5" />
+                  </span>
+                </button>
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="min-w-0"
+                >
                   <span className="font-extrabold text-slate-900 tracking-tight text-sm block leading-tight truncate">
                     {tenantName || 'Webin10'}
                   </span>
@@ -558,8 +588,8 @@ interface NavGroup {
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span>{categoryName || 'Business OS'}</span>
                   </span>
-                </div>
-              </Link>
+                </Link>
+              </div>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}

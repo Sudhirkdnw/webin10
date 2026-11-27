@@ -111,6 +111,9 @@ export function useActiveTenant(): ActiveTenantInfo {
               if (res.data.logoUrl) {
                 setLogoUrl(res.data.logoUrl);
                 localStorage.setItem('webin10_active_tenant_logo', res.data.logoUrl);
+              } else if (res.data.logoUrl === '' || res.data.logoUrl === null) {
+                setLogoUrl('');
+                localStorage.removeItem('webin10_active_tenant_logo');
               }
             } else {
               console.warn(`Tenant '${targetId}' not found in database. Clearing stale storage.`);
