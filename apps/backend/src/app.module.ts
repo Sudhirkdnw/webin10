@@ -22,6 +22,7 @@ import { LogRetentionModule } from './modules/log-retention/log-retention.module
 import { BillingModule } from './modules/billing/billing.module';
 import { AnnouncementsModule } from './modules/announcements/announcements.module';
 import { CouponsModule } from './modules/coupons/coupons.module';
+import { CmsModule } from './modules/cms/cms.module';
 
 @Module({
   imports: [
@@ -51,6 +52,7 @@ import { CouponsModule } from './modules/coupons/coupons.module';
     BillingModule,
     AnnouncementsModule,
     CouponsModule,
+    CmsModule,
   ],
 })
 export class AppModule {}

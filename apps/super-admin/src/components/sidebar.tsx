@@ -23,6 +23,7 @@ import {
   Activity,
   Megaphone,
   Ticket,
+  Globe,
   X,
 } from 'lucide-react';
 
@@ -35,6 +36,7 @@ const navigation = [
   { name: 'Subscription Plans', href: '/plans', icon: CreditCard },
   { name: 'Revenue & Billing Hub', href: '/billing', icon: Receipt },
   { name: 'Coupons & Vouchers', href: '/coupons', icon: Ticket },
+  { name: 'Landing Page CMS', href: '/cms', icon: Globe },
   { name: 'Announcements & Banners', href: '/announcements', icon: Megaphone },
   { name: 'System Telemetry & Health', href: '/system-telemetry', icon: Activity },
   { name: 'WhatsApp & Messaging', href: '/whatsapp-management', icon: MessageSquare },
