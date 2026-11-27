@@ -1609,6 +1609,274 @@ export class TenantSelfService {
       message: `Starter pack populated successfully for ${tenant.name} (${catSlug})!`,
     };
   }
+
+  // ==========================================
+  // MODULE PERSISTENCE: BATCHES & COURSES
+  // ==========================================
+  async getBatches(tenantId: string, search?: string, status?: string) {
+    const where: any = { tenantId };
+    if (status && status !== 'ALL') where.status = status;
+    if (search) {
+      where.OR = [
+        { name: { contains: search, mode: 'insensitive' } },
+        { instructor: { contains: search, mode: 'insensitive' } },
+        { schedule: { contains: search, mode: 'insensitive' } },
+      ];
+    }
+    let batches = await this.prisma.batch.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+    });
+
+    // If tenant has no batches yet, seed initial starter batches
+    if (batches.length === 0 && !search && (!status || status === 'ALL')) {
+      const tenant = await this.prisma.tenant.findUnique({ where: { id: tenantId }, include: { category: true } });
+      const isEdu = tenant?.category?.slug?.includes('coaching') || tenant?.category?.slug?.includes('education') || tenant?.category?.slug?.includes('tuition');
+      
+      const seedData = isEdu ? [
+        {
+          tenantId,
+          name: 'Class 12 - Physics & Chemistry Target 2027',
+          instructor: 'Er. Alok Verma',
+          schedule: 'Mon, Wed, Fri (05:00 PM - 07:00 PM)',
+          capacity: 40,
+          enrolled: 32,
+          fee: '₹18,000 / year',
+          status: 'ACTIVE',
+        },
+        {
+          tenantId,
+          name: 'NEET Dropper Medical Batch A',
+          instructor: 'Dr. Neha Saxena',
+          schedule: 'Daily (09:00 AM - 01:00 PM)',
+          capacity: 45,
+          enrolled: 45,
+          fee: '₹35,000 / year',
+          status: 'FULL',
+        },
+        {
+          tenantId,
+          name: 'Class 10 CBSE Board Crash Course',
+          instructor: 'S. K. Gupta',
+          schedule: 'Tue, Thu, Sat (04:00 PM - 06:00 PM)',
+          capacity: 35,
+          enrolled: 18,
+          fee: '₹12,000 / batch',
+          status: 'ACTIVE',
+        },
+      ] : [
+        {
+          tenantId,
+          name: 'Morning Functional Strength Batch',
+          instructor: 'Coach Vikram Singh',
+          schedule: 'Mon - Fri (06:30 AM - 08:00 AM)',
+          capacity: 30,
+          enrolled: 24,
+          fee: '₹4,500 / month',
+          status: 'ACTIVE',
+        },
+        {
+          tenantId,
+          name: 'Evening High-Intensity Cardio Squad',
+          instructor: 'Coach Sneha Roy',
+          schedule: 'Mon, Wed, Fri (06:00 PM - 07:30 PM)',
+          capacity: 25,
+          enrolled: 25,
+          fee: '₹5,000 / month',
+          status: 'FULL',
+        },
+      ];
+
+      await this.prisma.batch.createMany({ data: seedData });
+      batches = await this.prisma.batch.findMany({ where, orderBy: { createdAt: 'desc' } });
+    }
+
+    const totalCapacity = batches.reduce((sum, b) => sum + (b.capacity || 0), 0);
+    const totalEnrolled = batches.reduce((sum, b) => sum + (b.enrolled || 0), 0);
+
+    return {
+      success: true,
+      batches,
+      stats: {
+        total: batches.length,
+        active: batches.filter((b) => b.status === 'ACTIVE').length,
+        totalEnrolled,
+        totalCapacity,
+        averageOccupancyPct: totalCapacity > 0 ? Math.round((totalEnrolled / totalCapacity) * 100) : 0,
+      },
+    };
+  }
+
+  async createBatch(tenantId: string, dto: {
+    name: string;
+    instructor?: string;
+    schedule?: string;
+    capacity?: number;
+    fee?: string;
+    roomNo?: string;
+    status?: string;
+  }) {
+    const batch = await this.prisma.batch.create({
+      data: {
+        tenantId,
+        name: dto.name,
+        instructor: dto.instructor || 'Lead Faculty',
+        schedule: dto.schedule || 'Standard Schedule',
+        capacity: Number(dto.capacity) || 40,
+        enrolled: 0,
+        fee: dto.fee || '₹10,000',
+        roomNo: dto.roomNo || null,
+        status: dto.status || 'ACTIVE',
+      },
+    });
+    return { success: true, data: batch, message: 'Batch created successfully!' };
+  }
+
+  async updateBatch(tenantId: string, id: string, dto: Partial<{
+    name: string;
+    instructor: string;
+    schedule: string;
+    capacity: number;
+    enrolled: number;
+    fee: string;
+    roomNo: string;
+    status: string;
+  }>) {
+    const updated = await this.prisma.batch.updateMany({
+      where: { id, tenantId },
+      data: dto,
+    });
+    return { success: true, updated };
+  }
+
+  async deleteBatch(tenantId: string, id: string) {
+    await this.prisma.batch.deleteMany({
+      where: { id, tenantId },
+    });
+    return { success: true, message: 'Batch deleted successfully!' };
+  }
+
+  // ==========================================
+  // MODULE PERSISTENCE: BUSINESS EXPENSES
+  // ==========================================
+  async getExpenses(tenantId: string, search?: string, category?: string) {
+    const where: any = { tenantId };
+    if (category && category !== 'ALL') where.category = category;
+    if (search) {
+      where.OR = [
+        { title: { contains: search, mode: 'insensitive' } },
+        { category: { contains: search, mode: 'insensitive' } },
+        { vendor: { contains: search, mode: 'insensitive' } },
+      ];
+    }
+    let expenses = await this.prisma.expense.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+    });
+
+    // If tenant has no expenses yet, seed realistic starter operational expenses
+    if (expenses.length === 0 && !search && (!category || category === 'ALL')) {
+      const seedData = [
+        {
+          tenantId,
+          title: 'Electricity & Power Bill (Commercial)',
+          category: 'Utilities',
+          amount: 14500,
+          paidVia: 'UPI',
+          date: '20 Nov 2026',
+        },
+        {
+          tenantId,
+          title: 'Premises Monthly Rent',
+          category: 'Rent',
+          amount: 45000,
+          paidVia: 'Bank IMPS',
+          date: '01 Nov 2026',
+        },
+        {
+          tenantId,
+          title: 'Cleaning, Sanitation & Pest Control',
+          category: 'Maintenance',
+          amount: 3200,
+          paidVia: 'Cash',
+          date: '15 Nov 2026',
+        },
+        {
+          tenantId,
+          title: 'High-speed Fiber Internet & Telephony',
+          category: 'Utilities',
+          amount: 1800,
+          paidVia: 'Card',
+          date: '10 Nov 2026',
+        },
+      ];
+
+      await this.prisma.expense.createMany({ data: seedData });
+      expenses = await this.prisma.expense.findMany({ where, orderBy: { createdAt: 'desc' } });
+    }
+
+    const totalExpense = expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+    const byCategory: Record<string, number> = {};
+    for (const exp of expenses) {
+      const cat = exp.category || 'General';
+      byCategory[cat] = (byCategory[cat] || 0) + Number(exp.amount || 0);
+    }
+
+    let topCategory = 'Rent & Premises';
+    let maxAmount = 0;
+    for (const [cat, amt] of Object.entries(byCategory)) {
+      if (amt > maxAmount) {
+        maxAmount = amt;
+        topCategory = cat;
+      }
+    }
+
+    return {
+      success: true,
+      expenses,
+      stats: {
+        totalExpense,
+        count: expenses.length,
+        topCategory,
+        topCategoryAmount: maxAmount,
+        byCategory,
+      },
+    };
+  }
+
+  async createExpense(tenantId: string, dto: {
+    title: string;
+    category?: string;
+    amount: number;
+    paidVia?: string;
+    date?: string;
+    vendor?: string;
+    notes?: string;
+    receiptUrl?: string;
+  }) {
+    const expense = await this.prisma.expense.create({
+      data: {
+        tenantId,
+        title: dto.title,
+        category: dto.category || 'Utilities',
+        amount: Number(dto.amount) || 0,
+        paidVia: dto.paidVia || 'UPI',
+        date: dto.date || new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+        vendor: dto.vendor || null,
+        notes: dto.notes || null,
+        receiptUrl: dto.receiptUrl || null,
+        status: 'PAID',
+      },
+    });
+    return { success: true, data: expense, message: 'Expense recorded successfully!' };
+  }
+
+  async deleteExpense(tenantId: string, id: string) {
+    await this.prisma.expense.deleteMany({
+      where: { id, tenantId },
+    });
+    return { success: true, message: 'Expense record deleted successfully!' };
+  }
 }
 
 

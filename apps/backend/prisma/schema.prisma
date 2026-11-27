@@ -114,6 +114,8 @@ model Tenant {
   khataEntries        KhataEntry[]
   appointmentsList    Appointment[]
   inventoryItems      InventoryItem[]
+  batches             Batch[]
+  expenses            Expense[]
 
   @@index([status])
   @@index([categoryId])
@@ -1043,6 +1045,53 @@ model InventoryItem {
   @@index([tenantId, sku])
   @@map("inventory_items")
 }
+
+model Batch {
+  id          String    @id @default(uuid()) @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  name        String
+  code        String?
+  instructor  String?   @default("Lead Faculty")
+  schedule    String?   @default("Standard Schedule")
+  roomNo      String?   @map("room_no")
+  capacity    Int       @default(40)
+  enrolled    Int       @default(0)
+  fee         String?   @default("₹10,000")
+  status      String    @default("ACTIVE") // "ACTIVE" | "FULL" | "COMPLETED" | "UPCOMING"
+  startDate   DateTime? @map("start_date")
+  endDate     DateTime? @map("end_date")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@map("batches")
+}
+
+model Expense {
+  id          String    @id @default(uuid()) @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  title       String
+  category    String    @default("Utilities") // "Utilities" | "Rent" | "Maintenance" | "Staff Welfare" | "Marketing" | "Other"
+  amount      Float
+  paidVia     String    @default("UPI") @map("paid_via") // "UPI" | "Cash" | "Bank IMPS" | "Card"
+  date        String    // YYYY-MM-DD or readable date
+  receiptUrl  String?   @map("receipt_url")
+  vendor      String?
+  status      String    @default("PAID") // "PAID" | "PENDING"
+  notes       String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([tenantId, category])
+  @@map("expenses")
+}
+
 
 
 

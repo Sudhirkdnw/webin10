@@ -332,5 +332,96 @@ export class TenantSelfServiceController {
   async seedStarterData(@Param('tenantId') tenantId: string) {
     return this.selfService.seedStarterData(tenantId);
   }
+
+  // ==========================================
+  // MODULE PERSISTENCE: BATCHES & COURSES
+  // ==========================================
+  @Get('batches')
+  @ApiOperation({ summary: 'Get batches, timetables and student capacity stats' })
+  async getBatches(
+    @Param('tenantId') tenantId: string,
+    @Query('search') search?: string,
+    @Query('status') status?: string,
+  ) {
+    return this.selfService.getBatches(tenantId, search, status);
+  }
+
+  @Post('batches')
+  @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({ summary: 'Create new batch / course timetable' })
+  async createBatch(
+    @Param('tenantId') tenantId: string,
+    @Body() dto: {
+      name: string;
+      instructor?: string;
+      schedule?: string;
+      capacity?: number;
+      fee?: string;
+      roomNo?: string;
+      status?: string;
+    },
+  ) {
+    return this.selfService.createBatch(tenantId, dto);
+  }
+
+  @Put('batches/:id')
+  @ApiOperation({ summary: 'Update existing batch details' })
+  async updateBatch(
+    @Param('tenantId') tenantId: string,
+    @Param('id') id: string,
+    @Body() dto: any,
+  ) {
+    return this.selfService.updateBatch(tenantId, id, dto);
+  }
+
+  @Delete('batches/:id')
+  @ApiOperation({ summary: 'Delete batch timetable' })
+  async deleteBatch(
+    @Param('tenantId') tenantId: string,
+    @Param('id') id: string,
+  ) {
+    return this.selfService.deleteBatch(tenantId, id);
+  }
+
+  // ==========================================
+  // MODULE PERSISTENCE: BUSINESS EXPENSES
+  // ==========================================
+  @Get('expenses')
+  @ApiOperation({ summary: 'Get business operating expenses & P&L breakdown' })
+  async getExpenses(
+    @Param('tenantId') tenantId: string,
+    @Query('search') search?: string,
+    @Query('category') category?: string,
+  ) {
+    return this.selfService.getExpenses(tenantId, search, category);
+  }
+
+  @Post('expenses')
+  @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({ summary: 'Record new business operating expense' })
+  async createExpense(
+    @Param('tenantId') tenantId: string,
+    @Body() dto: {
+      title: string;
+      category?: string;
+      amount: number;
+      paidVia?: string;
+      date?: string;
+      vendor?: string;
+      notes?: string;
+      receiptUrl?: string;
+    },
+  ) {
+    return this.selfService.createExpense(tenantId, dto);
+  }
+
+  @Delete('expenses/:id')
+  @ApiOperation({ summary: 'Delete recorded expense' })
+  async deleteExpense(
+    @Param('tenantId') tenantId: string,
+    @Param('id') id: string,
+  ) {
+    return this.selfService.deleteExpense(tenantId, id);
+  }
 }
 
