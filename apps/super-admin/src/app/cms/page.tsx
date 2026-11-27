@@ -21,13 +21,16 @@ import {
   Trash2,
   Loader2,
   Check,
+  BookOpen,
+  ArrowRight,
 } from 'lucide-react';
+import Link from 'next/link';
 
 export default function LandingCmsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
-  const [activeTab, setActiveTab] = useState<'hero' | 'metrics' | 'features' | 'services' | 'whyChoose' | 'testimonials' | 'pricing' | 'footer'>('hero');
+  const [activeTab, setActiveTab] = useState<'hero' | 'metrics' | 'features' | 'about' | 'services' | 'whyChoose' | 'testimonials' | 'pricing' | 'footer'>('hero');
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [data, setData] = useState<any>(null);
 
@@ -191,11 +194,12 @@ export default function LandingCmsPage() {
             { id: 'hero', label: '1. Hero & Alert Bar', icon: Sparkles },
             { id: 'metrics', label: '2. Metrics Bar', icon: BarChart3 },
             { id: 'features', label: '3. Core Features', icon: Layers },
-            { id: 'services', label: '4. Capabilities', icon: CheckCircle2 },
-            { id: 'whyChoose', label: '5. Why Choose Us', icon: HelpCircle },
-            { id: 'testimonials', label: '6. Reviews', icon: MessageSquare },
-            { id: 'pricing', label: '7. Pricing Plans', icon: DollarSign },
-            { id: 'footer', label: '8. Footer & Contact', icon: Building },
+            { id: 'about', label: '4. About Us', icon: BookOpen },
+            { id: 'services', label: '5. Capabilities', icon: CheckCircle2 },
+            { id: 'whyChoose', label: '6. Why Choose Us', icon: HelpCircle },
+            { id: 'testimonials', label: '7. Reviews', icon: MessageSquare },
+            { id: 'pricing', label: '8. Pricing Plans', icon: DollarSign },
+            { id: 'footer', label: '9. Footer & Contact', icon: Building },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -490,7 +494,127 @@ export default function LandingCmsPage() {
           </div>
         )}
 
-        {/* TAB 4: SERVICES */}
+        {/* TAB 4: ABOUT US */}
+        {activeTab === 'about' && (
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
+            <div>
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">About Webin10 Section</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Detailed company pitch, value proposition bullets, and secondary call to action.</p>
+            </div>
+
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Section Sub-title
+                  </label>
+                  <input
+                    type="text"
+                    value={data.about?.subTitle || ''}
+                    onChange={(e) =>
+                      setData({ ...data, about: { ...data.about, subTitle: e.target.value } })
+                    }
+                    placeholder="e.g. ABOUT WEBIN10"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Main Heading
+                  </label>
+                  <input
+                    type="text"
+                    value={data.about?.title || ''}
+                    onChange={(e) =>
+                      setData({ ...data, about: { ...data.about, title: e.target.value } })
+                    }
+                    placeholder="e.g. Operate your club with Webin10 OS"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Detailed Description Paragraph
+                </label>
+                <textarea
+                  rows={4}
+                  value={data.about?.description || ''}
+                  onChange={(e) =>
+                    setData({ ...data, about: { ...data.about, description: e.target.value } })
+                  }
+                  placeholder="Explain why Webin10 is built specifically for Indian service entrepreneurs..."
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Highlight Bullet Point #1
+                  </label>
+                  <input
+                    type="text"
+                    value={data.about?.bullet1 || ''}
+                    onChange={(e) =>
+                      setData({ ...data, about: { ...data.about, bullet1: e.target.value } })
+                    }
+                    placeholder="e.g. Instant Dual-OTP (Email + Phone) Onboarding"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Highlight Bullet Point #2
+                  </label>
+                  <input
+                    type="text"
+                    value={data.about?.bullet2 || ''}
+                    onChange={(e) =>
+                      setData({ ...data, about: { ...data.about, bullet2: e.target.value } })
+                    }
+                    placeholder="e.g. Multi-Branch & Multi-Role Staff Security with Granular Permissions"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    CTA Button Text
+                  </label>
+                  <input
+                    type="text"
+                    value={data.about?.ctaText || ''}
+                    onChange={(e) =>
+                      setData({ ...data, about: { ...data.about, ctaText: e.target.value } })
+                    }
+                    placeholder="e.g. START 14-DAY FREE TRIAL"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    CTA Destination Link
+                  </label>
+                  <input
+                    type="text"
+                    value={data.about?.ctaLink || ''}
+                    onChange={(e) =>
+                      setData({ ...data, about: { ...data.about, ctaLink: e.target.value } })
+                    }
+                    placeholder="e.g. /register"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 5: SERVICES */}
         {activeTab === 'services' && (
           <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
             <div>
@@ -684,121 +808,117 @@ export default function LandingCmsPage() {
           </div>
         )}
 
-        {/* TAB 7: PRICING */}
+        {/* TAB 8: PRICING */}
         {activeTab === 'pricing' && (
           <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
-            <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">Pricing Plans & Tiers</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Configure public subscription plans, price tags, and highlighted perks.</p>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">Pricing Plans & Tiers</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Headings, trial notes, and live subscription packages from your database.</p>
+              </div>
+              <Link
+                href="/plans"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 rounded-xl text-xs font-semibold transition-colors"
+              >
+                <span>Manage Plans & Quotas in /plans</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {/* Live Database Sync Callout */}
+            <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-start gap-3">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+              <div className="text-xs text-emerald-900 dark:text-emerald-200 space-y-0.5">
+                <div className="font-bold">Live Database Synced from Subscription Plans</div>
+                <div className="text-emerald-700 dark:text-emerald-300">
+                  Plan prices, active member caps, staff accounts, and custom quotas are automatically pulled from your <strong>Subscription Plans</strong> database model. When you update plans in <code>/plans</code>, the landing page updates automatically!
+                </div>
+              </div>
             </div>
 
             <div className="space-y-4">
-              {(data.pricing?.plans || []).map((p: any, idx: number) => (
-                <div
-                  key={idx}
-                  className={`p-5 rounded-2xl border transition-all space-y-3.5 ${
-                    p.highlighted
-                      ? 'border-emerald-500/50 bg-emerald-50/20 dark:bg-emerald-950/20 shadow-xs'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-slate-900 dark:text-white">{p.name}</span>
-                      {p.badge && (
-                        <span className="px-2 py-0.5 text-[10px] bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded font-semibold">
-                          {p.badge}
-                        </span>
-                      )}
-                    </div>
-                    <label className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={!!p.highlighted}
-                        onChange={(e) => {
-                          const copy = [...data.pricing.plans];
-                          copy[idx].highlighted = e.target.checked;
-                          setData({ ...data, pricing: { ...data.pricing, plans: copy } });
-                        }}
-                        className="rounded text-emerald-600"
-                      />
-                      <span>Highlight as Recommended / Popular</span>
-                    </label>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div>
-                      <label className="block text-[11px] font-medium text-slate-500 mb-1">Price (e.g. ₹999)</label>
-                      <input
-                        type="text"
-                        value={p.price}
-                        onChange={(e) => {
-                          const copy = [...data.pricing.plans];
-                          copy[idx].price = e.target.value;
-                          setData({ ...data, pricing: { ...data.pricing, plans: copy } });
-                        }}
-                        className="w-full px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-medium text-slate-500 mb-1">Billing Period</label>
-                      <input
-                        type="text"
-                        value={p.period}
-                        onChange={(e) => {
-                          const copy = [...data.pricing.plans];
-                          copy[idx].period = e.target.value;
-                          setData({ ...data, pricing: { ...data.pricing, plans: copy } });
-                        }}
-                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-medium text-slate-500 mb-1">Badge Tag</label>
-                      <input
-                        type="text"
-                        value={p.badge || ''}
-                        onChange={(e) => {
-                          const copy = [...data.pricing.plans];
-                          copy[idx].badge = e.target.value;
-                          setData({ ...data, pricing: { ...data.pricing, plans: copy } });
-                        }}
-                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-medium text-slate-500 mb-1">Plan Pitch / Description</label>
-                    <input
-                      type="text"
-                      value={p.description || ''}
-                      onChange={(e) => {
-                        const copy = [...data.pricing.plans];
-                        copy[idx].description = e.target.value;
-                        setData({ ...data, pricing: { ...data.pricing, plans: copy } });
-                      }}
-                      className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-medium text-slate-500 mb-1">
-                      Included Features (One per line)
-                    </label>
-                    <textarea
-                      rows={4}
-                      value={(p.features || []).join('\n')}
-                      onChange={(e) => {
-                        const copy = [...data.pricing.plans];
-                        copy[idx].features = e.target.value.split('\n').filter(Boolean);
-                        setData({ ...data, pricing: { ...data.pricing, plans: copy } });
-                      }}
-                      className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-mono"
-                    />
-                  </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Section Sub-title
+                  </label>
+                  <input
+                    type="text"
+                    value={data.pricing?.subTitle || ''}
+                    onChange={(e) =>
+                      setData({ ...data, pricing: { ...data.pricing, subTitle: e.target.value } })
+                    }
+                    placeholder="e.g. PRICING PLANS"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
                 </div>
-              ))}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Main Heading
+                  </label>
+                  <input
+                    type="text"
+                    value={data.pricing?.title || ''}
+                    onChange={(e) =>
+                      setData({ ...data, pricing: { ...data.pricing, title: e.target.value } })
+                    }
+                    placeholder="e.g. Start Free. Upgrade As You Scale."
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Trial Guarantee / Note Text
+                </label>
+                <input
+                  type="text"
+                  value={data.pricing?.note || ''}
+                  onChange={(e) =>
+                    setData({ ...data, pricing: { ...data.pricing, note: e.target.value } })
+                  }
+                  placeholder="e.g. 14-Day Free Trial on all plans. Zero setup fees. Cancel anytime."
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                />
+              </div>
+
+              <div className="pt-2">
+                <div className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">Live Synced Tier Cards (Preview)</div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {(data.pricing?.plans || []).map((p: any, idx: number) => (
+                    <div
+                      key={idx}
+                      className={`p-4 rounded-xl border space-y-2 ${
+                        p.highlighted
+                          ? 'border-emerald-500 bg-emerald-50/30 dark:bg-emerald-950/30'
+                          : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-xs text-slate-900 dark:text-white">{p.name}</span>
+                        {p.badge && (
+                          <span className="px-2 py-0.5 text-[9px] bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold rounded">
+                            {p.badge}
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-lg font-black text-slate-900 dark:text-white">
+                        {p.price} <span className="text-[11px] font-normal text-slate-500">{p.period}</span>
+                      </div>
+                      <p className="text-[11px] text-slate-500 line-clamp-2">{p.description}</p>
+                      <ul className="text-[10px] text-slate-600 dark:text-slate-400 space-y-1 pt-1 border-t border-slate-200/50 dark:border-slate-800">
+                        {(p.features || []).slice(0, 4).map((f: string, fIdx: number) => (
+                          <li key={fIdx} className="flex items-center gap-1.5 truncate">
+                            <Check className="w-3 h-3 text-emerald-600 shrink-0" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         )}

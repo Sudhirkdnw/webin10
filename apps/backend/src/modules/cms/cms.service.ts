@@ -275,6 +275,55 @@ export class CmsService {
       footer: { ...DEFAULT_LANDING_PAGE_CMS.footer, ...(saved.footer || {}) },
     };
 
+    // Live sync pricing plans from database SubscriptionPlan model (Single Source of Truth)
+    try {
+      const dbPlans = await this.prisma.subscriptionPlan.findMany({
+        where: { isActive: true },
+        orderBy: { priceMonthly: 'asc' },
+      });
+
+      if (dbPlans && dbPlans.length > 0) {
+        merged.pricing.plans = dbPlans.map((plan, index) => {
+          const rawPrice =
+            plan.priceMonthly >= 1000 ? Math.round(plan.priceMonthly / 100) : plan.priceMonthly;
+          const formattedPrice = `₹${rawPrice.toLocaleString('en-IN')}`;
+
+          const quotaList: string[] = [];
+          if (Array.isArray(plan.customQuotas)) {
+            for (const q of plan.customQuotas as any[]) {
+              if (q && q.name) {
+                quotaList.push(`${q.name}: ${q.value}`);
+              } else if (typeof q === 'string') {
+                quotaList.push(q);
+              }
+            }
+          }
+
+          const isPopular = plan.slug.toLowerCase().includes('growth') || index === 1;
+
+          return {
+            name: `${plan.name} Tier`,
+            tier: plan.slug,
+            price: formattedPrice,
+            period: '/ mo + GST',
+            badge: isPopular ? 'Most Popular' : plan.name,
+            description: plan.description || 'All-in-one business operating system for Indian scale.',
+            features: [
+              `Up to ${plan.maxCustomers.toLocaleString('en-IN')} Active Members`,
+              `${plan.maxStaff} Staff & Manager Accounts`,
+              `${plan.maxBranches} Business ${plan.maxBranches === 1 ? 'Branch' : 'Branches'}`,
+              ...quotaList,
+            ],
+            ctaText: 'Start Free Trial',
+            ctaLink: `/register?plan=${plan.slug}`,
+            highlighted: isPopular,
+          };
+        });
+      }
+    } catch (err) {
+      this.logger.warn('Failed to sync plans for landing CMS, using fallback', err);
+    }
+
     return {
       content: merged,
       updatedAt: setting.updatedAt,

@@ -44,8 +44,6 @@
 
       var hGrad = document.getElementById('cms-hero-gradient');
       if (hGrad && cms.hero.gradientText) {
-        // preserve thumb shape inside gradient text if exists
-        var thumb = hGrad.querySelector('.thumb');
         hGrad.childNodes[0].nodeValue = cms.hero.gradientText + ' ';
       }
 
@@ -93,7 +91,37 @@
       }
     }
 
-    // 5. SERVICES / CAPABILITIES
+    // 5. ABOUT WEBIN10
+    if (cms.about) {
+      var abSub = document.getElementById('cms-about-sub');
+      if (abSub && cms.about.subTitle) abSub.textContent = cms.about.subTitle;
+
+      var abTitle = document.getElementById('cms-about-title');
+      if (abTitle && cms.about.title) {
+        if (cms.about.title.indexOf('Webin10 OS') !== -1) {
+          abTitle.innerHTML = cms.about.title.replace('Webin10 OS', '<span>Webin10 OS</span>');
+        } else {
+          abTitle.textContent = cms.about.title;
+        }
+      }
+
+      var abDesc = document.getElementById('cms-about-desc');
+      if (abDesc && cms.about.description) abDesc.textContent = cms.about.description;
+
+      var abB1 = document.getElementById('cms-about-bullet-1');
+      if (abB1 && cms.about.bullet1) abB1.textContent = cms.about.bullet1;
+
+      var abB2 = document.getElementById('cms-about-bullet-2');
+      if (abB2 && cms.about.bullet2) abB2.textContent = cms.about.bullet2;
+
+      var abBtn = document.getElementById('cms-about-btn');
+      if (abBtn) {
+        if (cms.about.ctaText) abBtn.textContent = cms.about.ctaText;
+        if (cms.about.ctaLink) abBtn.href = cms.about.ctaLink;
+      }
+    }
+
+    // 6. SERVICES / CAPABILITIES
     if (cms.services && cms.services.items) {
       for (var s = 0; s < cms.services.items.length; s++) {
         var sItem = cms.services.items[s];
@@ -112,7 +140,7 @@
       }
     }
 
-    // 6. WHY CHOOSE US
+    // 7. WHY CHOOSE US
     if (cms.whyChoose) {
       var wcDesc = document.getElementById('cms-whychoose-desc');
       if (wcDesc && cms.whyChoose.description) wcDesc.textContent = cms.whyChoose.description;
@@ -127,7 +155,7 @@
       }
     }
 
-    // 7. TESTIMONIALS
+    // 8. TESTIMONIALS
     if (cms.testimonials && cms.testimonials.items && cms.testimonials.items.length >= 2) {
       for (var t = 0; t < cms.testimonials.items.length; t++) {
         var tItem = cms.testimonials.items[t];
@@ -140,35 +168,76 @@
       }
     }
 
-    // 8. PRICING PLANS
-    if (cms.pricing && cms.pricing.plans) {
-      for (var p = 0; p < cms.pricing.plans.length; p++) {
-        var plan = cms.pricing.plans[p];
-        var pPrice = document.getElementById('cms-price-val-' + p);
-        var pPeriod = document.getElementById('cms-price-period-' + p);
-        var pDesc = document.getElementById('cms-price-desc-' + p);
-        var pList = document.getElementById('cms-price-features-' + p);
-        var pBtn = document.getElementById('cms-price-btn-' + p);
+    // 9. PRICING PLANS (Synced live from SubscriptionPlan database model)
+    if (cms.pricing) {
+      var prSub = document.getElementById('cms-pricing-sub');
+      if (prSub && cms.pricing.subTitle) prSub.textContent = cms.pricing.subTitle;
 
-        if (pPrice && plan.price) pPrice.textContent = plan.price;
-        if (pPeriod && plan.period) pPeriod.textContent = plan.period;
-        if (pDesc && plan.description) pDesc.textContent = plan.description;
-        if (pBtn && plan.ctaLink) pBtn.href = plan.ctaLink;
-        if (pList && plan.features) {
-          pList.innerHTML = plan.features
-            .map(function (feat) {
-              return (
-                '<li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> ' +
-                feat +
-                '</li>'
-              );
-            })
-            .join('');
-        }
+      var prTitle = document.getElementById('cms-pricing-title');
+      if (prTitle && cms.pricing.title) prTitle.textContent = cms.pricing.title;
+
+      var prNote = document.getElementById('cms-pricing-note');
+      if (prNote && cms.pricing.note) prNote.textContent = cms.pricing.note;
+
+      var prContainer = document.getElementById('cms-pricing-container');
+      if (prContainer && cms.pricing.plans && cms.pricing.plans.length) {
+        prContainer.innerHTML = cms.pricing.plans
+          .map(function (p, idx) {
+            var delay = idx === 0 ? '' : ' data-wow-delay="' + idx * 200 + 'ms"';
+            var activeClass = p.highlighted ? ' active' : '';
+            var btnStyle = p.highlighted
+              ? 'btn btn-style-one circle'
+              : 'btn btn-style-one circle btn-border btn-dark';
+            var featuresHtml = (p.features || [])
+              .map(function (f) {
+                return (
+                  '<li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> ' +
+                  f +
+                  '</li>'
+                );
+              })
+              .join('');
+
+            return (
+              '<div class="col-xl-4 col-md-6 mb-30">' +
+              '  <div class="pricing-style-one' +
+              activeClass +
+              ' wow fadeInUp"' +
+              delay +
+              '>' +
+              (p.badge ? '    <span class="badge">' + p.badge + '</span>' : '') +
+              '    <h2>' +
+              p.name +
+              '</h2>' +
+              '    <p>' +
+              (p.description || '') +
+              '</p>' +
+              '    <h3>' +
+              p.price +
+              ' <span style="font-size: 14px; font-weight: normal; color: #64748b;">' +
+              (p.period || '/ mo + GST') +
+              '</span></h3>' +
+              '    <ul class="list-unstyled mt-4 mb-4">' +
+              featuresHtml +
+              '</ul>' +
+              '    <div class="button mt-30">' +
+              '      <a href="' +
+              (p.ctaLink || '/register') +
+              '" class="' +
+              btnStyle +
+              '">' +
+              (p.ctaText || 'Start Free Trial') +
+              ' <i class="fas fa-arrow-right"></i></a>' +
+              '    </div>' +
+              '  </div>' +
+              '</div>'
+            );
+          })
+          .join('');
       }
     }
 
-    // 9. FOOTER
+    // 10. FOOTER
     if (cms.footer) {
       var ftAddr = document.getElementById('cms-footer-address');
       if (ftAddr && cms.footer.address) ftAddr.textContent = cms.footer.address;
