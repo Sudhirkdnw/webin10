@@ -14,8 +14,9 @@ import {
   Sparkles,
   X,
   Briefcase,
+  ShieldCheck,
 } from 'lucide-react';
-import { LandingCmsData } from './types';
+import { LandingCmsData, TeamMemberItem } from './types';
 
 export function IndustriesSection({ cms }: { cms: LandingCmsData }) {
   const industries = cms.industries?.items || [];
@@ -128,27 +129,156 @@ export function IndustriesSection({ cms }: { cms: LandingCmsData }) {
   );
 }
 
+const TEAM_CARD_THEMES = [
+  {
+    banner: 'from-[#4E2BE0] via-[#3B5BFF] to-[#0EA5E9]',
+    ring: 'ring-[#3B5BFF]/20 group-hover:ring-[#3B5BFF]/50',
+    pill: 'bg-indigo-50 text-[#3B5BFF] border-indigo-200/80',
+    avatarBg: 'from-[#4E2BE0] to-[#00C2FF]',
+    glow: 'hover:shadow-indigo-900/10',
+  },
+  {
+    banner: 'from-[#059669] via-[#0C7A57] to-[#14B8A6]',
+    ring: 'ring-emerald-500/20 group-hover:ring-emerald-500/50',
+    pill: 'bg-emerald-50 text-[#0C7A57] border-emerald-200/80',
+    avatarBg: 'from-[#059669] to-[#14B8A6]',
+    glow: 'hover:shadow-emerald-900/10',
+  },
+  {
+    banner: 'from-[#6D28D9] via-[#7C3AED] to-[#EC4899]',
+    ring: 'ring-purple-500/20 group-hover:ring-purple-500/50',
+    pill: 'bg-purple-50 text-[#6D28D9] border-purple-200/80',
+    avatarBg: 'from-[#6D28D9] to-[#EC4899]',
+    glow: 'hover:shadow-purple-900/10',
+  },
+];
+
+function TeamMemberCard({ member, index }: { member: TeamMemberItem; index: number }) {
+  const [imgError, setImgError] = useState(false);
+  const theme = TEAM_CARD_THEMES[index % TEAM_CARD_THEMES.length];
+  const initials = (member.name || 'W')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase())
+    .join('');
+
+  return (
+    <article
+      className={`group relative rounded-[28px] bg-white border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-2xl ${theme.glow} hover:-translate-y-1.5 transition-all duration-300 flex flex-col`}
+    >
+      {/* Decorative Gradient Top Banner */}
+      <div className={`h-24 bg-gradient-to-r ${theme.banner} relative overflow-hidden`}>
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: 'radial-gradient(circle at 20% 50%, #ffffff 1.5px, transparent 1.5px)',
+            backgroundSize: '18px 18px',
+          }}
+        />
+        <div className="absolute top-3.5 right-4 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/25 text-white text-[10px] font-bold">
+          <ShieldCheck className="w-3 h-3 text-emerald-200" />
+          <span>Leadership</span>
+        </div>
+      </div>
+
+      {/* Overlapping Framed Portrait */}
+      <div className="relative z-10 px-6 sm:px-7 pb-6 sm:pb-7 -mt-12 flex-1 flex flex-col justify-between gap-5">
+        <div className="space-y-4">
+          <div className="flex items-end justify-between gap-3">
+            <div
+              className={`w-24 h-24 rounded-[22px] bg-white p-1 shadow-lg ring-4 ${theme.ring} transition-all duration-300 shrink-0`}
+            >
+              {member.photo && !imgError ? (
+                <img
+                  src={member.photo}
+                  alt={member.name}
+                  onError={() => setImgError(true)}
+                  className="w-full h-full object-cover object-top rounded-[18px]"
+                />
+              ) : (
+                <div
+                  className={`w-full h-full rounded-[18px] bg-gradient-to-br ${theme.avatarBg} text-white flex items-center justify-center text-2xl font-black tracking-tight`}
+                >
+                  {initials || 'W'}
+                </div>
+              )}
+            </div>
+
+            {member.socialLink && (
+              <a
+                href={member.socialLink}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${member.name} Profile`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-50 hover:bg-[#17223B] text-slate-700 hover:text-white border border-slate-200/80 text-[11px] font-bold transition-all shadow-2xs"
+              >
+                <span>Connect</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <div>
+              <h3 className="text-xl font-extrabold text-[#17223B] tracking-tight group-hover:text-[#3B5BFF] transition-colors">
+                {member.name}
+              </h3>
+              <span
+                className={`inline-block mt-1.5 px-3 py-1 rounded-full text-[11px] font-bold border ${theme.pill}`}
+              >
+                {member.role}
+              </span>
+            </div>
+
+            {member.bio && (
+              <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed pt-1">
+                {member.bio}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Subtle Bottom Accent Bar */}
+        <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+          <span>Webin10 Core Team</span>
+          <span className="text-emerald-600 font-bold flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            Active Builder
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function TeamSection({ cms }: { cms: LandingCmsData }) {
   const members = cms.team?.members || [];
   if (members.length === 0) return null;
 
   return (
-    <section id="team" className="py-16 sm:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-2.5">
-          <p className="text-[11px] font-black tracking-[0.16em] text-[#3B5BFF] uppercase">
-            {cms.team?.subTitle || 'EXPERT LEADERSHIP'}
-          </p>
-          <h2 className="text-3xl sm:text-[42px] font-bold text-[#17223B] tracking-tight">
+    <section id="team" className="py-16 sm:py-24 bg-white relative overflow-hidden">
+      {/* Subtle Ambient Background Decor */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-48 bg-gradient-to-r from-indigo-50/70 via-sky-50/60 to-emerald-50/70 blur-3xl pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[11px] font-black tracking-[0.14em] text-[#3B5BFF] uppercase">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{cms.team?.subTitle || 'EXPERT LEADERSHIP'}</span>
+          </div>
+          <h2 className="text-3xl sm:text-[42px] font-bold text-[#17223B] tracking-tight leading-tight">
             {cms.team?.title || 'Meet The Team Driving Webin10'}
           </h2>
           {cms.team?.description && (
-            <p className="text-sm sm:text-base text-slate-600">{cms.team.description}</p>
+            <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              {cms.team.description}
+            </p>
           )}
         </div>
 
         <div
-          className={`grid gap-6 ${
+          className={`grid gap-7 ${
             members.length === 1
               ? 'max-w-md mx-auto grid-cols-1'
               : members.length === 2
@@ -157,53 +287,7 @@ export function TeamSection({ cms }: { cms: LandingCmsData }) {
           }`}
         >
           {members.map((member, idx) => (
-            <div
-              key={idx}
-              className="rounded-[24px] bg-[#FCFCFE] border border-[#E1E5EE] overflow-hidden shadow-2xs hover:shadow-lg transition-all flex flex-col"
-            >
-              <div className="h-64 bg-gradient-to-br from-slate-100 to-indigo-50 relative overflow-hidden flex items-center justify-center">
-                {member.photo ? (
-                  <img
-                    src={member.photo}
-                    alt={member.name}
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).style.display = 'none';
-                    }}
-                  />
-                ) : (
-                  <span className="text-4xl font-black text-[#3B5BFF]">
-                    {(member.name || 'W').charAt(0).toUpperCase()}
-                  </span>
-                )}
-              </div>
-              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 className="text-lg font-extrabold text-[#17223B]">{member.name}</h3>
-                      <p className="text-xs font-bold text-[#3B5BFF] mt-0.5">{member.role}</p>
-                    </div>
-                    {member.socialLink && (
-                      <a
-                        href={member.socialLink}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${member.name} LinkedIn`}
-                        className="w-8 h-8 rounded-full bg-indigo-50 hover:bg-[#3B5BFF] text-[#3B5BFF] hover:text-white flex items-center justify-center transition-colors shrink-0"
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
-                  {member.bio && (
-                    <p className="text-xs sm:text-[13px] text-slate-600 mt-3 leading-relaxed">
-                      {member.bio}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
+            <TeamMemberCard key={idx} member={member} index={idx} />
           ))}
         </div>
       </div>
