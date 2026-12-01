@@ -1157,13 +1157,13 @@ export default function BillingRevenueHubPage() {
                   <div className="min-w-0 flex-1">
                     <p className="text-[10px] font-bold text-blue-700 uppercase tracking-wider">Razorpay Webhook Endpoint</p>
                     <code className="text-xs font-mono text-slate-800 font-bold block mt-0.5 truncate">
-                      https://api.webin10.com/api/v1/webhooks/payment/razorpay
+                      https://api.webin10.in/api/v1/webhooks/payment/razorpay
                     </code>
                   </div>
 
                   <button
                     onClick={() => {
-                      navigator.clipboard.writeText('https://api.webin10.com/api/v1/webhooks/payment/razorpay');
+                      navigator.clipboard.writeText('https://api.webin10.in/api/v1/webhooks/payment/razorpay');
                       setCopiedUrl('razorpay');
                       setTimeout(() => setCopiedUrl(null), 2000);
                     }}
@@ -1179,13 +1179,13 @@ export default function BillingRevenueHubPage() {
                   <div className="min-w-0 flex-1">
                     <p className="text-[10px] font-bold text-violet-700 uppercase tracking-wider">Cashfree Webhook Endpoint</p>
                     <code className="text-xs font-mono text-slate-800 font-bold block mt-0.5 truncate">
-                      https://api.webin10.com/api/v1/webhooks/payment/cashfree
+                      https://api.webin10.in/api/v1/webhooks/payment/cashfree
                     </code>
                   </div>
 
                   <button
                     onClick={() => {
-                      navigator.clipboard.writeText('https://api.webin10.com/api/v1/webhooks/payment/cashfree');
+                      navigator.clipboard.writeText('https://api.webin10.in/api/v1/webhooks/payment/cashfree');
                       setCopiedUrl('cashfree');
                       setTimeout(() => setCopiedUrl(null), 2000);
                     }}

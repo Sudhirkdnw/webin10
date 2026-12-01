@@ -16,7 +16,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
       'All-in-one Indian Business OS for gyms, coaching institutes, salons, pharmacies & retail shops. Automate WhatsApp fee reminders, 100% GST invoicing with UPI QR, Udhar Khata, and QR attendance.',
     keywords:
       'gym management software india, coaching institute management software, salon booking software india, pharmacy billing software india, digital udhar khata app, whatsapp fee reminder software, gst invoicing software india, qr attendance kiosk, webin10 business os, fitness studio crm india, kirana inventory management',
-    canonicalBaseUrl: '',
+    canonicalBaseUrl: 'https://webin10.in',
     ogImageUrl: '',
     googleVerificationCode: '',
     twitterHandle: '@webin10in',

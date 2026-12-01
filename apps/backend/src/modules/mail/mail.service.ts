@@ -65,7 +65,7 @@ export class MailService {
       password: dbConfig.password || process.env.SMTP_PASSWORD || '',
       fromEmail: dbConfig.fromEmail || process.env.SMTP_FROM_EMAIL || dbConfig.username || 'webin10.in@gmail.com',
       fromName: dbConfig.fromName || process.env.SMTP_FROM_NAME || 'Webin10 Platform',
-      replyTo: dbConfig.replyTo || process.env.SMTP_REPLY_TO || 'support@webin10.com',
+      replyTo: dbConfig.replyTo || process.env.SMTP_REPLY_TO || 'support@webin10.in',
     };
   }
 
@@ -649,7 +649,7 @@ export class MailService {
         owner_name: gym.ownerName || 'Gym Partner',
         customer_name: gym.ownerName || 'Gym Partner',
         platform_name: 'Webin10 SaaS',
-        support_email: 'support@webin10.com',
+        support_email: 'support@webin10.in',
       };
 
       for (const [k, v] of Object.entries(variables)) {

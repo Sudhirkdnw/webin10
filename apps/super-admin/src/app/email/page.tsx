@@ -208,7 +208,7 @@ export default function SuperAdminEmailPage() {
     password: '',
     fromEmail: 'webin10.in@gmail.com',
     fromName: 'Webin10 SaaS Platform',
-    replyTo: 'support@webin10.com',
+    replyTo: 'support@webin10.in',
     isConfigured: false,
   });
   const [savingSmtp, setSavingSmtp] = useState(false);
@@ -954,7 +954,7 @@ export default function SuperAdminEmailPage() {
                       required
                       value={smtpConfig.fromEmail}
                       onChange={(e) => setSmtpConfig({ ...smtpConfig, fromEmail: e.target.value })}
-                      placeholder="e.g. notifications@webin10.com"
+                      placeholder="e.g. notifications@webin10.in"
                       className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-mono"
                     />
                   </div>
@@ -965,7 +965,7 @@ export default function SuperAdminEmailPage() {
                       type="email"
                       value={smtpConfig.replyTo || ''}
                       onChange={(e) => setSmtpConfig({ ...smtpConfig, replyTo: e.target.value })}
-                      placeholder="e.g. support@webin10.com"
+                      placeholder="e.g. support@webin10.in"
                       className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-mono"
                     />
                   </div>

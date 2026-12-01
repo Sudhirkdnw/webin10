@@ -76,7 +76,7 @@ export function RichTextEditor({
   };
 
   const handleInsertLink = () => {
-    const url = prompt('Enter Web Link URL (e.g. https://webin10.com):', 'https://');
+    const url = prompt('Enter Web Link URL (e.g. https://webin10.in):', 'https://');
     if (url && url !== 'https://') {
       execCmd('createLink', url);
     }

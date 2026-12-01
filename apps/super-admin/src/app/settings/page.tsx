@@ -82,7 +82,7 @@ const DEFAULT_MAINTENANCE_VALUES: Record<string, any> = {
   message: 'We are performing critical infrastructure and database upgrades to improve system speed and security. Platform services will resume shortly.',
   estimatedEndTime: '',
   allowedIps: '',
-  supportEmail: 'support@webin10.com',
+  supportEmail: 'support@webin10.in',
 };
 
 const DEFAULT_GENERAL_VALUES: Record<string, any> = {
@@ -2198,9 +2198,9 @@ export default function SystemSettingsPage() {
                     </label>
                     <input
                       type="text"
-                      value={formData.cnameTarget || 'cname.webin10.com'}
+                      value={formData.cnameTarget || 'cname.webin10.in'}
                       onChange={(e) => handleFieldChange('cnameTarget', e.target.value)}
-                      placeholder="cname.webin10.com"
+                      placeholder="cname.webin10.in"
                       className="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-500 font-mono"
                     />
                   </div>
@@ -2652,7 +2652,7 @@ export default function SystemSettingsPage() {
                         {/* URL Bar */}
                         <div className="flex-1 bg-slate-950/60 border border-slate-800 rounded-lg px-3 py-1.5 text-[11px] text-slate-400 flex items-center gap-2 font-mono">
                           <Lock className="w-3 h-3 text-emerald-400" />
-                          <span>https://admin.yourdomain.com/settings</span>
+                          <span>https://admin.webin10.in/settings</span>
                         </div>
                       </div>
                     </div>
@@ -2908,7 +2908,7 @@ export default function SystemSettingsPage() {
                         type="email"
                         value={formData.supportEmail || ''}
                         onChange={(e) => handleFieldChange('supportEmail', e.target.value)}
-                        placeholder="support@webin10.com"
+                        placeholder="support@webin10.in"
                         className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
                       />
                     </div>
@@ -2967,7 +2967,7 @@ export default function SystemSettingsPage() {
 
                     <div className="pt-2">
                       <span className="text-[11px] text-slate-500">
-                        Need urgent help? Email {formData.supportEmail || 'support@webin10.com'}
+                        Need urgent help? Email {formData.supportEmail || 'support@webin10.in'}
                       </span>
                     </div>
                   </div>

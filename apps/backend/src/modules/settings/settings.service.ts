@@ -43,7 +43,7 @@ export const DEFAULT_MAINTENANCE_SETTINGS = {
   message: 'We are performing critical infrastructure and database upgrades to improve system speed and security. Platform services will resume shortly.',
   estimatedEndTime: '',
   allowedIps: '',
-  supportEmail: 'support@webin10.com',
+  supportEmail: 'support@webin10.in',
 };
 
 @Injectable()
@@ -350,7 +350,7 @@ export class SettingsService {
       where: { key: 'custom_domain_settings' },
     });
 
-    const rootDomain = (customDomainSetting?.value as any)?.cnameTarget || 'webin10.com';
+    const rootDomain = (customDomainSetting?.value as any)?.cnameTarget || 'webin10.in';
     const baseUrl = `https://${rootDomain}`;
 
     const activeTenants = await this.prisma.tenant.findMany({

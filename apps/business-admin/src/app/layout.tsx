@@ -11,7 +11,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    (process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || 'http://localhost:3002').replace(
+    (process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || 'https://webin10.in').replace(
       /\/+$/,
       '',
     ),

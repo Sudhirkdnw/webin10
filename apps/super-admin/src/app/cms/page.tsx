@@ -335,7 +335,7 @@ export default function LandingCmsPage() {
                 Live Google Search Preview
               </div>
               <div className="text-[11px] text-emerald-700 dark:text-emerald-400 truncate">
-                {data.seo?.canonicalBaseUrl || 'https://app.sudhirkdnw.in'}
+                {data.seo?.canonicalBaseUrl || 'https://webin10.in'}
               </div>
               <div className="text-base font-semibold text-blue-700 dark:text-blue-400 leading-snug line-clamp-1">
                 {data.seo?.metaTitle || 'Webin10 — Business OS'}
@@ -411,7 +411,7 @@ export default function LandingCmsPage() {
                     onChange={(e) =>
                       setData({ ...data, seo: { ...(data.seo || {}), canonicalBaseUrl: e.target.value } })
                     }
-                    placeholder="https://app.sudhirkdnw.in"
+                    placeholder="https://webin10.in"
                     className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
                   />
                 </div>

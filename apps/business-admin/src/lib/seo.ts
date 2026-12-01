@@ -23,7 +23,7 @@ export function resolveSiteUrl(cms?: LandingCmsData | null): string {
     cms?.seo?.canonicalBaseUrl?.trim() ||
     process.env.NEXT_PUBLIC_APP_URL?.trim() ||
     process.env.APP_URL?.trim() ||
-    'http://localhost:3002';
+    'https://webin10.in';
 
   return raw.replace(/\/+$/, '');
 }

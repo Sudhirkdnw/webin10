@@ -427,7 +427,7 @@ export class TenantRegistrationService {
             </div>
             <p>Dear <strong>${pending.ownerName}</strong>,</p>
             <p>Both your Email and Phone have been verified. Your 14-day full-access trial for <strong>"${pending.businessName}"</strong> is now live!</p>
-            <p><strong>Workspace URL:</strong> ${result.tenant.slug}.webin10.com</p>
+            <p><strong>Workspace URL:</strong> ${result.tenant.slug}.webin10.in</p>
           </div>
         `,
       });

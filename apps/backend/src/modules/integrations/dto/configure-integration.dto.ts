@@ -33,7 +33,7 @@ export class ConfigureIntegrationDto {
 
   @ApiProperty({
     required: false,
-    example: { webhookUrl: 'https://api.webin10.com/api/v1/webhooks/razorpay' },
+    example: { webhookUrl: 'https://api.webin10.in/api/v1/webhooks/razorpay' },
   })
   @IsOptional()
   @IsObject()

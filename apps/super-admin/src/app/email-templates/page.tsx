@@ -127,18 +127,18 @@ export default function EmailTemplatesPage() {
       app_name: 'Webin10',
       business_name: 'Apex Fitness Studio',
       user_name: 'Rahul Sharma',
-      login_url: 'https://app.webin10.com/login',
+      login_url: 'https://webin10.in/login',
       plan_name: 'Growth Plan',
       expiry_date: '31 Dec 2026',
       days_remaining: '5',
-      renew_url: 'https://app.webin10.com/billing/renew',
+      renew_url: 'https://webin10.in/billing/renew',
       invoice_number: 'INV-2026-0042',
       amount_paid: '₹999.00',
       payment_date: '24 Nov 2026',
-      download_url: 'https://app.webin10.com/invoices/INV-0042.pdf',
-      reset_link: 'https://app.webin10.com/reset-password?token=sample_token',
+      download_url: 'https://webin10.in/invoices/INV-0042.pdf',
+      reset_link: 'https://webin10.in/reset-password?token=sample_token',
       expiry_minutes: '30',
-      support_email: 'support@webin10.com',
+      support_email: 'support@webin10.in',
     };
 
     let rendered = formData.bodyHtml;

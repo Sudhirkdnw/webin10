@@ -146,7 +146,7 @@ export class TenantsService {
 
     // 6. Generate 6-digit OTP verification code & portal link
     const verificationOtp = Math.floor(100000 + Math.random() * 900000).toString();
-    const portalUrl = process.env.BUSINESS_ADMIN_URL || 'https://app.sudhirkdnw.in';
+    const portalUrl = process.env.BUSINESS_ADMIN_URL || 'https://webin10.in';
 
     // 7. Dispatch Welcome & Verification Email
     if (dto.ownerEmail) {
