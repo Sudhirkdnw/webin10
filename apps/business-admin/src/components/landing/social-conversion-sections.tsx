@@ -20,114 +20,412 @@ import {
   BarChart3,
   Globe,
   BadgeCheck,
+  Layers,
+  Dumbbell,
+  GraduationCap,
+  Scissors,
+  Stethoscope,
+  Store,
+  Music,
+  ArrowRight,
 } from 'lucide-react';
 import { LandingCmsData, TeamMemberItem } from './types';
 
+const INDUSTRY_CARD_THEMES = [
+  {
+    iconBg: 'from-[#8B5CF6] to-[#5B21B6] shadow-violet-600/30',
+    badgeClass: 'bg-[#F3EEFF] text-[#6D28D9] border-[#E4D9FF]',
+    checkClass: 'text-[#7C3AED]',
+    chipBg: 'bg-[#F8F6FF] border-[#EDE9FE]',
+    ctaGradient: 'from-[#8B5CF6] to-[#5B21B6] shadow-violet-600/30',
+    wavePrimary: 'rgba(139, 92, 246, 0.14)',
+    waveSecondary: 'rgba(167, 139, 250, 0.22)',
+    blobGradient: 'from-violet-100/80 via-purple-50/50 to-transparent',
+    glow: 'hover:shadow-[0_24px_60px_-14px_rgba(109,40,217,0.20)]',
+  },
+  {
+    iconBg: 'from-[#0EA5E9] to-[#2563EB] shadow-blue-600/30',
+    badgeClass: 'bg-[#E8F4FF] text-[#0369A1] border-[#CBE7FF]',
+    checkClass: 'text-[#0284C7]',
+    chipBg: 'bg-[#F4F9FF] border-[#E0F0FF]',
+    ctaGradient: 'from-[#0EA5E9] to-[#2563EB] shadow-blue-600/30',
+    wavePrimary: 'rgba(14, 165, 233, 0.14)',
+    waveSecondary: 'rgba(56, 189, 248, 0.22)',
+    blobGradient: 'from-sky-100/80 via-blue-50/50 to-transparent',
+    glow: 'hover:shadow-[0_24px_60px_-14px_rgba(37,99,235,0.20)]',
+  },
+  {
+    iconBg: 'from-[#F43F5E] to-[#DB2777] shadow-pink-600/30',
+    badgeClass: 'bg-[#FDF2F8] text-[#BE185D] border-[#FBCFE8]',
+    checkClass: 'text-[#DB2777]',
+    chipBg: 'bg-[#FFF5FA] border-[#FCE7F3]',
+    ctaGradient: 'from-[#EC4899] to-[#DB2777] shadow-pink-600/30',
+    wavePrimary: 'rgba(236, 72, 153, 0.14)',
+    waveSecondary: 'rgba(244, 114, 182, 0.22)',
+    blobGradient: 'from-pink-100/80 via-rose-50/50 to-transparent',
+    glow: 'hover:shadow-[0_24px_60px_-14px_rgba(219,39,119,0.20)]',
+  },
+  {
+    iconBg: 'from-[#10B981] to-[#059669] shadow-emerald-600/30',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+    checkClass: 'text-emerald-600',
+    chipBg: 'bg-emerald-50/60 border-emerald-100',
+    ctaGradient: 'from-[#10B981] to-[#059669] shadow-emerald-600/30',
+    wavePrimary: 'rgba(16, 185, 129, 0.14)',
+    waveSecondary: 'rgba(52, 211, 153, 0.22)',
+    blobGradient: 'from-emerald-100/80 via-teal-50/50 to-transparent',
+    glow: 'hover:shadow-[0_24px_60px_-14px_rgba(5,150,105,0.20)]',
+  },
+  {
+    iconBg: 'from-[#6366F1] to-[#4338CA] shadow-indigo-600/30',
+    badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+    checkClass: 'text-indigo-600',
+    chipBg: 'bg-indigo-50/60 border-indigo-100',
+    ctaGradient: 'from-[#6366F1] to-[#4338CA] shadow-indigo-600/30',
+    wavePrimary: 'rgba(99, 102, 241, 0.14)',
+    waveSecondary: 'rgba(129, 140, 248, 0.22)',
+    blobGradient: 'from-indigo-100/80 via-blue-50/50 to-transparent',
+    glow: 'hover:shadow-[0_24px_60px_-14px_rgba(67,56,202,0.20)]',
+  },
+  {
+    iconBg: 'from-[#F59E0B] to-[#EA580C] shadow-amber-600/30',
+    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200/80',
+    checkClass: 'text-amber-600',
+    chipBg: 'bg-amber-50/60 border-amber-100',
+    ctaGradient: 'from-[#F59E0B] to-[#EA580C] shadow-amber-600/30',
+    wavePrimary: 'rgba(245, 158, 11, 0.14)',
+    waveSecondary: 'rgba(251, 191, 36, 0.22)',
+    blobGradient: 'from-amber-100/80 via-orange-50/50 to-transparent',
+    glow: 'hover:shadow-[0_24px_60px_-14px_rgba(234,88,12,0.20)]',
+  },
+];
+
+function getIndustryIcon(slug?: string, name?: string) {
+  const key = `${slug || ''} ${name || ''}`.toLowerCase();
+  if (key.includes('gym') || key.includes('fit')) return Dumbbell;
+  if (key.includes('coach') || key.includes('tuition') || key.includes('school')) return GraduationCap;
+  if (key.includes('salon') || key.includes('spa') || key.includes('beauty')) return Scissors;
+  if (key.includes('pharm') || key.includes('clinic') || key.includes('med')) return Stethoscope;
+  if (key.includes('retail') || key.includes('kirana') || key.includes('store')) return Store;
+  if (key.includes('dance') || key.includes('music') || key.includes('hobby')) return Music;
+  return Briefcase;
+}
+
+function getIndustryShortLabel(name: string, slug?: string): string {
+  const key = `${slug || ''} ${name || ''}`.toLowerCase();
+  if (key.includes('gym')) return 'Gyms';
+  if (key.includes('coach')) return 'Coaching';
+  if (key.includes('salon')) return 'Salons';
+  if (key.includes('pharm')) return 'Pharmacies';
+  if (key.includes('retail')) return 'Retail';
+  if (key.includes('dance')) return 'Academies';
+  const firstWord = name.trim().split(/\s+/)[0];
+  return firstWord || 'Business';
+}
+
+function IndustrySceneArtwork({
+  slug,
+  name,
+  className,
+}: {
+  slug?: string;
+  name?: string;
+  className?: string;
+}) {
+  const key = `${slug || ''} ${name || ''}`.toLowerCase();
+
+  if (key.includes('gym') || key.includes('fit')) {
+    return (
+      <svg viewBox="0 0 120 96" className={className} fill="none" aria-hidden="true">
+        <rect x="12" y="18" width="96" height="62" rx="14" fill="url(#gymCardBg)" stroke="rgba(124,58,237,0.18)" />
+        <rect x="26" y="42" width="68" height="12" rx="6" fill="#6D28D9" />
+        <rect x="22" y="32" width="12" height="32" rx="4" fill="#8B5CF6" />
+        <rect x="35" y="27" width="10" height="42" rx="4" fill="#4F46E5" />
+        <rect x="75" y="27" width="10" height="42" rx="4" fill="#4F46E5" />
+        <rect x="86" y="32" width="12" height="32" rx="4" fill="#8B5CF6" />
+        <circle cx="96" cy="24" r="9" fill="#10B981" />
+        <path d="M92.5 24.5L95 27L100 21.5" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        <defs>
+          <linearGradient id="gymCardBg" x1="12" y1="18" x2="108" y2="80" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#F5F3FF" />
+            <stop offset="1" stopColor="#EDE9FE" />
+          </linearGradient>
+        </defs>
+      </svg>
+    );
+  }
+
+  if (key.includes('coach') || key.includes('tuition') || key.includes('school')) {
+    return (
+      <svg viewBox="0 0 120 96" className={className} fill="none" aria-hidden="true">
+        <rect x="12" y="18" width="96" height="62" rx="14" fill="url(#coachCardBg)" stroke="rgba(2,132,199,0.18)" />
+        <rect x="26" y="57" width="68" height="12" rx="4" fill="#2563EB" />
+        <rect x="30" y="44" width="60" height="12" rx="4" fill="#38BDF8" />
+        <path d="M60 22L92 34L60 46L28 34L60 22Z" fill="#0F172A" />
+        <path d="M44 39V47C44 50 51 53 60 53C69 53 76 50 76 47V39" fill="#1E293B" />
+        <path d="M88 36V49" stroke="#F59E0B" strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="88" cy="51" r="2.8" fill="#F59E0B" />
+        <defs>
+          <linearGradient id="coachCardBg" x1="12" y1="18" x2="108" y2="80" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#F0F9FF" />
+            <stop offset="1" stopColor="#E0F2FE" />
+          </linearGradient>
+        </defs>
+      </svg>
+    );
+  }
+
+  if (key.includes('salon') || key.includes('spa') || key.includes('beauty')) {
+    return (
+      <svg viewBox="0 0 120 96" className={className} fill="none" aria-hidden="true">
+        <rect x="12" y="18" width="96" height="62" rx="14" fill="url(#salonCardBg)" stroke="rgba(219,39,119,0.18)" />
+        <ellipse cx="76" cy="47" rx="18" ry="22" fill="#FFFFFF" stroke="#F472B6" strokeWidth="3" />
+        <ellipse cx="76" cy="47" rx="13" ry="17" fill="#FDF2F8" />
+        <path d="M70 38L81 49" stroke="#FBCFE8" strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="34" cy="39" r="6" stroke="#DB2777" strokeWidth="2.6" />
+        <circle cx="34" cy="57" r="6" stroke="#DB2777" strokeWidth="2.6" />
+        <path d="M39 42L56 54M39 54L56 42" stroke="#BE185D" strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M95 23L97 27L101 29L97 31L95 35L93 31L89 29L93 27L95 23Z" fill="#EC4899" />
+        <defs>
+          <linearGradient id="salonCardBg" x1="12" y1="18" x2="108" y2="80" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#FDF2F8" />
+            <stop offset="1" stopColor="#FCE7F3" />
+          </linearGradient>
+        </defs>
+      </svg>
+    );
+  }
+
+  if (key.includes('pharm') || key.includes('clinic') || key.includes('med')) {
+    return (
+      <svg viewBox="0 0 120 96" className={className} fill="none" aria-hidden="true">
+        <rect x="12" y="18" width="96" height="62" rx="14" fill="#ECFDF5" stroke="rgba(5,150,105,0.2)" />
+        <rect x="30" y="31" width="38" height="38" rx="10" fill="#10B981" />
+        <path d="M49 41V59M40 50H58" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" />
+        <rect x="75" y="40" width="22" height="10" rx="5" transform="rotate(-25 75 40)" fill="#34D399" />
+        <rect x="76" y="55" width="20" height="12" rx="4" fill="#FFFFFF" stroke="#A7F3D0" />
+      </svg>
+    );
+  }
+
+  if (key.includes('retail') || key.includes('kirana') || key.includes('store')) {
+    return (
+      <svg viewBox="0 0 120 96" className={className} fill="none" aria-hidden="true">
+        <rect x="12" y="18" width="96" height="62" rx="14" fill="#EEF2FF" stroke="rgba(79,70,229,0.2)" />
+        <path d="M26 36H94L90 48H30L26 36Z" fill="#4F46E5" />
+        <rect x="32" y="48" width="56" height="24" rx="4" fill="#FFFFFF" stroke="#C7D2FE" strokeWidth="2" />
+        <rect x="40" y="54" width="20" height="12" rx="2" fill="#E0E7FF" />
+        <rect x="66" y="54" width="14" height="18" rx="2" fill="#6366F1" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 120 96" className={className} fill="none" aria-hidden="true">
+      <rect x="12" y="18" width="96" height="62" rx="14" fill="#FFFBEB" stroke="rgba(234,88,12,0.2)" />
+      <circle cx="44" cy="59" r="9" fill="#EA580C" />
+      <circle cx="76" cy="54" r="9" fill="#F59E0B" />
+      <path d="M51 59V34L83 29V54" stroke="#EA580C" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function IndustriesSection({ cms }: { cms: LandingCmsData }) {
   const industries = cms.industries?.items || [];
+  if (industries.length === 0) return null;
+
+  const rawTitle = cms.industries?.title || 'One Platform. Tailored To Every Indian Trade.';
+  const highlightMatch = rawTitle.match(/^(.*?)(\bEvery Indian Trade\.?)$/i);
 
   return (
     <section
       id="industries"
-      className="py-16 sm:py-24"
+      className="scroll-mt-36 sm:scroll-mt-28 py-16 sm:py-24 relative overflow-hidden"
       style={{
-        background:
-          'linear-gradient(120deg, rgb(247, 245, 255) 0%, rgb(244, 248, 255) 52%, rgb(239, 250, 248) 100%)',
+        background: 'linear-gradient(135deg, #F6F4FF 0%, #FFFFFF 48%, #F3F7FF 100%)',
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-2.5">
-          <p className="text-[11px] font-black tracking-[0.16em] text-[#3B5BFF] uppercase">
-            {cms.industries?.subTitle || 'BUILT FOR BUSINESSES LIKE YOURS'}
-          </p>
-          <h2 className="text-3xl sm:text-[42px] font-bold text-[#17223B] tracking-tight leading-tight">
-            {cms.industries?.title || 'One Platform. Tailored To Every Indian Trade.'}
+      {/* Subtle Ambient Corner Glows */}
+      <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-purple-200/25 blur-3xl pointer-events-none" />
+      <div className="absolute top-12 -right-24 w-96 h-96 rounded-full bg-sky-200/20 blur-3xl pointer-events-none" />
+
+      {/* Bottom Flowing Lavender Wave Decor */}
+      <svg
+        viewBox="0 0 1440 110"
+        preserveAspectRatio="none"
+        className="absolute bottom-0 left-0 w-full h-16 sm:h-24 pointer-events-none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0,78 C320,18 680,108 1060,48 C1240,20 1360,36 1440,56 L1440,110 L0,110 Z"
+          fill="rgba(167, 139, 250, 0.16)"
+        />
+        <path
+          d="M0,92 C420,40 820,108 1220,58 C1320,46 1390,54 1440,68 L1440,110 L0,110 Z"
+          fill="rgba(139, 92, 246, 0.14)"
+        />
+      </svg>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+        <div className="text-center max-w-3xl mx-auto space-y-3.5">
+          {/* Eyebrow Pill with Side Lines */}
+          <div className="flex items-center justify-center gap-3">
+            <span className="hidden sm:block h-px w-12 bg-gradient-to-r from-transparent to-purple-300" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F3EEFF] border border-[#DDD6FE] text-[11px] font-black tracking-[0.14em] text-[#6D28D9] uppercase">
+              <Layers className="w-3.5 h-3.5" />
+              <span>{cms.industries?.subTitle || 'BUILT FOR BUSINESSES LIKE YOURS'}</span>
+            </div>
+            <span className="hidden sm:block h-px w-12 bg-gradient-to-l from-transparent to-purple-300" />
+          </div>
+
+          <h2 className="text-3xl sm:text-[44px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
+            {highlightMatch ? (
+              <>
+                {highlightMatch[1]}
+                <span className="relative inline-block bg-gradient-to-r from-[#6D28D9] to-[#4F46E5] bg-clip-text text-transparent">
+                  {highlightMatch[2]}
+                  <svg
+                    viewBox="0 0 260 14"
+                    fill="none"
+                    className="absolute -bottom-1.5 left-0 w-full h-3 pointer-events-none"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M4 10C78 2 184 2 256 8"
+                      stroke="url(#industriesTitleUnderline)"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                    />
+                    <defs>
+                      <linearGradient id="industriesTitleUnderline" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#7C3AED" />
+                        <stop offset="1" stopColor="#4F46E5" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </span>
+              </>
+            ) : (
+              rawTitle
+            )}
           </h2>
+
           {cms.industries?.description && (
-            <p className="text-sm sm:text-base text-slate-600">{cms.industries.description}</p>
+            <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              {cms.industries.description}
+            </p>
           )}
         </div>
 
-        {/* Grexa-Style 3-Column Business Cards Grid + Blue Final Card */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* 3-Column Feature Showcase Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {industries.map((ind, idx) => {
+            const theme = INDUSTRY_CARD_THEMES[idx % INDUSTRY_CARD_THEMES.length];
+            const IconComp = getIndustryIcon(ind.slug, ind.name);
+            const shortLabel = getIndustryShortLabel(ind.name, ind.slug);
             const targetHref =
               !ind.ctaLink || ind.ctaLink.startsWith('/register?category=')
                 ? `/for/${ind.slug}`
                 : ind.ctaLink;
+
             return (
               <Link
                 key={ind.slug || idx}
                 href={targetHref}
-                className="group bg-white/95 rounded-[22px] border border-slate-200/80 p-6 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between gap-5"
+                className={`group relative rounded-[28px] bg-white border border-slate-200/80 p-6 sm:p-7 shadow-[0_14px_45px_-14px_rgba(79,70,229,0.12)] ${theme.glow} hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col justify-between gap-6`}
               >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="relative w-14 h-14 rounded-2xl bg-sky-50 border border-sky-100 overflow-hidden flex items-center justify-center shrink-0">
-                    {ind.image ? (
-                      <img
-                        src={ind.image}
-                        alt={ind.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).style.display = 'none';
-                        }}
-                      />
-                    ) : (
-                      <Briefcase className="w-6 h-6 text-[#3B5BFF]" />
+                {/* Soft Top-Right Pastel Ambient Glow */}
+                <div
+                  className={`absolute -top-12 -right-12 w-56 h-56 rounded-full bg-gradient-to-bl ${theme.blobGradient} blur-xl pointer-events-none`}
+                />
+
+                {/* Bottom-Right Subtle Layered Corner Wave */}
+                <svg
+                  viewBox="0 0 320 90"
+                  preserveAspectRatio="none"
+                  className="absolute bottom-0 right-0 w-4/5 h-20 pointer-events-none"
+                  aria-hidden="true"
+                >
+                  <path d="M40,90 C120,40 220,76 320,18 L320,90 Z" fill={theme.wavePrimary} />
+                  <path d="M90,90 C170,56 245,84 320,42 L320,90 Z" fill={theme.waveSecondary} />
+                </svg>
+
+                <div className="relative z-10 space-y-4">
+                  {/* Top Header Row: Glossy Squircle Icon + Audience Badge */}
+                  <div className="flex items-center justify-between gap-3">
+                    <div
+                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br ${theme.iconBg} text-white flex items-center justify-center shadow-lg shrink-0 group-hover:scale-105 transition-transform`}
+                    >
+                      <IconComp className="w-6 h-6 sm:w-7 sm:h-7" />
+                    </div>
+
+                    {ind.badge && (
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border shadow-2xs ${theme.badgeClass}`}
+                      >
+                        <Users className="w-3.5 h-3.5 shrink-0" />
+                        <span>{ind.badge}</span>
+                      </span>
                     )}
                   </div>
-                  {ind.badge && (
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-indigo-50 text-[#3B5BFF] border border-indigo-100">
-                      {ind.badge}
-                    </span>
-                  )}
-                </div>
 
-                <div>
-                  <h3 className="text-lg font-extrabold text-[#17223B] group-hover:text-[#3B5BFF] transition-colors flex items-center justify-between">
-                    <span>{ind.name}</span>
-                    <ArrowUpRight className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-slate-600 mt-1.5 leading-relaxed">
+                  {/* Title + Right Visual Thumbnail Row */}
+                  <div className="flex items-center justify-between gap-3 pt-1">
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-[22px] sm:text-2xl font-extrabold text-[#0F172A] tracking-tight leading-snug group-hover:text-[#4F46E5] transition-colors">
+                        {ind.name}
+                      </h3>
+                    </div>
+
+                    {ind.image ? (
+                      <div className="w-28 h-20 sm:w-32 sm:h-24 rounded-2xl overflow-hidden bg-white/80 border border-slate-100 shadow-sm shrink-0">
+                        <img
+                          src={ind.image}
+                          alt={ind.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).style.display = 'none';
+                          }}
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-28 h-20 sm:w-32 sm:h-24 rounded-2xl overflow-hidden shrink-0 group-hover:scale-105 transition-transform duration-300">
+                        <IndustrySceneArtwork slug={ind.slug} name={ind.name} className="w-full h-full" />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-xs sm:text-[13.5px] text-slate-600 leading-relaxed">
                     {ind.tagline}
                   </p>
-                </div>
-              </div>
 
-              {/* Active Modules Chips */}
-              <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
-                {(ind.modules || []).map((mod, mIdx) => (
+                  {/* Feature Checklist Pills (never truncated) */}
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {(ind.modules || []).slice(0, 4).map((mod, mIdx) => (
+                      <div
+                        key={mIdx}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[11.5px] font-semibold text-slate-700 leading-tight ${theme.chipBg}`}
+                      >
+                        <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${theme.checkClass}`} />
+                        <span>{mod}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Bottom Vibrant Gradient CTA Pill */}
+                <div className="relative z-10 pt-1">
                   <span
-                    key={mIdx}
-                    className="px-2.5 py-1 rounded-lg bg-slate-100/90 text-slate-700 text-[10px] font-bold"
+                    className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r ${theme.ctaGradient} text-white text-xs sm:text-[13px] font-bold shadow-lg group-hover:brightness-110 group-hover:gap-2.5 transition-all`}
                   >
-                    {mod}
+                    <span>Explore for {shortLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </span>
-                ))}
-              </div>
-            </Link>
+                </div>
+              </Link>
             );
           })}
-        </div>
-
-        {/* Highlighted Final Card Banner */}
-        <div className="rounded-[24px] bg-[#3B5BFF] text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl shadow-indigo-600/20">
-          <div className="space-y-1.5 text-center md:text-left">
-            <h3 className="text-xl sm:text-2xl font-extrabold">
-              And many more local businesses like yours.
-            </h3>
-            <p className="text-xs sm:text-sm text-indigo-100">
-              Turn optional modules ON or OFF anytime inside Feature Modules after signing up.
-            </p>
-          </div>
-          <Link
-            href={cms.hero?.primaryCtaLink || '/register'}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#17223B] hover:bg-sky-50 font-extrabold text-xs shrink-0 shadow-md transition-all"
-          >
-            <span>Start 14-Day Free Trial</span>
-            <ArrowUpRight className="w-4 h-4 text-[#3B5BFF]" />
-          </Link>
         </div>
       </div>
     </section>
