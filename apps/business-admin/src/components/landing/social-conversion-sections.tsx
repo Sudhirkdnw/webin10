@@ -929,8 +929,8 @@ export function PricingSection({ cms }: { cms: LandingCmsData }) {
                 )}
 
                 <div className="relative z-10 space-y-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <div
                         className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-sm ${
                           isPopular
