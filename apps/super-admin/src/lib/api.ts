@@ -57,7 +57,12 @@ export async function apiRequest<T = any>(
     const json = await res.json();
 
     if (!res.ok) {
-      if (res.status === 401 && typeof window !== 'undefined' && !endpoint.includes('/login')) {
+      if (
+        res.status === 401 &&
+        typeof window !== 'undefined' &&
+        !endpoint.includes('/login') &&
+        !endpoint.includes('/forgot-password')
+      ) {
         localStorage.removeItem('webin10_admin_token');
         localStorage.removeItem('webin10_admin_user');
         window.location.href = '/login';

@@ -19,6 +19,11 @@ import { RefreshTokenDto } from './dto/refresh.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { RequestEmailChangeOtpDto, VerifyEmailChangeOtpDto } from './dto/change-email.dto';
+import {
+  RequestPasswordResetOtpDto,
+  VerifyPasswordResetOtpDto,
+  ResetPasswordDto,
+} from './dto/forgot-password.dto';
 import { JwtPlatformGuard } from '@/common/guards/jwt-platform.guard';
 import { CurrentUser } from '@/common/decorators/current-user.decorator';
 import { AuthenticatedUser } from '@webin10/shared-types';
@@ -35,6 +40,30 @@ export class AuthController {
     const ip = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress;
     const userAgent = req.headers['user-agent'];
     return this.authService.loginSuperAdmin(dto, ip, userAgent);
+  }
+
+  @Post('forgot-password/request-otp')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Send a 6-digit password reset OTP to registered Super Admin email' })
+  async requestPasswordResetOtp(@Body() dto: RequestPasswordResetOtpDto, @Req() req: Request) {
+    const ip = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress;
+    return this.authService.requestPasswordResetOtp(dto, ip);
+  }
+
+  @Post('forgot-password/verify-otp')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Verify 6-digit password reset OTP and obtain single-use reset token' })
+  async verifyPasswordResetOtp(@Body() dto: VerifyPasswordResetOtpDto, @Req() req: Request) {
+    const ip = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress;
+    return this.authService.verifyPasswordResetOtp(dto, ip);
+  }
+
+  @Post('forgot-password/reset-password')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Set new Super Admin password using verified reset token' })
+  async resetPasswordWithOtp(@Body() dto: ResetPasswordDto, @Req() req: Request) {
+    const ip = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress;
+    return this.authService.resetPasswordWithOtp(dto, ip);
   }
 
   @Post('refresh')
