@@ -240,7 +240,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         tagline: 'Automated membership renewals, trainer rosters & QR entry control.',
         badge: 'Members & Passes',
         modules: ['Members CRM', 'QR Check-In Kiosk', 'WhatsApp Renewal Alerts', 'GST Invoices'],
-        image: '/assets/img/team/6.jpg',
+        image: '',
         ctaLink: '/for/gym',
       },
       {
@@ -249,7 +249,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         tagline: 'Batch management, fee installments & instant parent WhatsApp alerts.',
         badge: 'Students & Parents',
         modules: ['Batches & Courses', 'Installment Ledger', 'Parent Absentee Pings', 'Roll No Tracking'],
-        image: '/assets/img/team/7.jpg',
+        image: '',
         ctaLink: '/for/coaching',
       },
       {
@@ -258,7 +258,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         tagline: 'Stylist appointment slots, service catalogue & repeat visit promos.',
         badge: 'Clients & Guests',
         modules: ['Appointment Slots', 'Stylist Roster', 'WhatsApp Confirmations', 'Service Catalogue'],
-        image: '/assets/img/team/8.jpg',
+        image: '',
         ctaLink: '/for/salon',
       },
       {
@@ -267,7 +267,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         tagline: 'Medicine refill reminders, batch stock alerts & vendor procurement.',
         badge: 'Patients & Refills',
         modules: ['Prescription Refills', 'Low Stock Alerts', 'Vendor Procurement', 'GST Tax Bills'],
-        image: '/assets/img/team/10.jpg',
+        image: '',
         ctaLink: '/for/pharmacy',
       },
       {
@@ -276,7 +276,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         tagline: 'Inventory tracking, digital Udhar Khata & supplier reconciliation.',
         badge: 'Customers & Khata',
         modules: ['Udhar Khata Ledger', 'SKU Inventory', 'Price Catalogue', 'Expenses & Cashbook'],
-        image: '/assets/img/team/11.jpg',
+        image: '',
         ctaLink: '/for/retail',
       },
       {
@@ -285,7 +285,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         tagline: 'Class timetables, performance batches & monthly fee automation.',
         badge: 'Students & Batches',
         modules: ['Class Schedules', 'QR Attendance', 'Auto Fee Receipts', 'WhatsApp Broadcasts'],
-        image: '/assets/img/team/12.jpg',
+        image: '',
         ctaLink: '/for/dance-academy',
       },
     ],
@@ -336,21 +336,21 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         name: 'Sudhir Kumar',
         role: 'Founder & Product Architect',
         bio: 'Architecting scalable multi-tenant SaaS platforms, WhatsApp Cloud workflows, and GST billing automation.',
-        photo: '/assets/img/team/6.jpg',
+        photo: '',
         socialLink: 'https://linkedin.com',
       },
       {
         name: 'Priyanka Sharma',
         role: 'Head of Customer Success',
         bio: 'Leads 24/7 business onboarding, staff training, and Indian GST invoicing compliance support.',
-        photo: '/assets/img/team/7.jpg',
+        photo: '',
         socialLink: 'https://linkedin.com',
       },
       {
         name: 'Amit Patel',
         role: 'Chief Technology Officer',
         bio: 'Spearheads high-availability backend infrastructure, database security, and QR kiosk sync.',
-        photo: '/assets/img/team/8.jpg',
+        photo: '',
         socialLink: 'https://linkedin.com',
       },
     ],
@@ -362,7 +362,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
       {
         name: 'Rajesh Sharma',
         role: 'Founder, IronFit Club (Patna)',
-        avatar: '/assets/img/team/10.jpg',
+        avatar: '',
         quote:
           '“Webin10 completely automated our member renewal reminders. Earlier we lost 25% renewals because of forgotten due dates. With WhatsApp automation, 92% of members renew before the 1st of every month!”',
         rating: 5,
@@ -370,7 +370,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
       {
         name: 'Er. Alok Verma',
         role: 'Director, Apex Academy (Kota)',
-        avatar: '/assets/img/team/11.jpg',
+        avatar: '',
         quote:
           '“Managing 400+ students across multiple batches and faculty schedules used to be chaos. Webin10 simplified our entire fee collection, batch occupancy, and parent attendance alerts in minutes.”',
         rating: 5,
@@ -378,7 +378,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
       {
         name: 'Pooja Deshmukh',
         role: 'Owner, Aura Studio & Salon (Pune)',
-        avatar: '/assets/img/team/12.jpg',
+        avatar: '',
         quote:
           '“The customer onboarding, appointment confirmations, and GST receipts on WhatsApp are flawless. Our clients love the professional digital experience.”',
         rating: 5,
@@ -473,7 +473,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
 
 function cleanLegacyAssetUrl(url: string | undefined, fallback = ''): string {
   if (!url) return fallback;
-  if (url.startsWith('/landing/assets/images/') || url.startsWith('/assets/img/illustration/')) return fallback;
+  if (url.startsWith('/landing/assets/') || url.startsWith('/assets/img/')) return fallback;
   return url;
 }
 
@@ -581,10 +581,14 @@ export class CmsService {
       industries: {
         ...DEFAULT_LANDING_PAGE_CMS.industries,
         ...(saved.industries || {}),
-        items:
+        items: (
           Array.isArray(saved.industries?.items) && saved.industries.items.length > 0
             ? saved.industries.items
-            : DEFAULT_LANDING_PAGE_CMS.industries.items,
+            : DEFAULT_LANDING_PAGE_CMS.industries.items
+        ).map((ind: any) => ({
+          ...ind,
+          image: cleanLegacyAssetUrl(ind.image, ''),
+        })),
       },
       faqs: {
         ...DEFAULT_LANDING_PAGE_CMS.faqs,
@@ -597,17 +601,17 @@ export class CmsService {
       team: {
         ...DEFAULT_LANDING_PAGE_CMS.team,
         ...(saved.team || {}),
-        members: ((saved.team?.members || DEFAULT_LANDING_PAGE_CMS.team.members) as any[]).map((m, idx) => ({
+        members: ((saved.team?.members || DEFAULT_LANDING_PAGE_CMS.team.members) as any[]).map((m) => ({
           ...m,
-          photo: cleanLegacyAssetUrl(m.photo, `/assets/img/team/${6 + (idx % 3)}.jpg`),
+          photo: cleanLegacyAssetUrl(m.photo, ''),
         })),
       },
       testimonials: {
         ...DEFAULT_LANDING_PAGE_CMS.testimonials,
         ...(saved.testimonials || {}),
-        items: ((saved.testimonials?.items || DEFAULT_LANDING_PAGE_CMS.testimonials.items) as any[]).map((t, idx) => ({
+        items: ((saved.testimonials?.items || DEFAULT_LANDING_PAGE_CMS.testimonials.items) as any[]).map((t) => ({
           ...t,
-          avatar: cleanLegacyAssetUrl(t.avatar, `/assets/img/team/${10 + (idx % 3)}.jpg`),
+          avatar: cleanLegacyAssetUrl(t.avatar, ''),
         })),
       },
       pricing: { ...DEFAULT_LANDING_PAGE_CMS.pricing, ...(saved.pricing || {}) },
