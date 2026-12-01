@@ -259,7 +259,7 @@ export default function LoginPage() {
         </div>
 
         <div className="mb-5 text-center">
-          <h2 className="text-lg font-semibold text-slate-100">
+          <h2 className="text-lg font-bold text-slate-100">
             {mode === 'login' && 'Super Admin Authentication'}
             {mode === 'forgot-email' && 'Reset Super Admin Password'}
             {mode === 'forgot-otp' && 'Verify Email OTP'}
@@ -333,7 +333,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={openForgotPassword}
-                  className="text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+                  className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
                 >
                   Forgot password?
                 </button>
@@ -381,7 +381,7 @@ export default function LoginPage() {
               type="submit"
               disabled={loading}
               style={{ backgroundColor: primaryColor || '#00D09C' }}
-              className="w-full mt-2 py-2.5 px-4 text-white font-medium text-sm rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 hover:brightness-110 active:scale-[0.99]"
+              className="w-full mt-2 py-2.5 px-4 text-white font-semibold text-sm rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 hover:brightness-110 active:scale-[0.99]"
             >
               <span>{loading ? 'Authenticating...' : 'Sign In to Platform'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -410,7 +410,7 @@ export default function LoginPage() {
               type="submit"
               disabled={loading}
               style={{ backgroundColor: primaryColor || '#00D09C' }}
-              className="w-full py-2.5 px-4 text-white font-medium text-sm rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 hover:brightness-110"
+              className="w-full py-2.5 px-4 text-white font-semibold text-sm rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 hover:brightness-110"
             >
               <span>{loading ? 'Sending OTP...' : 'Send OTP to Email'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -450,7 +450,7 @@ export default function LoginPage() {
               type="submit"
               disabled={loading}
               style={{ backgroundColor: primaryColor || '#00D09C' }}
-              className="w-full py-2.5 px-4 text-white font-medium text-sm rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 hover:brightness-110"
+              className="w-full py-2.5 px-4 text-white font-semibold text-sm rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 hover:brightness-110"
             >
               <span>{loading ? 'Verifying OTP...' : 'Verify OTP'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -469,7 +469,7 @@ export default function LoginPage() {
                 type="button"
                 disabled={loading || resendCooldown > 0}
                 onClick={() => handleSendResetOtp()}
-                className="text-emerald-400 hover:text-emerald-300 disabled:text-slate-500 disabled:cursor-not-allowed font-medium"
+                className="text-emerald-400 hover:text-emerald-300 disabled:text-slate-500 disabled:cursor-not-allowed font-semibold"
               >
                 {resendCooldown > 0 ? `Resend OTP in ${resendCooldown}s` : 'Resend OTP'}
               </button>
@@ -523,7 +523,7 @@ export default function LoginPage() {
               type="submit"
               disabled={loading}
               style={{ backgroundColor: primaryColor || '#00D09C' }}
-              className="w-full py-2.5 px-4 text-white font-medium text-sm rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 hover:brightness-110"
+              className="w-full py-2.5 px-4 text-white font-semibold text-sm rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 hover:brightness-110"
             >
               <span>{loading ? 'Updating Password...' : 'Save New Password & Sign In'}</span>
               <ArrowRight className="w-4 h-4" />

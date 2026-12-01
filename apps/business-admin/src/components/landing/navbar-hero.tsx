@@ -146,7 +146,7 @@ export function LandingNavbar({ cms }: { cms: LandingCmsData }) {
           <div className="hidden md:flex items-center gap-3">
             <Link
               href={cms.hero?.secondaryCtaLink || '/login'}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-all border ${
+              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
                 scrolled
                   ? 'border-slate-200 text-[#17223B] hover:bg-slate-100'
                   : 'border-white/25 text-white hover:bg-white/10'
@@ -156,7 +156,7 @@ export function LandingNavbar({ cms }: { cms: LandingCmsData }) {
             </Link>
             <Link
               href={cms.hero?.primaryCtaLink || '/register'}
-              className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold transition-all shadow-md ${
+              className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold transition-all shadow-md ${
                 scrolled
                   ? 'bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] hover:brightness-110 text-white shadow-violet-600/25'
                   : 'bg-white hover:bg-sky-50 text-[#17223B]'

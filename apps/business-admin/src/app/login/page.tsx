@@ -192,7 +192,7 @@ export default function BusinessLoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-[#0f172a] hover:bg-slate-800 text-white font-bold rounded-full text-sm transition-all shadow-md shadow-slate-900/15 flex items-center justify-center gap-2 card-hover-lift cursor-pointer disabled:opacity-50"
+                className="w-full py-3.5 bg-[#0f172a] hover:bg-slate-800 text-white font-semibold rounded-full text-sm transition-all shadow-md shadow-slate-900/15 flex items-center justify-center gap-2 card-hover-lift cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   <>

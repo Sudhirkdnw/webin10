@@ -12,11 +12,39 @@
   --foreground: #f8fafc;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html,
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    font-family: var(--font-jakarta, 'Plus Jakarta Sans'), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2 {
+    font-weight: 800;
+  }
+
+  h3,
+  h4 {
+    font-weight: 700;
+  }
+
+  input,
+  textarea,
+  select,
+  optgroup {
+    font-family: inherit;
+  }
+
+  button,
+  nav a {
+    font-family: inherit;
+    font-weight: 600;
+  }
 }
 
 /* Global Dark Theme Auto-Harmonization for all Super Admin Panels */

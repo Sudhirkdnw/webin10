@@ -564,7 +564,7 @@ function RegisterForm() {
               <button
                 type="submit"
                 disabled={submittingStep1}
-                className="w-full py-3.5 px-6 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black rounded-full text-sm transition-all shadow-md shadow-emerald-500/20 flex items-center justify-center gap-2 group disabled:opacity-50 card-hover-lift cursor-pointer"
+                className="w-full py-3.5 px-6 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-semibold rounded-full text-sm transition-all shadow-md shadow-emerald-500/20 flex items-center justify-center gap-2 group disabled:opacity-50 card-hover-lift cursor-pointer"
               >
                 {submittingStep1 ? (
                   <>

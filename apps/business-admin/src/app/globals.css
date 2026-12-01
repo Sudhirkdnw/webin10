@@ -5,21 +5,41 @@
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
-  --font-jakarta: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-*,
-*::before,
-*::after {
-  font-family: var(--font-jakarta);
-}
+@layer base {
+  html,
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    font-family: var(--font-jakarta, 'Plus Jakarta Sans'), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: var(--font-jakarta);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  h1,
+  h2 {
+    font-weight: 800;
+  }
+
+  h3,
+  h4 {
+    font-weight: 700;
+  }
+
+  input,
+  textarea,
+  select,
+  optgroup {
+    font-family: inherit;
+  }
+
+  button,
+  nav a {
+    font-family: inherit;
+    font-weight: 600;
+  }
 }
 
 /* Custom UI Polish matching Webin10 Landing Aesthetic */

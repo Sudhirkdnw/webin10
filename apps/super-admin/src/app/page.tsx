@@ -86,7 +86,7 @@ export default function OverviewPage() {
                 </div>
                 <div>
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{s.name}</p>
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
+                  <p className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
                     {loading ? '...' : s.value}
                   </p>
                 </div>
@@ -99,7 +99,7 @@ export default function OverviewPage() {
           {/* Recent Businesses */}
           <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-white">Recently Registered Businesses</h2>
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">Recently Registered Businesses</h2>
               <Link href="/tenants" className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 flex items-center gap-1">
                 View all <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>

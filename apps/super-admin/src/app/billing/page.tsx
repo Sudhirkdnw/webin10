@@ -234,6 +234,9 @@ export default function BillingRevenueHubPage() {
         <head>
           <meta charset="utf-8" />
           <title>GST Tax Invoice - ${invoice.invoiceNumber}</title>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+          <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
           <style>
             @page {
               size: A4 portrait;
@@ -245,7 +248,7 @@ export default function BillingRevenueHubPage() {
               print-color-adjust: exact !important;
             }
             body {
-              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+              font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
               margin: 0;
               padding: 10px;
               color: #0f172a;

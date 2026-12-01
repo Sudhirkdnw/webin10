@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
-const jakarta = Plus_Jakarta_Sans({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-jakarta',
   display: 'swap',
+  fallback: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
 });
 
 export const metadata: Metadata = {
@@ -31,8 +32,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN" className={jakarta.variable}>
-      <body className={`${jakarta.className} bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-indigo-500 selection:text-white`}>
+    <html lang="en-IN" className={`${plusJakartaSans.variable} ${plusJakartaSans.className}`}>
+      <body className={`${plusJakartaSans.className} font-sans bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-indigo-500 selection:text-white`}>
         {children}
       </body>
     </html>

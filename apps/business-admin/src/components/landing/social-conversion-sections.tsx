@@ -377,7 +377,7 @@ export function IndustriesSection({ cms }: { cms: LandingCmsData }) {
                   {/* Title + Right Visual Thumbnail Row */}
                   <div className="flex items-center justify-between gap-3 pt-1">
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-[22px] sm:text-2xl font-extrabold text-[#0F172A] tracking-tight leading-snug group-hover:text-[#4F46E5] transition-colors">
+                      <h3 className="text-[22px] sm:text-2xl font-bold text-[#0F172A] tracking-tight leading-snug group-hover:text-[#4F46E5] transition-colors">
                         {ind.name}
                       </h3>
                     </div>
@@ -608,7 +608,7 @@ function TeamMemberCard({ member, index }: { member: TeamMemberItem; index: numb
           {/* Right: Name, Verified Icon, Role Pill & Bio */}
           <div className="flex-1 text-center sm:text-left sm:pt-12 space-y-2.5 min-w-0">
             <div className="flex items-center justify-center sm:justify-start gap-1.5">
-              <h3 className="text-xl sm:text-[22px] font-extrabold text-[#0F172A] tracking-tight truncate">
+              <h3 className="text-xl sm:text-[22px] font-bold text-[#0F172A] tracking-tight truncate">
                 {member.name}
               </h3>
               <BadgeCheck className="w-5 h-5 shrink-0 fill-[#1D9BF0] text-white" />
@@ -942,7 +942,7 @@ export function PricingSection({ cms }: { cms: LandingCmsData }) {
                       >
                         <IconComp className="w-5 h-5" />
                       </div>
-                      <h3 className="text-lg font-extrabold">{plan.name}</h3>
+                      <h3 className="text-lg font-bold">{plan.name}</h3>
                     </div>
                     {plan.badge && (
                       <span
@@ -1173,7 +1173,7 @@ export function FooterSection({ cms }: { cms: LandingCmsData }) {
 
           {/* Col 2: Company Links */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white">Platform</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white">Platform</h4>
             <ul className="space-y-2 text-xs">
               {(cms.footer?.companyLinks || []).map((link, idx) => (
                 <li key={idx}>
@@ -1187,7 +1187,7 @@ export function FooterSection({ cms }: { cms: LandingCmsData }) {
 
           {/* Col 3: Capabilities Links */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white">Modules &amp; Suite</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white">Modules &amp; Suite</h4>
             <ul className="space-y-2 text-xs">
               {(cms.footer?.serviceLinks || []).map((link, idx) => (
                 <li key={idx}>
@@ -1201,7 +1201,7 @@ export function FooterSection({ cms }: { cms: LandingCmsData }) {
 
           {/* Col 4: Contact Us */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white">Contact Us</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white">Contact Us</h4>
             <div className="space-y-2.5 text-xs text-slate-400">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />

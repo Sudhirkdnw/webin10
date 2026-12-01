@@ -91,7 +91,7 @@ export function CapabilitiesSection({ cms }: { cms: LandingCmsData }) {
                 </div>
 
                 <div className="relative z-10">
-                  <h3 className="text-base font-extrabold text-[#0F172A]">{feat.title}</h3>
+                  <h3 className="text-base font-bold text-[#0F172A]">{feat.title}</h3>
                   <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mt-1.5">
                     {feat.description}
                   </p>
@@ -225,7 +225,7 @@ export function PillarsShowcaseSection({ cms }: { cms: LandingCmsData }) {
                       </span>
                     </div>
 
-                    <h3 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-[1.15]">
+                    <h3 className="text-2xl sm:text-4xl font-bold text-[#0F172A] tracking-tight leading-[1.15]">
                       {srv.headline || srv.title}
                     </h3>
 
