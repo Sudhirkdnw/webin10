@@ -54,6 +54,11 @@ export interface TeamMemberItem {
   role: string;
   bio?: string;
   photo?: string;
+  linkedin?: string;
+  instagram?: string;
+  facebook?: string;
+  twitter?: string;
+  portfolio?: string;
   socialLink?: string;
 }
 

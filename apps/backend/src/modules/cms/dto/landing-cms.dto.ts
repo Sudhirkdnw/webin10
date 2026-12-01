@@ -141,6 +141,11 @@ export class UpdateLandingCmsDto {
       role: string;
       photo?: string;
       bio?: string;
+      linkedin?: string;
+      instagram?: string;
+      facebook?: string;
+      twitter?: string;
+      portfolio?: string;
       socialLink?: string;
     }>;
     items?: Array<{
@@ -148,6 +153,11 @@ export class UpdateLandingCmsDto {
       role: string;
       photo?: string;
       bio?: string;
+      linkedin?: string;
+      instagram?: string;
+      facebook?: string;
+      twitter?: string;
+      portfolio?: string;
       socialLink?: string;
     }>;
   };

@@ -1486,6 +1486,11 @@ export default function LandingCmsPage() {
                     role: 'Product Specialist',
                     bio: 'Passionate about customer success and business automation.',
                     photo: '',
+                    linkedin: 'https://linkedin.com',
+                    instagram: '',
+                    facebook: '',
+                    twitter: '',
+                    portfolio: '',
                     socialLink: 'https://linkedin.com',
                   });
                   setData({
@@ -1637,19 +1642,68 @@ export default function LandingCmsPage() {
                           />
                         </div>
 
-                        <div>
-                          <label className="block text-[11px] font-medium text-slate-500 mb-1">LinkedIn Profile Link</label>
-                          <input
-                            type="text"
-                            value={m.socialLink || ''}
-                            onChange={(e) => {
-                              const copy = [...(data.team?.members || [])];
-                              copy[idx].socialLink = e.target.value;
-                              setData({ ...data, team: { ...(data.team || {}), members: copy } });
-                            }}
-                            placeholder="https://linkedin.com/in/..."
-                            className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
-                          />
+                        <div className="pt-1">
+                          <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-2">
+                            Social &amp; Portfolio Links
+                          </label>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            {(
+                              [
+                                {
+                                  key: 'linkedin',
+                                  label: 'LinkedIn',
+                                  placeholder: 'https://linkedin.com/in/...',
+                                },
+                                {
+                                  key: 'instagram',
+                                  label: 'Instagram',
+                                  placeholder: 'https://instagram.com/...',
+                                },
+                                {
+                                  key: 'facebook',
+                                  label: 'Facebook',
+                                  placeholder: 'https://facebook.com/...',
+                                },
+                                {
+                                  key: 'twitter',
+                                  label: 'Twitter / X',
+                                  placeholder: 'https://x.com/...',
+                                },
+                                {
+                                  key: 'portfolio',
+                                  label: 'Personal Portfolio / Website',
+                                  placeholder: 'https://yourportfolio.com',
+                                },
+                              ] as const
+                            ).map((field) => {
+                              const value =
+                                field.key === 'linkedin'
+                                  ? (m.linkedin ?? m.socialLink ?? '')
+                                  : (m[field.key] || '');
+                              return (
+                                <div key={field.key}>
+                                  <label className="block text-[10px] font-medium text-slate-500 mb-1">
+                                    {field.label}
+                                  </label>
+                                  <input
+                                    type="url"
+                                    value={value}
+                                    onChange={(e) => {
+                                      const copy = [...(data.team?.members || [])];
+                                      copy[idx] = {
+                                        ...copy[idx],
+                                        [field.key]: e.target.value,
+                                        ...(field.key === 'linkedin' ? { socialLink: e.target.value } : {}),
+                                      };
+                                      setData({ ...data, team: { ...(data.team || {}), members: copy } });
+                                    }}
+                                    placeholder={field.placeholder}
+                                    className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                                  />
+                                </div>
+                              );
+                            })}
+                          </div>
                         </div>
                       </div>
                     </div>
