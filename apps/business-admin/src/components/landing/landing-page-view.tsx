@@ -25,32 +25,48 @@ export function LandingPageView({ initialCms }: { initialCms: LandingCmsData | n
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const endpoint = `${getApiBaseUrl()}/public/cms/landing`;
-    fetch(endpoint, { cache: 'no-store' })
+    const applyContent = (json: any) => {
+      const content = json?.data?.content || json?.content;
+      if (!content) return false;
+      setCms(content);
+      setError(null);
+      if (content.branding?.faviconUrl) {
+        const link =
+          document.querySelector<HTMLLinkElement>('link[rel="icon"]') ||
+          document.createElement('link');
+        link.rel = 'icon';
+        link.href = content.branding.faviconUrl;
+        document.head.appendChild(link);
+      }
+      return true;
+    };
+
+    const primaryEndpoint = `${getApiBaseUrl()}/public/cms/landing`;
+    fetch(primaryEndpoint, { cache: 'no-store' })
       .then((res) => {
         if (!res.ok) throw new Error('Unable to load CMS content');
         return res.json();
       })
       .then((json) => {
-        const content = json?.data?.content || json?.content;
-        if (content) {
-          setCms(content);
-          if (content.branding?.faviconUrl) {
-            const link =
-              document.querySelector<HTMLLinkElement>('link[rel="icon"]') ||
-              document.createElement('link');
-            link.rel = 'icon';
-            link.href = content.branding.faviconUrl;
-            document.head.appendChild(link);
-          }
-        }
+        if (!applyContent(json)) throw new Error('Empty CMS response');
       })
-      .catch((err) => {
-        if (!cms) {
-          setError(err.message || 'Unable to connect to CMS service');
-        }
+      .catch(() => {
+        // Fallback to same-origin Next.js proxy route (eliminates CORS / external DNS issues)
+        return fetch('/api/cms/landing', { cache: 'no-store' })
+          .then((res) => {
+            if (!res.ok) throw new Error('Unable to load CMS content');
+            return res.json();
+          })
+          .then((json) => {
+            if (!applyContent(json)) throw new Error('Empty CMS response');
+          })
+          .catch((fallbackErr) => {
+            if (!initialCms) {
+              setError(fallbackErr.message || 'Unable to connect to CMS service');
+            }
+          });
       });
-  }, []);
+  }, [initialCms]);
 
   if (!cms) {
     return (

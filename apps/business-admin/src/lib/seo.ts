@@ -1,21 +1,29 @@
 import { LandingCmsData, IndustryItem } from '@/components/landing/types';
 
 export async function fetchLandingCmsServer(): Promise<LandingCmsData | null> {
-  const apiUrl =
-    process.env.API_INTERNAL_URL ||
-    process.env.NEXT_PUBLIC_API_URL ||
-    'http://127.0.0.1:4000/api/v1';
+  const candidates = [
+    process.env.API_INTERNAL_URL,
+    'http://127.0.0.1:4000/api/v1',
+    process.env.NEXT_PUBLIC_API_URL,
+  ].filter(Boolean) as string[];
 
-  try {
-    const res = await fetch(`${apiUrl}/public/cms/landing`, {
-      cache: 'no-store',
-    });
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json?.data?.content || json?.content || null;
-  } catch {
-    return null;
+  for (const base of candidates) {
+    try {
+      const cleanBase = base.replace(/\/+$/, '');
+      const res = await fetch(`${cleanBase}/public/cms/landing`, {
+        cache: 'no-store',
+      });
+      if (res.ok) {
+        const json = await res.json();
+        const content = json?.data?.content || json?.content || null;
+        if (content) return content;
+      }
+    } catch {
+      // Fallback to next endpoint candidate
+    }
   }
+
+  return null;
 }
 
 export function resolveSiteUrl(cms?: LandingCmsData | null): string {

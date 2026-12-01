@@ -1,25 +1,35 @@
 export function getApiBaseUrl(): string {
-  // 1. Strictly read from environment variable (.env)
-  if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL;
-  }
-
-  // 2. Client-side fallback without hardcoding any domain name:
-  // If running in browser on a custom domain (not localhost / 127.0.0.1), dynamically use api subdomain
+  // 1. In browser: dynamically resolve api subdomain when hosted on a live domain (e.g. admin.webin10.in)
   if (typeof window !== 'undefined') {
     const { protocol, hostname } = window.location;
-    if (hostname !== 'localhost' && hostname !== '127.0.0.1') {
+    const isLocal = hostname === 'localhost' || hostname === '127.0.0.1';
+    const isIp = /^\d+\.\d+\.\d+\.\d+$/.test(hostname);
+
+    if (!isLocal && !isIp) {
       const parts = hostname.split('.');
       if (parts.length >= 2) {
-        // e.g. admin.domain.com -> api.domain.com
         const rootDomain = parts.slice(-2).join('.');
+        const envUrl = process.env.NEXT_PUBLIC_API_URL || '';
+        if (envUrl && envUrl.includes(rootDomain)) {
+          return envUrl.replace(/\/+$/, '');
+        }
         return `${protocol}//api.${rootDomain}/api/v1`;
       }
     }
+
+    if (isIp) {
+      return process.env.NEXT_PUBLIC_API_URL || `${protocol}//${hostname}:4000/api/v1`;
+    }
+
+    return 'http://localhost:4000/api/v1';
   }
 
-  // 3. Local development fallback
-  return 'http://localhost:4000/api/v1';
+  // 2. Server-side fallback
+  return (
+    process.env.API_INTERNAL_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    'http://127.0.0.1:4000/api/v1'
+  );
 }
 
 export async function apiRequest<T = any>(

@@ -24,6 +24,7 @@ module.exports = {
       env: {
         NODE_ENV: 'production',
         PORT: 3001,
+        API_INTERNAL_URL: 'http://127.0.0.1:4000/api/v1',
       },
     },
     {
@@ -37,6 +38,7 @@ module.exports = {
       env: {
         NODE_ENV: 'production',
         PORT: 3002,
+        API_INTERNAL_URL: 'http://127.0.0.1:4000/api/v1',
       },
     },
   ],

@@ -24,6 +24,10 @@ async function bootstrap() {
     .filter(Boolean);
 
   const allowedOrigins = new Set<string>([
+    'https://webin10.in',
+    'https://www.webin10.in',
+    'https://app.webin10.in',
+    'https://admin.webin10.in',
     ...configuredCorsOrigins,
     ...(process.env.SUPER_ADMIN_URL ? [process.env.SUPER_ADMIN_URL.trim()] : []),
     ...(process.env.BUSINESS_ADMIN_URL ? [process.env.BUSINESS_ADMIN_URL.trim()] : []),
