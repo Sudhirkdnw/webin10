@@ -36,6 +36,7 @@ export default function LandingCmsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<
     | 'branding'
     | 'seo'
@@ -57,11 +58,42 @@ export default function LandingCmsPage() {
 
   const loadCmsData = async () => {
     setLoading(true);
-    const res = await apiRequest('/super-admin/cms/landing');
+    setLoadError(null);
+    let res = await apiRequest('/super-admin/cms/landing');
+
+    // Fallback via same-origin Next.js proxy if external API domain fails
+    if (!res.success && typeof window !== 'undefined') {
+      try {
+        const token = localStorage.getItem('webin10_admin_token');
+        const proxyRes = await fetch('/api/cms/landing', {
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+          cache: 'no-store',
+        });
+        const json = await proxyRes.json();
+        if (proxyRes.ok && (json.data?.content || json.content)) {
+          res = { success: true, data: json.data || json };
+        } else {
+          res = {
+            success: false,
+            data: null,
+            error: json.error?.message || json.error || `HTTP ${proxyRes.status} (${res.error || 'Proxy failed'})`,
+          };
+        }
+      } catch (err: any) {
+        res = {
+          success: false,
+          data: null,
+          error: `${res.error || 'API failed'} | Proxy: ${err.message}`,
+        };
+      }
+    }
+
     if (res.success && res.data?.content) {
       setData(res.data.content);
     } else {
-      setNotice({ type: 'error', message: res.error || 'Failed to load CMS content.' });
+      const msg = res.error || 'Failed to load CMS content from backend API.';
+      setLoadError(msg);
+      setNotice({ type: 'error', message: msg });
     }
     setLoading(false);
   };
@@ -108,12 +140,38 @@ export default function LandingCmsPage() {
     setResetting(false);
   };
 
-  if (loading || !data) {
+  if (loading) {
     return (
       <AdminShell>
         <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3">
           <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
           <p className="text-sm text-slate-500">Loading Landing Page CMS content...</p>
+        </div>
+      </AdminShell>
+    );
+  }
+
+  if (!data) {
+    return (
+      <AdminShell>
+        <div className="max-w-xl mx-auto mt-16 bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900 rounded-2xl p-8 text-center space-y-4 shadow-sm">
+          <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            Unable to Load Landing Page CMS
+          </h2>
+          <p className="text-xs font-mono text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 p-3 rounded-xl break-words">
+            {loadError || 'Backend API did not return CMS data. Verify webin10-backend is running on port 4000.'}
+          </p>
+          <div className="flex items-center justify-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={loadCmsData}
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Retry Loading CMS</span>
+            </button>
+          </div>
         </div>
       </AdminShell>
     );

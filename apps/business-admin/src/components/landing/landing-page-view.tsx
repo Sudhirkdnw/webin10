@@ -43,19 +43,24 @@ export function LandingPageView({ initialCms }: { initialCms: LandingCmsData | n
 
     const primaryEndpoint = `${getApiBaseUrl()}/public/cms/landing`;
     fetch(primaryEndpoint, { cache: 'no-store' })
-      .then((res) => {
-        if (!res.ok) throw new Error('Unable to load CMS content');
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`${primaryEndpoint} returned HTTP ${res.status}`);
+        }
         return res.json();
       })
       .then((json) => {
         if (!applyContent(json)) throw new Error('Empty CMS response');
       })
-      .catch(() => {
+      .catch((primaryErr) => {
         // Fallback to same-origin Next.js proxy route (eliminates CORS / external DNS issues)
         return fetch('/api/cms/landing', { cache: 'no-store' })
-          .then((res) => {
-            if (!res.ok) throw new Error('Unable to load CMS content');
-            return res.json();
+          .then(async (res) => {
+            const json = await res.json().catch(() => null);
+            if (!res.ok) {
+              throw new Error(json?.error || `Proxy HTTP ${res.status} (${primaryErr.message})`);
+            }
+            return json;
           })
           .then((json) => {
             if (!applyContent(json)) throw new Error('Empty CMS response');
@@ -70,11 +75,20 @@ export function LandingPageView({ initialCms }: { initialCms: LandingCmsData | n
 
   if (!cms) {
     return (
-      <div className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-6 gap-4">
-        <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
-        <p className="text-sm font-semibold text-slate-300">
+      <div className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-6 gap-4 text-center">
+        <Loader2 className={`w-8 h-8 text-cyan-400 ${error ? '' : 'animate-spin'}`} />
+        <p className="text-sm font-semibold text-slate-300 max-w-lg break-words">
           {error ? `Failed to load Webin10 CMS: ${error}` : 'Loading Webin10 Business OS...'}
         </p>
+        {error && (
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="px-4 py-2 rounded-full bg-white text-slate-950 text-xs font-bold hover:bg-sky-50 transition-colors cursor-pointer"
+          >
+            Retry
+          </button>
+        )}
       </div>
     );
   }

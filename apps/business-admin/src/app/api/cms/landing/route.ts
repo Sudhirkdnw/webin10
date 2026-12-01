@@ -9,23 +9,32 @@ export async function GET() {
     process.env.NEXT_PUBLIC_API_URL,
   ].filter(Boolean) as string[];
 
+  const errors: string[] = [];
+
   for (const base of candidates) {
+    const cleanBase = base.replace(/\/+$/, '');
     try {
-      const cleanBase = base.replace(/\/+$/, '');
       const res = await fetch(`${cleanBase}/public/cms/landing`, {
         cache: 'no-store',
       });
+      const text = await res.text();
+      let json: any = null;
+      try {
+        json = JSON.parse(text);
+      } catch {
+        json = { message: text };
+      }
       if (res.ok) {
-        const json = await res.json();
         return NextResponse.json(json, { status: 200 });
       }
-    } catch {
-      // try next candidate
+      errors.push(`${cleanBase} -> HTTP ${res.status}: ${json?.error?.message || json?.message || 'Error'}`);
+    } catch (err: any) {
+      errors.push(`${cleanBase} -> ${err.message || 'Fetch failed'}`);
     }
   }
 
   return NextResponse.json(
-    { success: false, error: 'Backend CMS endpoint unreachable' },
+    { success: false, error: errors.join(' | ') || 'Backend CMS endpoint unreachable' },
     { status: 502 },
   );
 }

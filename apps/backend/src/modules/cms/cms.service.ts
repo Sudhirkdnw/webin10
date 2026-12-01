@@ -601,17 +601,25 @@ export class CmsService {
       team: {
         ...DEFAULT_LANDING_PAGE_CMS.team,
         ...(saved.team || {}),
-        members: ((saved.team?.members || DEFAULT_LANDING_PAGE_CMS.team.members) as any[]).map((m) => ({
+        members: (
+          Array.isArray(saved.team?.members) && saved.team.members.length > 0
+            ? saved.team.members
+            : DEFAULT_LANDING_PAGE_CMS.team.members
+        ).map((m: any) => ({
           ...m,
-          photo: cleanLegacyAssetUrl(m.photo, ''),
+          photo: cleanLegacyAssetUrl(m?.photo, ''),
         })),
       },
       testimonials: {
         ...DEFAULT_LANDING_PAGE_CMS.testimonials,
         ...(saved.testimonials || {}),
-        items: ((saved.testimonials?.items || DEFAULT_LANDING_PAGE_CMS.testimonials.items) as any[]).map((t) => ({
+        items: (
+          Array.isArray(saved.testimonials?.items) && saved.testimonials.items.length > 0
+            ? saved.testimonials.items
+            : DEFAULT_LANDING_PAGE_CMS.testimonials.items
+        ).map((t: any) => ({
           ...t,
-          avatar: cleanLegacyAssetUrl(t.avatar, ''),
+          avatar: cleanLegacyAssetUrl(t?.avatar, ''),
         })),
       },
       pricing: { ...DEFAULT_LANDING_PAGE_CMS.pricing, ...(saved.pricing || {}) },
