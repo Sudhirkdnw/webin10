@@ -9,6 +9,8 @@ import {
 import { Request, Response } from 'express';
 import { ApiErrorResponse } from '@webin10/shared-types';
 
+const NOISY_BOT_PATHS = ['/.env', '/.git', '/wp-', '/xmlrpc.php', '/cgi-bin', '/favicon.ico'];
+
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
   private readonly logger = new Logger(AllExceptionsFilter.name);
@@ -54,9 +56,21 @@ export class AllExceptionsFilter implements ExceptionFilter {
       },
     };
 
-    this.logger.error(
-      `[${request.method}] ${request.url} - Status: ${status} - Error: ${JSON.stringify(errorPayload.error)}`,
-    );
+    const urlLower = (request.url || '').toLowerCase();
+    const isBotProbe =
+      status === HttpStatus.NOT_FOUND &&
+      (NOISY_BOT_PATHS.some((p) => urlLower.startsWith(p)) || urlLower.endsWith('.php'));
+
+    if (status >= HttpStatus.INTERNAL_SERVER_ERROR) {
+      this.logger.error(
+        `[${request.method}] ${request.url} - Status: ${status} - Error: ${JSON.stringify(errorPayload.error)}`,
+        exception instanceof Error ? exception.stack : undefined,
+      );
+    } else if (!isBotProbe) {
+      this.logger.warn(
+        `[${request.method}] ${request.url} - Status: ${status} - ${errorPayload.error.message}`,
+      );
+    }
 
     response.status(status).json(errorPayload);
   }

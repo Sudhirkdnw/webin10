@@ -117,6 +117,23 @@ async function bootstrap() {
     next();
   });
 
+  // Clean root health / crawler / favicon responses to eliminate root 404 log noise
+  const expressApp = app.getHttpAdapter().getInstance();
+  expressApp.head('/', (_req: any, res: any) => res.status(200).end());
+  expressApp.get('/', (_req: any, res: any) =>
+    res.status(200).json({
+      success: true,
+      service: 'webin10-api',
+      status: 'ok',
+      health: '/api/v1/health',
+      docs: '/api/docs',
+    }),
+  );
+  expressApp.get('/robots.txt', (_req: any, res: any) => {
+    res.type('text/plain').send('User-agent: *\nDisallow: /\n');
+  });
+  expressApp.get('/favicon.ico', (_req: any, res: any) => res.status(204).end());
+
   // Swagger Documentation Setup
   const config = new DocumentBuilder()
     .setTitle('Webin10 Platform API')
