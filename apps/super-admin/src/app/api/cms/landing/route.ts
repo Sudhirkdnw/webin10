@@ -29,8 +29,8 @@ export async function GET(req: NextRequest) {
         json = { message: text };
       }
 
-      if (res.ok) {
-        return NextResponse.json(json, { status: 200 });
+      if (res.ok || (res.status >= 400 && res.status < 500 && res.status !== 404)) {
+        return NextResponse.json(json, { status: res.status });
       }
       errors.push(`${cleanBase} -> HTTP ${res.status}: ${json?.error?.message || json?.message || 'Error'}`);
     } catch (err: any) {
