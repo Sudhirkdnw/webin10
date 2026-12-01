@@ -28,8 +28,13 @@ import {
   Store,
   Music,
   ArrowRight,
+  Quote,
+  HelpCircle,
+  Crown,
+  CreditCard,
 } from 'lucide-react';
 import { LandingCmsData, TeamMemberItem } from './types';
+import { SectionHeader, CardCornerWaves, SectionBottomWave } from './section-primitives';
 
 const INDUSTRY_CARD_THEMES = [
   {
@@ -768,6 +773,30 @@ export function TeamSection({ cms }: { cms: LandingCmsData }) {
   );
 }
 
+const TESTIMONIAL_THEMES = [
+  {
+    avatarBg: 'from-[#8B5CF6] to-[#5B21B6]',
+    quoteBadge: 'bg-[#F3EEFF] text-[#6D28D9]',
+    wavePrimary: 'rgba(139, 92, 246, 0.12)',
+    waveSecondary: 'rgba(167, 139, 250, 0.20)',
+    glow: 'hover:shadow-[0_22px_50px_-14px_rgba(109,40,217,0.18)]',
+  },
+  {
+    avatarBg: 'from-[#0EA5E9] to-[#2563EB]',
+    quoteBadge: 'bg-[#E8F4FF] text-[#0284C7]',
+    wavePrimary: 'rgba(14, 165, 233, 0.12)',
+    waveSecondary: 'rgba(56, 189, 248, 0.20)',
+    glow: 'hover:shadow-[0_22px_50px_-14px_rgba(37,99,235,0.18)]',
+  },
+  {
+    avatarBg: 'from-[#10B981] to-[#059669]',
+    quoteBadge: 'bg-[#ECFDF5] text-[#059669]',
+    wavePrimary: 'rgba(16, 185, 129, 0.12)',
+    waveSecondary: 'rgba(52, 211, 153, 0.20)',
+    glow: 'hover:shadow-[0_22px_50px_-14px_rgba(5,150,105,0.18)]',
+  },
+];
+
 export function TestimonialsSection({ cms }: { cms: LandingCmsData }) {
   const reviews = cms.testimonials?.items || [];
   if (reviews.length === 0) return null;
@@ -775,24 +804,23 @@ export function TestimonialsSection({ cms }: { cms: LandingCmsData }) {
   return (
     <section
       id="testimonials"
-      className="py-16 sm:py-24 border-y border-slate-100"
+      className="scroll-mt-36 sm:scroll-mt-28 py-16 sm:py-24 relative overflow-hidden"
       style={{
-        background:
-          'linear-gradient(120deg, rgb(247, 245, 255) 0%, rgb(244, 248, 255) 52%, rgb(239, 250, 248) 100%)',
+        background: 'linear-gradient(135deg, #F6F4FF 0%, #FFFFFF 48%, #F2F7FF 100%)',
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-2.5">
-          <p className="text-[11px] font-black tracking-[0.16em] text-[#3B5BFF] uppercase">
-            {cms.testimonials?.subTitle || 'OWNER VOICES'}
-          </p>
-          <h2 className="text-3xl sm:text-[42px] font-bold text-[#17223B] tracking-tight">
-            {cms.testimonials?.title || 'Loved By 500+ Indian Business Leaders'}
-          </h2>
-        </div>
+      <SectionBottomWave />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+        <SectionHeader
+          eyebrow={cms.testimonials?.subTitle || 'OWNER VOICES'}
+          icon={<Star className="w-3.5 h-3.5 fill-current" />}
+          title={cms.testimonials?.title || 'Loved By 500+ Indian Business Leaders'}
+          highlightTailWords={2}
+        />
 
         <div
-          className={`grid gap-6 ${
+          className={`grid gap-7 ${
             reviews.length === 1
               ? 'max-w-md mx-auto grid-cols-1'
               : reviews.length === 2
@@ -800,42 +828,57 @@ export function TestimonialsSection({ cms }: { cms: LandingCmsData }) {
               : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
           }`}
         >
-          {reviews.map((rev, idx) => (
-            <div
-              key={idx}
-              className="rounded-[24px] bg-white/95 border border-slate-200/80 p-6 sm:p-7 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between gap-5"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: Math.min(5, Math.max(1, rev.rating || 5)) }).map((_, sIdx) => (
-                    <Star key={sIdx} className="w-4 h-4 text-amber-400 fill-amber-400" />
-                  ))}
-                </div>
-                <p className="text-sm text-slate-700 leading-relaxed font-medium">{rev.quote}</p>
-              </div>
+          {reviews.map((rev, idx) => {
+            const theme = TESTIMONIAL_THEMES[idx % TESTIMONIAL_THEMES.length];
+            return (
+              <div
+                key={idx}
+                className={`group relative rounded-[28px] bg-white border border-slate-200/80 p-6 sm:p-7 shadow-[0_14px_45px_-14px_rgba(79,70,229,0.12)] ${theme.glow} hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col justify-between gap-5`}
+              >
+                <CardCornerWaves primary={theme.wavePrimary} secondary={theme.waveSecondary} />
 
-              <div className="flex items-center gap-3 pt-4 border-t border-slate-100">
-                <div className="w-11 h-11 rounded-full bg-indigo-100 text-[#3B5BFF] font-bold text-sm flex items-center justify-center overflow-hidden shrink-0">
-                  {rev.avatar ? (
-                    <img
-                      src={rev.avatar}
-                      alt={rev.name}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).style.display = 'none';
-                      }}
-                    />
-                  ) : (
-                    <span>{(rev.name || 'C').charAt(0).toUpperCase()}</span>
-                  )}
+                <div className="relative z-10 space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/70">
+                      {Array.from({ length: Math.min(5, Math.max(1, rev.rating || 5)) }).map((_, sIdx) => (
+                        <Star key={sIdx} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                      ))}
+                    </div>
+                    <span className={`w-8 h-8 rounded-xl flex items-center justify-center ${theme.quoteBadge}`}>
+                      <Quote className="w-4 h-4" />
+                    </span>
+                  </div>
+                  <p className="text-sm text-slate-700 leading-relaxed font-medium">{rev.quote}</p>
                 </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-extrabold text-[#17223B] truncate">{rev.name}</div>
-                  <div className="text-xs text-slate-500 truncate">{rev.role}</div>
+
+                <div className="relative z-10 flex items-center gap-3 pt-4 border-t border-slate-100">
+                  <div
+                    className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${theme.avatarBg} text-white font-extrabold text-sm flex items-center justify-center overflow-hidden shrink-0 shadow-sm`}
+                  >
+                    {rev.avatar ? (
+                      <img
+                        src={rev.avatar}
+                        alt={rev.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).style.display = 'none';
+                        }}
+                      />
+                    ) : (
+                      <span>{(rev.name || 'C').charAt(0).toUpperCase()}</span>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1">
+                      <span className="text-sm font-extrabold text-[#0F172A] truncate">{rev.name}</span>
+                      <BadgeCheck className="w-4 h-4 shrink-0 fill-[#1D9BF0] text-white" />
+                    </div>
+                    <div className="text-xs text-slate-500 truncate">{rev.role}</div>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -844,91 +887,126 @@ export function TestimonialsSection({ cms }: { cms: LandingCmsData }) {
 
 export function PricingSection({ cms }: { cms: LandingCmsData }) {
   const plans = cms.pricing?.plans || [];
+  const planIcons = [Rocket, Crown, Building2OrLayers];
 
   return (
-    <section id="pricing" className="py-16 sm:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-2.5">
-          <p className="text-[11px] font-black tracking-[0.16em] text-[#3B5BFF] uppercase">
-            {cms.pricing?.subTitle || 'PRICING PLANS'}
-          </p>
-          <h2 className="text-3xl sm:text-[42px] font-bold text-[#17223B] tracking-tight">
-            {cms.pricing?.title || 'Start Free. Upgrade As You Scale.'}
-          </h2>
-          <p className="text-sm text-slate-600">{cms.pricing?.note}</p>
-        </div>
+    <section id="pricing" className="scroll-mt-36 sm:scroll-mt-28 py-16 sm:py-24 bg-white relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+        <SectionHeader
+          eyebrow={cms.pricing?.subTitle || 'PRICING PLANS'}
+          icon={<CreditCard className="w-3.5 h-3.5" />}
+          title={cms.pricing?.title || 'Start Free. Upgrade As You Scale.'}
+          highlightTailWords={2}
+          description={cms.pricing?.note}
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {plans.map((plan, idx) => (
-            <div
-              key={idx}
-              className={`rounded-[28px] p-7 sm:p-8 border flex flex-col justify-between transition-all ${
-                plan.highlighted
-                  ? 'bg-[#17223B] text-white border-[#3B5BFF] shadow-2xl shadow-indigo-900/20 lg:-translate-y-2'
-                  : 'bg-[#FCFCFE] text-[#17223B] border-[#E1E5EE] hover:shadow-lg'
-              }`}
-            >
-              <div className="space-y-5">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-lg font-extrabold">{plan.name}</h3>
-                  {plan.badge && (
-                    <span
-                      className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                        plan.highlighted
-                          ? 'bg-[#3B5BFF] text-white'
-                          : 'bg-indigo-50 text-[#3B5BFF]'
-                      }`}
-                    >
-                      {plan.badge}
-                    </span>
-                  )}
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
+          {plans.map((plan, idx) => {
+            const IconComp = planIcons[idx % planIcons.length];
+            const isPopular = Boolean(plan.highlighted);
+            return (
+              <div
+                key={idx}
+                className={`group relative rounded-[30px] p-7 sm:p-8 border flex flex-col justify-between overflow-hidden transition-all duration-300 ${
+                  isPopular
+                    ? 'text-white border-violet-400/50 shadow-[0_28px_70px_-15px_rgba(91,33,182,0.45)] lg:-translate-y-2'
+                    : 'bg-white text-[#0F172A] border-slate-200/80 shadow-[0_14px_45px_-14px_rgba(79,70,229,0.10)] hover:shadow-[0_24px_60px_-14px_rgba(79,70,229,0.18)] hover:-translate-y-1'
+                }`}
+                style={
+                  isPopular
+                    ? {
+                        background:
+                          'linear-gradient(145deg, #1E1B4B 0%, #312E81 52%, #5B21B6 100%)',
+                      }
+                    : undefined
+                }
+              >
+                {!isPopular && (
+                  <CardCornerWaves
+                    primary={idx === 0 ? 'rgba(139, 92, 246, 0.10)' : 'rgba(14, 165, 233, 0.10)'}
+                    secondary={idx === 0 ? 'rgba(167, 139, 250, 0.16)' : 'rgba(56, 189, 248, 0.16)'}
+                  />
+                )}
 
-                <div>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-4xl font-black tracking-tight">{plan.price}</span>
-                    <span className={`text-xs font-medium ${plan.highlighted ? 'text-slate-300' : 'text-slate-500'}`}>
-                      {plan.period}
-                    </span>
-                  </div>
-                  <p className={`text-xs mt-2 leading-relaxed ${plan.highlighted ? 'text-slate-300' : 'text-slate-600'}`}>
-                    {plan.description}
-                  </p>
-                </div>
-
-                <ul className="space-y-2.5 pt-4 border-t border-current/10">
-                  {(plan.features || []).map((feat, fIdx) => (
-                    <li key={fIdx} className="flex items-start gap-2.5 text-xs font-semibold">
-                      <CheckCircle2
-                        className={`w-4 h-4 shrink-0 mt-0.5 ${
-                          plan.highlighted ? 'text-cyan-400' : 'text-emerald-600'
+                <div className="relative z-10 space-y-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-sm ${
+                          isPopular
+                            ? 'bg-white/15 text-cyan-300 border border-white/20'
+                            : idx === 0
+                            ? 'bg-[#F3EEFF] text-[#6D28D9]'
+                            : 'bg-[#E8F4FF] text-[#0284C7]'
                         }`}
-                      />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                      >
+                        <IconComp className="w-5 h-5" />
+                      </div>
+                      <h3 className="text-lg font-extrabold">{plan.name}</h3>
+                    </div>
+                    {plan.badge && (
+                      <span
+                        className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                          isPopular
+                            ? 'bg-gradient-to-r from-violet-400 to-cyan-400 text-slate-950'
+                            : 'bg-[#F3EEFF] text-[#6D28D9] border border-[#DDD6FE]'
+                        }`}
+                      >
+                        {plan.badge}
+                      </span>
+                    )}
+                  </div>
 
-              <div className="pt-7">
-                <Link
-                  href={plan.ctaLink || '/register'}
-                  className={`w-full py-3.5 rounded-full text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-all ${
-                    plan.highlighted
-                      ? 'bg-white text-[#17223B] hover:bg-sky-50'
-                      : 'bg-[#3B5BFF] hover:bg-[#2E4BE0] text-white'
-                  }`}
-                >
-                  <span>{plan.ctaText || 'Start 14-Day Free Trial'}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
+                  <div>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-4xl font-black tracking-tight">{plan.price}</span>
+                      <span className={`text-xs font-medium ${isPopular ? 'text-indigo-200' : 'text-slate-500'}`}>
+                        {plan.period}
+                      </span>
+                    </div>
+                    <p className={`text-xs mt-2 leading-relaxed ${isPopular ? 'text-indigo-100/90' : 'text-slate-600'}`}>
+                      {plan.description}
+                    </p>
+                  </div>
+
+                  <ul className={`space-y-2.5 pt-4 border-t ${isPopular ? 'border-white/15' : 'border-slate-100'}`}>
+                    {(plan.features || []).map((feat, fIdx) => (
+                      <li key={fIdx} className="flex items-start gap-2.5 text-xs font-semibold">
+                        <CheckCircle2
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${
+                            isPopular ? 'text-emerald-300' : 'text-[#6D28D9]'
+                          }`}
+                        />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="relative z-10 pt-7">
+                  <Link
+                    href={plan.ctaLink || '/register'}
+                    className={`w-full py-3.5 rounded-full text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-all shadow-lg ${
+                      isPopular
+                        ? 'bg-white text-[#0F172A] hover:bg-sky-50'
+                        : 'bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] hover:brightness-110 text-white shadow-violet-600/25'
+                    }`}
+                  >
+                    <span>{plan.ctaText || 'Start 14-Day Free Trial'}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
   );
+}
+
+function Building2OrLayers({ className }: { className?: string }) {
+  return <Layers className={className} />;
 }
 
 export function FaqAndClosingSection({ cms }: { cms: LandingCmsData }) {
@@ -940,44 +1018,58 @@ export function FaqAndClosingSection({ cms }: { cms: LandingCmsData }) {
       {faqs.length > 0 && (
         <section
           id="faqs"
-          className="py-16 sm:py-24"
+          className="scroll-mt-36 sm:scroll-mt-28 py-16 sm:py-24 relative overflow-hidden"
           style={{
-            background:
-              'linear-gradient(120deg, rgb(247, 245, 255) 0%, rgb(244, 248, 255) 52%, rgb(239, 250, 248) 100%)',
+            background: 'linear-gradient(135deg, #F6F4FF 0%, #FFFFFF 48%, #F2F7FF 100%)',
           }}
         >
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div className="text-center space-y-2.5">
-              <p className="text-[11px] font-black tracking-[0.16em] text-[#3B5BFF] uppercase">
-                {cms.faqs?.subTitle || 'YOUR QUESTIONS, ANSWERED'}
-              </p>
-              <h2 className="text-3xl sm:text-[42px] font-bold text-[#17223B] tracking-tight">
-                {cms.faqs?.title || 'Everything You Need To Know'}
-              </h2>
-            </div>
+          <SectionBottomWave />
 
-            <div className="space-y-3">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
+            <SectionHeader
+              eyebrow={cms.faqs?.subTitle || 'YOUR QUESTIONS, ANSWERED'}
+              icon={<HelpCircle className="w-3.5 h-3.5" />}
+              title={cms.faqs?.title || 'Everything You Need To Know'}
+              highlightTailWords={2}
+            />
+
+            <div className="space-y-3.5">
               {faqs.map((faq, idx) => {
                 const isOpen = openIdx === idx;
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-2xs transition-all"
+                    className={`rounded-[22px] bg-white border overflow-hidden transition-all duration-200 ${
+                      isOpen
+                        ? 'border-purple-300 shadow-[0_14px_40px_-14px_rgba(109,40,217,0.18)]'
+                        : 'border-slate-200/80 shadow-xs hover:border-purple-200'
+                    }`}
                   >
                     <button
                       type="button"
                       onClick={() => setOpenIdx(isOpen ? null : idx)}
-                      className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#17223B] hover:bg-slate-50/70 transition-colors cursor-pointer"
+                      className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0F172A] hover:bg-purple-50/30 transition-colors cursor-pointer"
                     >
-                      <span>{faq.question}</span>
+                      <span className="flex items-center gap-3">
+                        <span
+                          className={`w-7 h-7 rounded-lg text-[11px] font-black flex items-center justify-center shrink-0 transition-colors ${
+                            isOpen
+                              ? 'bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] text-white'
+                              : 'bg-[#F3EEFF] text-[#6D28D9]'
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span>{faq.question}</span>
+                      </span>
                       <ChevronDown
                         className={`w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 ${
-                          isOpen ? 'rotate-180 text-[#3B5BFF]' : ''
+                          isOpen ? 'rotate-180 text-[#6D28D9]' : ''
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                      <div className="px-6 pb-5 pl-16 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                         {faq.answer}
                       </div>
                     )}
@@ -989,41 +1081,53 @@ export function FaqAndClosingSection({ cms }: { cms: LandingCmsData }) {
         </section>
       )}
 
-      {/* Closing CTA Banner (Grexa-style) */}
+      {/* Closing CTA Banner */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
-            className="rounded-[32px] p-8 sm:p-14 text-center text-white space-y-5 shadow-2xl"
+            className="relative overflow-hidden rounded-[32px] p-8 sm:p-14 text-center text-white space-y-5 shadow-[0_28px_70px_-15px_rgba(79,70,229,0.45)]"
             style={{
               background:
-                'radial-gradient(at 0% 100%, rgb(129, 34, 232) 0%, transparent 48%), linear-gradient(108deg, rgb(78, 43, 224) 0%, rgb(63, 73, 235) 55%, rgb(16, 173, 224) 100%)',
+                'radial-gradient(at 0% 100%, rgb(129, 34, 232) 0%, transparent 48%), linear-gradient(108deg, rgb(78, 43, 224) 0%, rgb(63, 73, 235) 55%, rgb(14, 165, 233) 100%)',
             }}
           >
-            <p className="text-[11px] font-black tracking-[0.16em] text-[#9AE6FF] uppercase">
-              LET&apos;S START WITH YOUR BUSINESS
-            </p>
-            <h2 className="text-3xl sm:text-[42px] font-bold tracking-tight leading-tight max-w-2xl mx-auto">
-              Put {cms.branding?.brandName || 'Webin10'} Business OS to work for your growth today.
-            </h2>
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
-              <Link
-                href={cms.hero?.primaryCtaLink || '/register'}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#17223B] hover:bg-sky-50 font-extrabold text-sm shadow-lg transition-all"
-              >
-                <span>{cms.hero?.primaryCtaText || 'Start 14-Day Free Trial'}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#3B5BFF]" />
-              </Link>
-              <Link
-                href={cms.hero?.secondaryCtaLink || '/login'}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-sm transition-all"
-              >
-                <span>{cms.hero?.secondaryCtaText || 'Sign In'}</span>
-              </Link>
+            <svg
+              viewBox="0 0 800 120"
+              preserveAspectRatio="none"
+              className="absolute bottom-0 left-0 w-full h-20 opacity-20 pointer-events-none"
+              aria-hidden="true"
+            >
+              <path d="M0,70 C220,10 520,115 800,35 L800,120 L0,120 Z" fill="#ffffff" />
+            </svg>
+
+            <div className="relative z-10 space-y-5">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-black tracking-[0.16em] text-[#9AE6FF] uppercase">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>LET&apos;S START WITH YOUR BUSINESS</span>
+              </div>
+              <h2 className="text-3xl sm:text-[42px] font-extrabold tracking-tight leading-tight max-w-2xl mx-auto">
+                Put {cms.branding?.brandName || 'Webin10'} Business OS to work for your growth today.
+              </h2>
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
+                <Link
+                  href={cms.hero?.primaryCtaLink || '/register'}
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#0F172A] hover:bg-sky-50 font-extrabold text-sm shadow-lg transition-all hover:-translate-y-0.5"
+                >
+                  <span>{cms.hero?.primaryCtaText || 'Start 14-Day Free Trial'}</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#6D28D9]" />
+                </Link>
+                <Link
+                  href={cms.hero?.secondaryCtaLink || '/login'}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-sm transition-all"
+                >
+                  <span>{cms.hero?.secondaryCtaText || 'Sign In'}</span>
+                </Link>
+              </div>
+              <p className="text-xs text-white/90 flex items-center justify-center gap-1.5 pt-1">
+                <CheckCircle2 className="w-4 h-4 text-emerald-300" />
+                <span>Instant onboarding wizard &amp; guided setup for Indian businesses.</span>
+              </p>
             </div>
-            <p className="text-xs text-white/85 flex items-center justify-center gap-1.5 pt-1">
-              <CheckCircle2 className="w-4 h-4 text-emerald-300" />
-              <span>Instant onboarding wizard &amp; guided setup for Indian businesses.</span>
-            </p>
           </div>
         </div>
       </section>
@@ -1035,7 +1139,8 @@ export function FooterSection({ cms }: { cms: LandingCmsData }) {
   const brandName = cms.branding?.brandName || 'Webin10';
 
   return (
-    <footer className="bg-[#171D32] text-slate-300 pt-16 pb-10">
+    <footer className="bg-[#0F172A] text-slate-300 pt-16 pb-10 relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0EA5E9]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Col 1: Brand */}
@@ -1048,7 +1153,7 @@ export function FooterSection({ cms }: { cms: LandingCmsData }) {
                   className="h-9 w-auto rounded-xl bg-white p-1"
                 />
               ) : (
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#3B5BFF] to-[#00C2FF] text-white font-black text-lg flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#7C3AED] to-[#0EA5E9] text-white font-black text-lg flex items-center justify-center">
                   {brandName.charAt(0).toUpperCase()}
                 </div>
               )}
@@ -1059,10 +1164,10 @@ export function FooterSection({ cms }: { cms: LandingCmsData }) {
             </p>
             <Link
               href={cms.hero?.primaryCtaLink || '/register'}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-[#17223B] hover:bg-sky-50 font-bold text-xs transition-all"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-[#0F172A] hover:bg-sky-50 font-bold text-xs transition-all"
             >
               <span>Start Free Trial</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#3B5BFF]" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#6D28D9]" />
             </Link>
           </div>
 
@@ -1139,13 +1244,13 @@ export function FloatingTrialBar({ cms }: { cms: LandingCmsData }) {
   if (dismissed) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 max-w-xs w-[calc(100%-2rem)] rounded-2xl overflow-hidden shadow-2xl border border-indigo-200/80 bg-white">
+    <div className="hidden sm:block fixed bottom-4 right-4 z-40 max-w-xs w-[calc(100%-2rem)] rounded-2xl overflow-hidden shadow-2xl border border-indigo-200/80 bg-white">
       <div
         className="px-3.5 py-2 text-white flex items-center justify-between text-[11px] font-bold"
-        style={{ background: 'linear-gradient(90deg, #5B35D5 0%, #9333EA 100%)' }}
+        style={{ background: 'linear-gradient(90deg, #6D28D9 0%, #4F46E5 100%)' }}
       >
         <div className="flex items-center gap-1.5">
-          <span className="px-1.5 py-0.5 rounded bg-white text-[#5B35D5] text-[9px] font-black">FREE</span>
+          <span className="px-1.5 py-0.5 rounded bg-white text-[#6D28D9] text-[9px] font-black">FREE</span>
           <span>14-Day All-Access Trial</span>
         </div>
         <button
@@ -1157,8 +1262,8 @@ export function FloatingTrialBar({ cms }: { cms: LandingCmsData }) {
           <X className="w-3.5 h-3.5" />
         </button>
       </div>
-      <div className="p-3 bg-gradient-to-r from-indigo-50/70 to-emerald-50/60 flex items-center justify-between gap-2">
-        <div className="text-[11px] font-bold text-[#17223B] leading-tight">
+      <div className="p-3 bg-gradient-to-r from-purple-50/70 to-emerald-50/60 flex items-center justify-between gap-2">
+        <div className="text-[11px] font-bold text-[#0F172A] leading-tight">
           Set up your Business OS in 2 mins
         </div>
         <Link

@@ -20,42 +20,78 @@ import {
 } from 'lucide-react';
 import { LandingCmsData, ServiceShowcaseItem } from './types';
 import { InteractiveProductPreview } from './interactive-previews';
+import { SectionHeader, CardCornerWaves, SectionBottomWave } from './section-primitives';
+
+const CAPABILITY_THEMES = [
+  {
+    iconBg: 'from-[#8B5CF6] to-[#5B21B6] shadow-violet-600/25',
+    badge: 'bg-[#F3EEFF] text-[#6D28D9] border-[#E4D9FF]',
+    wavePrimary: 'rgba(139, 92, 246, 0.14)',
+    waveSecondary: 'rgba(167, 139, 250, 0.22)',
+    glow: 'hover:shadow-[0_22px_50px_-14px_rgba(109,40,217,0.18)]',
+  },
+  {
+    iconBg: 'from-[#0EA5E9] to-[#2563EB] shadow-blue-600/25',
+    badge: 'bg-[#E8F4FF] text-[#0369A1] border-[#CBE7FF]',
+    wavePrimary: 'rgba(14, 165, 233, 0.14)',
+    waveSecondary: 'rgba(56, 189, 248, 0.22)',
+    glow: 'hover:shadow-[0_22px_50px_-14px_rgba(37,99,235,0.18)]',
+  },
+  {
+    iconBg: 'from-[#10B981] to-[#059669] shadow-emerald-600/25',
+    badge: 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]',
+    wavePrimary: 'rgba(16, 185, 129, 0.14)',
+    waveSecondary: 'rgba(52, 211, 153, 0.22)',
+    glow: 'hover:shadow-[0_22px_50px_-14px_rgba(5,150,105,0.18)]',
+  },
+  {
+    iconBg: 'from-[#EC4899] to-[#DB2777] shadow-pink-600/25',
+    badge: 'bg-[#FDF2F8] text-[#BE185D] border-[#FBCFE8]',
+    wavePrimary: 'rgba(236, 72, 153, 0.14)',
+    waveSecondary: 'rgba(244, 114, 182, 0.22)',
+    glow: 'hover:shadow-[0_22px_50px_-14px_rgba(219,39,119,0.18)]',
+  },
+];
 
 export function CapabilitiesSection({ cms }: { cms: LandingCmsData }) {
   const icons = [MessageSquare, Receipt, QrCode, Boxes];
 
   return (
-    <section id="features" className="py-16 sm:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="text-center max-w-3xl mx-auto space-y-2.5">
-          <p className="text-[11px] font-black tracking-[0.16em] text-[#3B5BFF] uppercase">
-            {cms.features?.subTitle}
-          </p>
-          <h2 className="text-3xl sm:text-[42px] font-bold text-[#17223B] tracking-tight leading-tight">
-            {cms.features?.title}
-          </h2>
-        </div>
+    <section id="features" className="scroll-mt-36 sm:scroll-mt-28 py-16 sm:py-24 bg-white relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+        <SectionHeader
+          eyebrow={cms.features?.subTitle || 'PLATFORM CAPABILITIES'}
+          icon={<Sparkles className="w-3.5 h-3.5" />}
+          title={cms.features?.title || 'Meet Your Complete Business Operating System'}
+          highlightTailWords={2}
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {(cms.features?.items || []).map((feat, idx) => {
             const Icon = icons[idx % icons.length];
+            const theme = CAPABILITY_THEMES[idx % CAPABILITY_THEMES.length];
             return (
               <div
                 key={idx}
-                className="rounded-[22px] border border-slate-200/90 bg-slate-50/60 hover:bg-white p-6 space-y-4 transition-all hover:shadow-lg hover:-translate-y-0.5"
+                className={`group relative rounded-[26px] border border-slate-200/80 bg-white p-6 space-y-4 shadow-[0_12px_36px_-14px_rgba(79,70,229,0.10)] ${theme.glow} hover:-translate-y-1.5 transition-all duration-300 overflow-hidden`}
               >
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-2xl bg-[#3B5BFF]/10 text-[#3B5BFF] flex items-center justify-center">
+                <CardCornerWaves primary={theme.wavePrimary} secondary={theme.waveSecondary} />
+
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <div
+                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${theme.iconBg} text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform`}
+                  >
                     <Icon className="w-5 h-5" />
                   </div>
                   {feat.badge && (
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                    <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold border ${theme.badge}`}>
                       {feat.badge}
                     </span>
                   )}
                 </div>
-                <div>
-                  <h3 className="text-base font-extrabold text-[#17223B]">{feat.title}</h3>
+
+                <div className="relative z-10">
+                  <h3 className="text-base font-extrabold text-[#0F172A]">{feat.title}</h3>
                   <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mt-1.5">
                     {feat.description}
                   </p>
@@ -71,35 +107,51 @@ export function CapabilitiesSection({ cms }: { cms: LandingCmsData }) {
 
 const CONTAINER_THEMES: Record<
   string,
-  { outer: string; eyebrow: string; badge: string; btn: string; dot: string }
+  {
+    outer: string;
+    eyebrow: string;
+    badge: string;
+    btn: string;
+    iconBg: string;
+    wavePrimary: string;
+    waveSecondary: string;
+  }
 > = {
   emerald: {
-    outer: 'bg-gradient-to-br from-[#EEFCF5] via-[#F5FFFA] to-white border-[#CBEFE0]',
-    eyebrow: 'text-[#0C7A57]',
-    badge: 'bg-[#DCFCEB] text-[#065F46]',
-    btn: 'bg-[#0C7A57] hover:bg-[#096145] text-white',
-    dot: 'bg-[#0C7A57]',
+    outer: 'bg-white border-emerald-200/70 shadow-[0_18px_50px_-16px_rgba(5,150,105,0.14)]',
+    eyebrow: 'text-[#059669]',
+    badge: 'bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]',
+    btn: 'bg-gradient-to-r from-[#10B981] to-[#059669] hover:brightness-110 text-white shadow-emerald-600/25',
+    iconBg: 'from-[#10B981] to-[#059669]',
+    wavePrimary: 'rgba(16, 185, 129, 0.08)',
+    waveSecondary: 'rgba(52, 211, 153, 0.14)',
   },
   blue: {
-    outer: 'bg-gradient-to-br from-[#F0F7FF] via-[#F7FBFF] to-white border-[#CFE2F7]',
-    eyebrow: 'text-[#0B74DE]',
-    badge: 'bg-[#E1EFFE] text-[#1E40AF]',
-    btn: 'bg-[#3B5BFF] hover:bg-[#2E4BE0] text-white',
-    dot: 'bg-[#3B5BFF]',
+    outer: 'bg-white border-sky-200/70 shadow-[0_18px_50px_-16px_rgba(37,99,235,0.14)]',
+    eyebrow: 'text-[#0284C7]',
+    badge: 'bg-[#E8F4FF] text-[#0369A1] border border-[#CBE7FF]',
+    btn: 'bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] hover:brightness-110 text-white shadow-blue-600/25',
+    iconBg: 'from-[#0EA5E9] to-[#2563EB]',
+    wavePrimary: 'rgba(14, 165, 233, 0.08)',
+    waveSecondary: 'rgba(56, 189, 248, 0.14)',
   },
   purple: {
-    outer: 'bg-gradient-to-br from-[#F5F1FF] via-[#FAF7FF] to-white border-[#DDD3FA]',
-    eyebrow: 'text-[#5B35D5]',
-    badge: 'bg-[#EDE9FE] text-[#5B21B6]',
-    btn: 'bg-[#5B35D5] hover:bg-[#4927B8] text-white',
-    dot: 'bg-[#5B35D5]',
+    outer: 'bg-white border-purple-200/70 shadow-[0_18px_50px_-16px_rgba(109,40,217,0.14)]',
+    eyebrow: 'text-[#6D28D9]',
+    badge: 'bg-[#F3EEFF] text-[#6D28D9] border border-[#E4D9FF]',
+    btn: 'bg-gradient-to-r from-[#8B5CF6] to-[#5B21B6] hover:brightness-110 text-white shadow-violet-600/25',
+    iconBg: 'from-[#8B5CF6] to-[#5B21B6]',
+    wavePrimary: 'rgba(139, 92, 246, 0.08)',
+    waveSecondary: 'rgba(167, 139, 250, 0.14)',
   },
   amber: {
-    outer: 'bg-gradient-to-br from-[#FFF9EB] via-[#FFFDF5] to-white border-[#F6E2B3]',
-    eyebrow: 'text-[#B45309]',
-    badge: 'bg-[#FEF3C7] text-[#92400E]',
-    btn: 'bg-[#17223B] hover:bg-slate-800 text-white',
-    dot: 'bg-[#D97706]',
+    outer: 'bg-white border-amber-200/70 shadow-[0_18px_50px_-16px_rgba(234,88,12,0.14)]',
+    eyebrow: 'text-[#D97706]',
+    badge: 'bg-amber-50 text-amber-800 border border-amber-200/80',
+    btn: 'bg-gradient-to-r from-[#F59E0B] to-[#EA580C] hover:brightness-110 text-white shadow-amber-600/25',
+    iconBg: 'from-[#F59E0B] to-[#EA580C]',
+    wavePrimary: 'rgba(245, 158, 11, 0.08)',
+    waveSecondary: 'rgba(251, 191, 36, 0.14)',
   },
 };
 
@@ -119,55 +171,61 @@ const DEFAULT_MOCKUPS: Array<'whatsapp' | 'billing' | 'attendance' | 'operations
 
 export function PillarsShowcaseSection({ cms }: { cms: LandingCmsData }) {
   const items: ServiceShowcaseItem[] = cms.services?.items || [];
+  const pillarIcons = [MessageSquare, Receipt, QrCode, Boxes];
 
   return (
     <section
       id="pillars"
-      className="py-16 sm:py-24"
+      className="scroll-mt-36 sm:scroll-mt-28 py-16 sm:py-24 relative overflow-hidden"
       style={{
-        background:
-          'linear-gradient(120deg, rgb(247, 245, 255) 0%, rgb(244, 248, 255) 52%, rgb(239, 250, 248) 100%)',
+        background: 'linear-gradient(135deg, #F6F4FF 0%, #FFFFFF 48%, #F2F7FF 100%)',
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <p className="text-[11px] font-black tracking-[0.16em] text-[#3B5BFF] uppercase">
-            {cms.services?.subTitle}
-          </p>
-          <h2 className="text-3xl sm:text-[42px] font-bold text-[#17223B] tracking-tight leading-tight">
-            {cms.services?.title}
-          </h2>
-          {cms.services?.description && (
-            <p className="text-sm sm:text-base text-slate-600">{cms.services.description}</p>
-          )}
-        </div>
+      <SectionBottomWave />
 
-        {/* Grexa-Style Large 32px Pastel Showcase Cards */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+        <SectionHeader
+          eyebrow={cms.services?.subTitle || 'HOW WEBIN10 WORKS'}
+          icon={<Layers className="w-3.5 h-3.5" />}
+          title={cms.services?.title || 'Four Automated Pillars Running Your Business'}
+          highlightTailWords={2}
+          description={cms.services?.description}
+        />
+
+        {/* Large Pastel Showcase Cards */}
         <div className="space-y-8">
           {items.map((srv, idx) => {
             const toneKey = srv.tone || DEFAULT_TONES[idx % DEFAULT_TONES.length];
             const theme = CONTAINER_THEMES[toneKey] || CONTAINER_THEMES.blue;
             const mockupType = srv.mockupType || DEFAULT_MOCKUPS[idx % DEFAULT_MOCKUPS.length];
+            const IconComp = pillarIcons[idx % pillarIcons.length];
 
             return (
               <div
                 key={idx}
                 id={srv.id || `pillar-item-${idx}`}
-                className={`rounded-[32px] border p-6 sm:p-10 lg:p-12 shadow-sm transition-all ${theme.outer}`}
+                className={`relative rounded-[32px] border p-6 sm:p-10 lg:p-12 overflow-hidden transition-all ${theme.outer}`}
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <CardCornerWaves primary={theme.wavePrimary} secondary={theme.waveSecondary} />
+
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                   {/* Left Details Column */}
                   <div className="lg:col-span-6 space-y-5">
-                    <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <div
+                        className={`w-10 h-10 rounded-xl bg-gradient-to-br ${theme.iconBg} text-white flex items-center justify-center shadow-md`}
+                      >
+                        <IconComp className="w-5 h-5" />
+                      </div>
                       <span className={`text-[11px] font-black tracking-[0.15em] uppercase ${theme.eyebrow}`}>
                         {srv.eyebrow || `PILLAR 0${idx + 1}`}
                       </span>
-                      <span className={`px-3 py-0.5 rounded-full text-[11px] font-bold ${theme.badge}`}>
+                      <span className={`px-3 py-1 rounded-full text-[11px] font-bold ${theme.badge}`}>
                         {srv.title}
                       </span>
                     </div>
 
-                    <h3 className="text-2xl sm:text-4xl font-bold text-[#17223B] tracking-tight leading-[1.15]">
+                    <h3 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-[1.15]">
                       {srv.headline || srv.title}
                     </h3>
 
@@ -175,12 +233,12 @@ export function PillarsShowcaseSection({ cms }: { cms: LandingCmsData }) {
                       {srv.description}
                     </p>
 
-                    {/* Micro Capability Grid (like Grexa's 2x2 capability tiles) */}
+                    {/* Micro Capability Pills */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                       {(srv.bulletPoints || []).map((bp, bIdx) => (
                         <div
                           key={bIdx}
-                          className="flex items-start gap-2.5 bg-white/80 backdrop-blur-xs border border-slate-200/70 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 shadow-2xs"
+                          className="flex items-start gap-2.5 bg-slate-50/90 border border-slate-200/80 rounded-2xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 shadow-2xs"
                         >
                           <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${theme.eyebrow}`} />
                           <span>{bp}</span>
@@ -191,7 +249,7 @@ export function PillarsShowcaseSection({ cms }: { cms: LandingCmsData }) {
                     <div className="pt-2">
                       <Link
                         href={srv.ctaLink || '/register'}
-                        className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold shadow-md transition-all hover:-translate-y-0.5 ${theme.btn}`}
+                        className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold shadow-lg transition-all hover:-translate-y-0.5 ${theme.btn}`}
                       >
                         <span>{srv.ctaText || 'Start 14-Day Free Trial'}</span>
                         <ArrowUpRight className="w-4 h-4" />
@@ -370,15 +428,17 @@ export function AboutAndImpactSection({ cms }: { cms: LandingCmsData }) {
 
   return (
     <>
-      <section id="about" className="py-16 sm:py-20 bg-white">
+      <section id="about" className="scroll-mt-36 sm:scroll-mt-28 py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* About Webin10 Split Card */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#F8FAFF] rounded-[32px] border border-slate-200/80 p-6 sm:p-10 lg:p-12">
-            <div className="lg:col-span-6 space-y-5">
-              <span className="text-[11px] font-black tracking-[0.16em] text-[#3B5BFF] uppercase">
-                {cms.about?.subTitle}
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#17223B] tracking-tight leading-tight">
+          <div className="relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-gradient-to-br from-[#F7F4FF] via-[#FFFFFF] to-[#F1F7FF] rounded-[32px] border border-slate-200/80 p-6 sm:p-10 lg:p-12 shadow-[0_18px_50px_-16px_rgba(79,70,229,0.12)]">
+            <CardCornerWaves primary="rgba(139, 92, 246, 0.08)" secondary="rgba(56, 189, 248, 0.10)" />
+            <div className="relative z-10 lg:col-span-6 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EEFF] border border-[#DDD6FE] text-[11px] font-black tracking-[0.14em] text-[#6D28D9] uppercase">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{cms.about?.subTitle || 'ABOUT WEBIN10'}</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
                 {cms.about?.title}
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -397,7 +457,7 @@ export function AboutAndImpactSection({ cms }: { cms: LandingCmsData }) {
               <div className="pt-2">
                 <Link
                   href={cms.about?.ctaLink || '/register'}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3B5BFF] hover:bg-[#2E4BE0] text-white text-xs font-bold shadow-md transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] hover:brightness-110 text-white text-xs font-bold shadow-lg shadow-violet-600/25 transition-all hover:-translate-y-0.5"
                 >
                   <span>{cms.about?.ctaText || 'Start 14-Day Free Trial'}</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -405,7 +465,7 @@ export function AboutAndImpactSection({ cms }: { cms: LandingCmsData }) {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="relative z-10 lg:col-span-6">
               <div className="bg-white rounded-[24px] border border-slate-200/80 p-5 sm:p-6 shadow-lg">
                 {cms.about?.image ? (
                   <img

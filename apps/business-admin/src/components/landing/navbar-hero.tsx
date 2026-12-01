@@ -35,26 +35,30 @@ function PillarIcon({ icon }: { icon?: string }) {
   }
 }
 
-const PILLAR_STYLES: Record<string, { card: string; badge: string; iconBox: string }> = {
+const PILLAR_STYLES: Record<string, { card: string; badge: string; iconBox: string; wave: string }> = {
   emerald: {
-    card: 'bg-[#F0FFF8]/95 hover:bg-[#F0FFF8] border-white text-slate-900',
-    badge: 'bg-emerald-100 text-emerald-800',
-    iconBox: 'bg-emerald-600 text-white',
+    card: 'bg-white/95 hover:bg-white border-white/80 text-slate-900',
+    badge: 'bg-emerald-50 text-emerald-700 border border-emerald-200/70',
+    iconBox: 'bg-gradient-to-br from-[#10B981] to-[#059669] text-white shadow-emerald-600/30',
+    wave: 'rgba(16, 185, 129, 0.14)',
   },
   blue: {
-    card: 'bg-[#F7FBFF]/95 hover:bg-[#F7FBFF] border-white text-slate-900',
-    badge: 'bg-blue-100 text-blue-800',
-    iconBox: 'bg-[#3B5BFF] text-white',
+    card: 'bg-white/95 hover:bg-white border-white/80 text-slate-900',
+    badge: 'bg-[#E8F4FF] text-[#0369A1] border border-[#CBE7FF]',
+    iconBox: 'bg-gradient-to-br from-[#0EA5E9] to-[#2563EB] text-white shadow-blue-600/30',
+    wave: 'rgba(14, 165, 233, 0.14)',
   },
   purple: {
-    card: 'bg-[#F6F2FF]/95 hover:bg-[#F6F2FF] border-white text-slate-900',
-    badge: 'bg-purple-100 text-purple-800',
-    iconBox: 'bg-[#6D38FF] text-white',
+    card: 'bg-white/95 hover:bg-white border-white/80 text-slate-900',
+    badge: 'bg-[#F3EEFF] text-[#6D28D9] border border-[#E4D9FF]',
+    iconBox: 'bg-gradient-to-br from-[#8B5CF6] to-[#5B21B6] text-white shadow-violet-600/30',
+    wave: 'rgba(139, 92, 246, 0.14)',
   },
   amber: {
-    card: 'bg-[#FFFBF0]/95 hover:bg-[#FFFBF0] border-white text-slate-900',
-    badge: 'bg-amber-100 text-amber-800',
-    iconBox: 'bg-amber-600 text-white',
+    card: 'bg-white/95 hover:bg-white border-white/80 text-slate-900',
+    badge: 'bg-amber-50 text-amber-800 border border-amber-200/70',
+    iconBox: 'bg-gradient-to-br from-[#F59E0B] to-[#EA580C] text-white shadow-amber-600/30',
+    wave: 'rgba(245, 158, 11, 0.14)',
   },
 };
 
@@ -154,7 +158,7 @@ export function LandingNavbar({ cms }: { cms: LandingCmsData }) {
               href={cms.hero?.primaryCtaLink || '/register'}
               className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold transition-all shadow-md ${
                 scrolled
-                  ? 'bg-[#3B5BFF] hover:bg-[#2F4CE0] text-white'
+                  ? 'bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] hover:brightness-110 text-white shadow-violet-600/25'
                   : 'bg-white hover:bg-sky-50 text-[#17223B]'
               }`}
             >
@@ -214,18 +218,35 @@ export function HeroSection({ cms }: { cms: LandingCmsData }) {
   return (
     <section
       id="home"
-      className="relative overflow-hidden text-white pt-14 pb-20 sm:pt-20 sm:pb-24"
+      className="relative overflow-hidden text-white pt-14 pb-24 sm:pt-20 sm:pb-28"
       style={{
         background:
-          'radial-gradient(at 0% 100%, rgb(129, 34, 232) 0%, transparent 48%), linear-gradient(108deg, rgb(78, 43, 224) 0%, rgb(63, 73, 235) 52%, rgb(16, 173, 224) 100%)',
+          'radial-gradient(at 0% 100%, rgb(129, 34, 232) 0%, transparent 48%), linear-gradient(112deg, rgb(78, 43, 224) 0%, rgb(63, 73, 235) 52%, rgb(14, 165, 233) 100%)',
       }}
     >
       {/* Subtle Ambient Glows */}
       <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-fuchsia-500/20 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-6 -left-24 w-80 h-80 rounded-full bg-fuchsia-500/20 blur-3xl pointer-events-none" />
+
+      {/* Smooth Bottom Wave Transition into Trust & Scale Section */}
+      <svg
+        viewBox="0 0 1440 90"
+        preserveAspectRatio="none"
+        className="absolute bottom-0 left-0 w-full h-10 sm:h-16 pointer-events-none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0,48 C340,95 960,8 1440,54 L1440,90 L0,90 Z"
+          fill="rgba(255, 255, 255, 0.14)"
+        />
+        <path
+          d="M0,66 C380,22 980,96 1440,44 L1440,90 L0,90 Z"
+          fill="#F6F4FF"
+        />
+      </svg>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        {/* Trust Pill (Grexa-style overlapping avatars + badge) */}
+        {/* Trust Pill (overlapping avatars + badge) */}
         <div className="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 rounded-full text-xs font-semibold text-white mb-7 shadow-sm">
           <div className="flex -space-x-2">
             <span className="w-6 h-6 rounded-full bg-emerald-400 text-slate-950 font-black text-[10px] flex items-center justify-center ring-2 ring-indigo-600">
@@ -242,9 +263,25 @@ export function HeroSection({ cms }: { cms: LandingCmsData }) {
         </div>
 
         {/* Display Headline */}
-        <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-tight leading-[1.08] max-w-4xl mx-auto">
+        <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-tight leading-[1.08] max-w-4xl mx-auto">
           <span className="block text-white">{cms.hero?.badge}</span>
-          <span className="block text-[#9AE6FF] mt-1">{cms.hero?.gradientText}</span>
+          <span className="relative inline-block text-[#9AE6FF] mt-1.5">
+            {cms.hero?.gradientText}
+            <svg
+              viewBox="0 0 320 14"
+              fill="none"
+              className="w-4/5 mx-auto mt-1 h-2.5 pointer-events-none opacity-85"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 10C92 2 228 2 316 8"
+                stroke="#7DD3FC"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
         </h1>
 
         <p className="mt-5 text-base sm:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">
@@ -255,10 +292,10 @@ export function HeroSection({ cms }: { cms: LandingCmsData }) {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
           <Link
             href={cms.hero?.primaryCtaLink || '/register'}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#17223B] hover:bg-sky-50 font-extrabold text-sm shadow-xl shadow-slate-950/20 transition-all hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#0F172A] hover:bg-sky-50 font-extrabold text-sm shadow-xl shadow-slate-950/20 transition-all hover:-translate-y-0.5"
           >
             <span>{cms.hero?.primaryCtaText || 'Start 14-Day Free Trial'}</span>
-            <ArrowUpRight className="w-4 h-4 text-[#3B5BFF]" />
+            <ArrowUpRight className="w-4 h-4 text-[#6D28D9]" />
           </Link>
           <a
             href="#pillars"
@@ -269,7 +306,7 @@ export function HeroSection({ cms }: { cms: LandingCmsData }) {
           </a>
         </div>
 
-        {/* 4 Grexa-Style Clickable Pillar Cards Inside Hero */}
+        {/* 4 Clickable Pillar Cards Inside Hero */}
         {pillars.length > 0 && (
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
             {pillars.map((pillar, idx) => {
@@ -283,10 +320,18 @@ export function HeroSection({ cms }: { cms: LandingCmsData }) {
                 <a
                   key={idx}
                   href={targetHref}
-                  className={`group rounded-[22px] border p-4 sm:p-5 transition-all duration-200 hover:-translate-y-1 shadow-[0_14px_34px_rgba(22,10,61,0.2)] flex flex-col justify-between gap-3 ${style.card}`}
+                  className={`group relative overflow-hidden rounded-[22px] border p-5 transition-all duration-200 hover:-translate-y-1 shadow-[0_14px_34px_rgba(22,10,61,0.22)] flex flex-col justify-between gap-3.5 ${style.card}`}
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-sm ${style.iconBox}`}>
+                  <svg
+                    viewBox="0 0 220 50"
+                    preserveAspectRatio="none"
+                    className="absolute bottom-0 right-0 w-3/4 h-12 pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <path d="M40,50 C100,18 160,42 220,10 L220,50 Z" fill={style.wave} />
+                  </svg>
+                  <div className="relative z-10 flex items-start justify-between gap-2">
+                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center shadow-md ${style.iconBox}`}>
                       <PillarIcon icon={pillar.icon} />
                     </div>
                     {pillar.badge && (
@@ -295,11 +340,11 @@ export function HeroSection({ cms }: { cms: LandingCmsData }) {
                       </span>
                     )}
                   </div>
-                  <div>
-                    <h2 className="text-sm font-extrabold text-[#17223B] leading-snug">{pillar.title}</h2>
+                  <div className="relative z-10">
+                    <h2 className="text-sm font-extrabold text-[#0F172A] leading-snug">{pillar.title}</h2>
                     <div className="mt-1 flex items-center justify-between text-xs text-slate-600 font-medium">
                       <span>{pillar.subtitle}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#3B5BFF] group-hover:translate-x-0.5 transition-all shrink-0" />
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#6D28D9] group-hover:translate-x-0.5 transition-all shrink-0" />
                     </div>
                   </div>
                 </a>
