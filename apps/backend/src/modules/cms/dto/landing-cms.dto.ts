@@ -185,6 +185,19 @@ export class UpdateLandingCmsDto {
     }>;
   };
 
+  @IsOptional()
+  @IsObject()
+  seo?: {
+    metaTitle?: string;
+    metaDescription?: string;
+    keywords?: string;
+    canonicalBaseUrl?: string;
+    ogImageUrl?: string;
+    googleVerificationCode?: string;
+    twitterHandle?: string;
+    locale?: string;
+  };
+
   @IsObject()
   footer!: {
     address: string;

@@ -27,6 +27,7 @@ import {
   ImageIcon,
   Briefcase,
   ChevronDown,
+  Search,
 } from 'lucide-react';
 import Link from 'next/link';
 import { ImageUploader } from '@/components/image-uploader';
@@ -37,6 +38,7 @@ export default function LandingCmsPage() {
   const [resetting, setResetting] = useState(false);
   const [activeTab, setActiveTab] = useState<
     | 'branding'
+    | 'seo'
     | 'hero'
     | 'metrics'
     | 'features'
@@ -211,18 +213,19 @@ export default function LandingCmsPage() {
         <div className="flex items-center gap-1.5 p-1.5 bg-slate-100 dark:bg-slate-900/60 rounded-2xl overflow-x-auto border border-slate-200/70 dark:border-slate-800">
           {[
             { id: 'branding', label: '0. Branding & Logos', icon: ImageIcon },
-            { id: 'hero', label: '1. Hero & Pillars', icon: Sparkles },
-            { id: 'metrics', label: '2. Metrics Bar', icon: BarChart3 },
-            { id: 'features', label: '3. Core Features', icon: Layers },
-            { id: 'about', label: '4. About Us', icon: BookOpen },
-            { id: 'services', label: '5. Live Showcases', icon: CheckCircle2 },
-            { id: 'industries', label: '6. Industries', icon: Briefcase },
-            { id: 'whyChoose', label: '7. Impact & Results', icon: HelpCircle },
-            { id: 'team', label: '8. Team Members', icon: Users },
-            { id: 'testimonials', label: '9. Reviews & Ratings', icon: MessageSquare },
-            { id: 'pricing', label: '10. Pricing Plans', icon: DollarSign },
-            { id: 'faqs', label: '11. FAQs', icon: ChevronDown },
-            { id: 'footer', label: '12. Footer & Contact', icon: Building },
+            { id: 'seo', label: '1. SEO & Google Rank', icon: Search },
+            { id: 'hero', label: '2. Hero & Pillars', icon: Sparkles },
+            { id: 'metrics', label: '3. Metrics Bar', icon: BarChart3 },
+            { id: 'features', label: '4. Core Features', icon: Layers },
+            { id: 'about', label: '5. About Us', icon: BookOpen },
+            { id: 'services', label: '6. Live Showcases', icon: CheckCircle2 },
+            { id: 'industries', label: '7. Industries', icon: Briefcase },
+            { id: 'whyChoose', label: '8. Impact & Results', icon: HelpCircle },
+            { id: 'team', label: '9. Team Members', icon: Users },
+            { id: 'testimonials', label: '10. Reviews & Ratings', icon: MessageSquare },
+            { id: 'pricing', label: '11. Pricing Plans', icon: DollarSign },
+            { id: 'faqs', label: '12. FAQs', icon: ChevronDown },
+            { id: 'footer', label: '13. Footer & Contact', icon: Building },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -309,6 +312,138 @@ export default function LandingCmsPage() {
                   placeholderText="Upload Favicon (32x32 / 64x64)"
                 />
                 <p className="text-[11px] text-slate-400">Browser tab icon shown to visitors.</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 1: SEO & GOOGLE SEARCH RANKING */}
+        {activeTab === 'seo' && (
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
+            <div>
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                Search Engine Optimization (Google / Bing / WhatsApp Preview)
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Optimize Meta Title, Description, Target Keywords, Canonical URL &amp; Rich Schema for top Google Search rankings.
+              </p>
+            </div>
+
+            {/* Live Google Search Snippet Simulator */}
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                Live Google Search Preview
+              </div>
+              <div className="text-[11px] text-emerald-700 dark:text-emerald-400 truncate">
+                {data.seo?.canonicalBaseUrl || 'https://app.sudhirkdnw.in'}
+              </div>
+              <div className="text-base font-semibold text-blue-700 dark:text-blue-400 leading-snug line-clamp-1">
+                {data.seo?.metaTitle || 'Webin10 — Business OS'}
+              </div>
+              <div className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                {data.seo?.metaDescription || ''}
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    SEO Meta Title (Optimal: 50–70 chars)
+                  </label>
+                  <span className="text-[11px] text-slate-400">
+                    {(data.seo?.metaTitle || '').length} chars
+                  </span>
+                </div>
+                <input
+                  type="text"
+                  value={data.seo?.metaTitle || ''}
+                  onChange={(e) =>
+                    setData({ ...data, seo: { ...(data.seo || {}), metaTitle: e.target.value } })
+                  }
+                  placeholder="Webin10 — Best Business Management Software for Indian Gyms, Coaching & Retail"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    SEO Meta Description (Optimal: 140–160 chars)
+                  </label>
+                  <span className="text-[11px] text-slate-400">
+                    {(data.seo?.metaDescription || '').length} chars
+                  </span>
+                </div>
+                <textarea
+                  rows={3}
+                  value={data.seo?.metaDescription || ''}
+                  onChange={(e) =>
+                    setData({ ...data, seo: { ...(data.seo || {}), metaDescription: e.target.value } })
+                  }
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Target Search Keywords (comma-separated)
+                </label>
+                <textarea
+                  rows={2}
+                  value={data.seo?.keywords || ''}
+                  onChange={(e) =>
+                    setData({ ...data, seo: { ...(data.seo || {}), keywords: e.target.value } })
+                  }
+                  placeholder="gym software india, coaching crm, salon booking app, udhar khata, gst billing..."
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Canonical Public Website URL
+                  </label>
+                  <input
+                    type="url"
+                    value={data.seo?.canonicalBaseUrl || ''}
+                    onChange={(e) =>
+                      setData({ ...data, seo: { ...(data.seo || {}), canonicalBaseUrl: e.target.value } })
+                    }
+                    placeholder="https://app.sudhirkdnw.in"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Google Search Console Verification Code
+                  </label>
+                  <input
+                    type="text"
+                    value={data.seo?.googleVerificationCode || ''}
+                    onChange={(e) =>
+                      setData({ ...data, seo: { ...(data.seo || {}), googleVerificationCode: e.target.value } })
+                    }
+                    placeholder="Paste google-site-verification token"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Social / WhatsApp / OpenGraph Share Image (1200×630 recommended, optional auto-generated fallback)
+                </label>
+                <ImageUploader
+                  value={data.seo?.ogImageUrl || ''}
+                  onChange={(url) =>
+                    setData({ ...data, seo: { ...(data.seo || {}), ogImageUrl: url } })
+                  }
+                  folder="seo"
+                  aspect="video"
+                  placeholderText="Upload OpenGraph Share Banner"
+                />
               </div>
             </div>
           </div>

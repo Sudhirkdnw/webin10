@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   ArrowUpRight,
   ArrowRight,
@@ -55,6 +56,7 @@ const PILLAR_STYLES: Record<string, { card: string; badge: string; iconBox: stri
 };
 
 export function LandingNavbar({ cms }: { cms: LandingCmsData }) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -66,9 +68,10 @@ export function LandingNavbar({ cms }: { cms: LandingCmsData }) {
   }, []);
 
   const brandName = cms.branding?.brandName || 'Webin10';
+  const isHome = pathname === '/';
   const navLinks = [
-    { label: 'How it Works', href: '#pillars' },
-    { label: 'Industries', href: '#industries' },
+    { label: 'How it Works', href: isHome ? '#pillars' : '/#pillars' },
+    { label: 'Industries', href: isHome ? '#industries' : '/#industries' },
     { label: 'Pricing', href: '#pricing' },
     { label: 'FAQs', href: '#faqs' },
   ];

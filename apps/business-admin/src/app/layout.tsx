@@ -10,8 +10,19 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Webin10 Business OS — Smart Operating System for Modern Businesses',
-  description: 'Manage customers, memberships, QR attendance, automated WhatsApp marketing and billing in one unified workspace.',
+  metadataBase: new URL(
+    (process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || 'http://localhost:3002').replace(
+      /\/+$/,
+      '',
+    ),
+  ),
+  title: {
+    default: 'Webin10 Business OS — Smart Operating System for Indian Businesses',
+    template: '%s | Webin10 Business OS',
+  },
+  description:
+    'Manage customers, memberships, GST billing, Udhar Khata, QR attendance, and automated WhatsApp reminders in one unified workspace.',
+  applicationName: 'Webin10 Business OS',
 };
 
 export default function RootLayout({
@@ -20,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en-IN" className={jakarta.variable}>
       <body className={`${jakarta.className} bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-indigo-500 selection:text-white`}>
         {children}
       </body>

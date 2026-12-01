@@ -10,6 +10,18 @@ export const DEFAULT_LANDING_PAGE_CMS = {
     footerLogoUrl: '',
     faviconUrl: '',
   },
+  seo: {
+    metaTitle: 'Webin10 — Best Business Management Software for Indian Gyms, Coaching, Salons, Pharmacies & Retail',
+    metaDescription:
+      'All-in-one Indian Business OS for gyms, coaching institutes, salons, pharmacies & retail shops. Automate WhatsApp fee reminders, 100% GST invoicing with UPI QR, Udhar Khata, and QR attendance.',
+    keywords:
+      'gym management software india, coaching institute management software, salon booking software india, pharmacy billing software india, digital udhar khata app, whatsapp fee reminder software, gst invoicing software india, qr attendance kiosk, webin10 business os, fitness studio crm india, kirana inventory management',
+    canonicalBaseUrl: '',
+    ogImageUrl: '',
+    googleVerificationCode: '',
+    twitterHandle: '@webin10in',
+    locale: 'en_IN',
+  },
   hero: {
     badge: 'Your All-in-One Business OS',
     gradientText: 'That Runs on Autopilot',
@@ -229,7 +241,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         badge: 'Members & Passes',
         modules: ['Members CRM', 'QR Check-In Kiosk', 'WhatsApp Renewal Alerts', 'GST Invoices'],
         image: '/assets/img/team/6.jpg',
-        ctaLink: '/register?category=gym',
+        ctaLink: '/for/gym',
       },
       {
         slug: 'coaching',
@@ -238,7 +250,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         badge: 'Students & Parents',
         modules: ['Batches & Courses', 'Installment Ledger', 'Parent Absentee Pings', 'Roll No Tracking'],
         image: '/assets/img/team/7.jpg',
-        ctaLink: '/register?category=coaching',
+        ctaLink: '/for/coaching',
       },
       {
         slug: 'salon',
@@ -247,7 +259,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         badge: 'Clients & Guests',
         modules: ['Appointment Slots', 'Stylist Roster', 'WhatsApp Confirmations', 'Service Catalogue'],
         image: '/assets/img/team/8.jpg',
-        ctaLink: '/register?category=salon',
+        ctaLink: '/for/salon',
       },
       {
         slug: 'pharmacy',
@@ -256,7 +268,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         badge: 'Patients & Refills',
         modules: ['Prescription Refills', 'Low Stock Alerts', 'Vendor Procurement', 'GST Tax Bills'],
         image: '/assets/img/team/10.jpg',
-        ctaLink: '/register?category=pharmacy',
+        ctaLink: '/for/pharmacy',
       },
       {
         slug: 'retail',
@@ -265,7 +277,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         badge: 'Customers & Khata',
         modules: ['Udhar Khata Ledger', 'SKU Inventory', 'Price Catalogue', 'Expenses & Cashbook'],
         image: '/assets/img/team/11.jpg',
-        ctaLink: '/register?category=retail',
+        ctaLink: '/for/retail',
       },
       {
         slug: 'dance-academy',
@@ -274,7 +286,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
         badge: 'Students & Batches',
         modules: ['Class Schedules', 'QR Attendance', 'Auto Fee Receipts', 'WhatsApp Broadcasts'],
         image: '/assets/img/team/12.jpg',
-        ctaLink: '/register?category=dance-academy',
+        ctaLink: '/for/dance-academy',
       },
     ],
   },
@@ -530,6 +542,10 @@ export class CmsService {
     const merged = {
       ...DEFAULT_LANDING_PAGE_CMS,
       ...saved,
+      seo: {
+        ...DEFAULT_LANDING_PAGE_CMS.seo,
+        ...(saved.seo || {}),
+      },
       branding: {
         ...DEFAULT_LANDING_PAGE_CMS.branding,
         ...(saved.branding || {}),

@@ -44,12 +44,17 @@ export function IndustriesSection({ cms }: { cms: LandingCmsData }) {
 
         {/* Grexa-Style 3-Column Business Cards Grid + Blue Final Card */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {industries.map((ind, idx) => (
-            <Link
-              key={ind.slug || idx}
-              href={ind.ctaLink || `/register?category=${ind.slug}`}
-              className="group bg-white/95 rounded-[22px] border border-slate-200/80 p-6 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between gap-5"
-            >
+          {industries.map((ind, idx) => {
+            const targetHref =
+              !ind.ctaLink || ind.ctaLink.startsWith('/register?category=')
+                ? `/for/${ind.slug}`
+                : ind.ctaLink;
+            return (
+              <Link
+                key={ind.slug || idx}
+                href={targetHref}
+                className="group bg-white/95 rounded-[22px] border border-slate-200/80 p-6 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between gap-5"
+              >
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <div className="relative w-14 h-14 rounded-2xl bg-sky-50 border border-sky-100 overflow-hidden flex items-center justify-center shrink-0">
@@ -96,7 +101,8 @@ export function IndustriesSection({ cms }: { cms: LandingCmsData }) {
                 ))}
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
 
         {/* Highlighted Final Card Banner */}

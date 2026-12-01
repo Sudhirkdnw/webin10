@@ -79,6 +79,17 @@ export interface PricingPlanItem {
   highlighted?: boolean;
 }
 
+export interface LandingSeoConfig {
+  metaTitle?: string;
+  metaDescription?: string;
+  keywords?: string;
+  canonicalBaseUrl?: string;
+  ogImageUrl?: string;
+  googleVerificationCode?: string;
+  twitterHandle?: string;
+  locale?: string;
+}
+
 export interface LandingCmsData {
   branding: {
     brandName?: string;
@@ -86,6 +97,7 @@ export interface LandingCmsData {
     footerLogoUrl?: string;
     faviconUrl?: string;
   };
+  seo?: LandingSeoConfig;
   hero: {
     badge: string;
     gradientText: string;
