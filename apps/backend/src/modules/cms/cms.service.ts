@@ -22,7 +22,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
     secondaryCtaText: 'Sign In',
     secondaryCtaLink: '/login',
     noticeBannerText: 'Special Launch Offer: 14-Day Full Access Free Trial — Zero Credit Card Required!',
-    heroImage: '/assets/img/illustration/1.png',
+    heroImage: '',
     pillars: [
       {
         id: 'whatsapp-automation',
@@ -107,7 +107,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
     bullet2: 'Multi-Branch & Multi-Role Team Security with Dual-OTP & Audit Logs',
     ctaText: 'Start 14-Day Free Trial',
     ctaLink: '/register',
-    image: '/assets/img/illustration/3.png',
+    image: '',
   },
   services: {
     subTitle: 'HOW WEBIN10 WORKS',
@@ -194,7 +194,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
     title: 'Real Indian Businesses. Real Measurable Growth.',
     description:
       'Built from the ground up for Indian GST rules, UPI payments, Hinglish/regional customer communication, and multi-branch franchise control.',
-    image: '/assets/img/illustration/13.png',
+    image: '',
     stats: [
       {
         value: '45% Faster',
@@ -461,7 +461,7 @@ export const DEFAULT_LANDING_PAGE_CMS = {
 
 function cleanLegacyAssetUrl(url: string | undefined, fallback = ''): string {
   if (!url) return fallback;
-  if (url.startsWith('/landing/assets/images/')) return fallback;
+  if (url.startsWith('/landing/assets/images/') || url.startsWith('/assets/img/illustration/')) return fallback;
   return url;
 }
 

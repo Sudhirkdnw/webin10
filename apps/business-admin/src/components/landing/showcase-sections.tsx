@@ -247,7 +247,7 @@ export function AboutAndImpactSection({ cms }: { cms: LandingCmsData }) {
 
           <div className="lg:col-span-6">
             <div className="bg-white rounded-[24px] border border-slate-200/80 p-5 sm:p-6 shadow-lg">
-              {cms.about?.image && !cms.about.image.includes('/assets/img/illustration/') ? (
+              {cms.about?.image ? (
                 <img
                   src={cms.about.image}
                   alt={cms.about.title || 'About Webin10'}
