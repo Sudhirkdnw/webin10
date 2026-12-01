@@ -4,6 +4,10 @@ export class UpdateLandingCmsDto {
   @IsOptional()
   @IsObject()
   branding?: {
+    logoUrl?: string;
+    footerLogoUrl?: string;
+    faviconUrl?: string;
+    brandName?: string;
     headerLogo?: string;
     footerLogo?: string;
     favicon?: string;
@@ -21,12 +25,24 @@ export class UpdateLandingCmsDto {
     secondaryCtaLink: string;
     noticeBannerText?: string;
     heroImage?: string;
+    trustBadgeText?: string;
+    pillars?: Array<{
+      id?: string;
+      title: string;
+      subtitle: string;
+      badge?: string;
+      targetSection?: string;
+      tone?: 'blue' | 'emerald' | 'purple' | 'amber';
+      icon?: string;
+    }>;
   };
 
   @IsArray()
   metrics!: Array<{
     value: string;
     label: string;
+    subLabel?: string;
+    categoryTag?: string;
   }>;
 
   @IsObject()
@@ -56,11 +72,19 @@ export class UpdateLandingCmsDto {
   services!: {
     subTitle: string;
     title: string;
+    description?: string;
     items: Array<{
+      id?: string;
+      eyebrow?: string;
       title: string;
+      headline?: string;
       description: string;
       bulletPoints: string[];
       icon?: string;
+      tone?: 'emerald' | 'blue' | 'purple' | 'amber';
+      mockupType?: 'whatsapp' | 'billing' | 'attendance' | 'operations';
+      ctaText?: string;
+      ctaLink?: string;
     }>;
   };
 
@@ -73,6 +97,36 @@ export class UpdateLandingCmsDto {
     stats: Array<{
       value: string;
       label: string;
+      businessType?: string;
+      pillarTag?: string;
+    }>;
+  };
+
+  @IsOptional()
+  @IsObject()
+  industries?: {
+    subTitle: string;
+    title: string;
+    description?: string;
+    items: Array<{
+      slug: string;
+      name: string;
+      tagline: string;
+      modules: string[];
+      badge?: string;
+      image?: string;
+      ctaLink?: string;
+    }>;
+  };
+
+  @IsOptional()
+  @IsObject()
+  faqs?: {
+    subTitle: string;
+    title: string;
+    items: Array<{
+      question: string;
+      answer: string;
     }>;
   };
 
@@ -81,7 +135,15 @@ export class UpdateLandingCmsDto {
   team?: {
     subTitle: string;
     title: string;
-    items: Array<{
+    description?: string;
+    members?: Array<{
+      name: string;
+      role: string;
+      photo?: string;
+      bio?: string;
+      socialLink?: string;
+    }>;
+    items?: Array<{
       name: string;
       role: string;
       photo?: string;

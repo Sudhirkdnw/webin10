@@ -25,6 +25,8 @@ import {
   ArrowRight,
   Users,
   ImageIcon,
+  Briefcase,
+  ChevronDown,
 } from 'lucide-react';
 import Link from 'next/link';
 import { ImageUploader } from '@/components/image-uploader';
@@ -33,7 +35,21 @@ export default function LandingCmsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
-  const [activeTab, setActiveTab] = useState<'branding' | 'hero' | 'metrics' | 'features' | 'about' | 'services' | 'whyChoose' | 'team' | 'testimonials' | 'pricing' | 'footer'>('branding');
+  const [activeTab, setActiveTab] = useState<
+    | 'branding'
+    | 'hero'
+    | 'metrics'
+    | 'features'
+    | 'about'
+    | 'services'
+    | 'industries'
+    | 'whyChoose'
+    | 'team'
+    | 'testimonials'
+    | 'pricing'
+    | 'faqs'
+    | 'footer'
+  >('branding');
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [data, setData] = useState<any>(null);
 
@@ -195,16 +211,18 @@ export default function LandingCmsPage() {
         <div className="flex items-center gap-1.5 p-1.5 bg-slate-100 dark:bg-slate-900/60 rounded-2xl overflow-x-auto border border-slate-200/70 dark:border-slate-800">
           {[
             { id: 'branding', label: '0. Branding & Logos', icon: ImageIcon },
-            { id: 'hero', label: '1. Hero & Alert Bar', icon: Sparkles },
+            { id: 'hero', label: '1. Hero & Pillars', icon: Sparkles },
             { id: 'metrics', label: '2. Metrics Bar', icon: BarChart3 },
             { id: 'features', label: '3. Core Features', icon: Layers },
             { id: 'about', label: '4. About Us', icon: BookOpen },
-            { id: 'services', label: '5. Capabilities', icon: CheckCircle2 },
-            { id: 'whyChoose', label: '6. Why Choose Us', icon: HelpCircle },
-            { id: 'team', label: '7. Team Members', icon: Users },
-            { id: 'testimonials', label: '8. Reviews & Ratings', icon: MessageSquare },
-            { id: 'pricing', label: '9. Pricing Plans', icon: DollarSign },
-            { id: 'footer', label: '10. Footer & Contact', icon: Building },
+            { id: 'services', label: '5. Live Showcases', icon: CheckCircle2 },
+            { id: 'industries', label: '6. Industries', icon: Briefcase },
+            { id: 'whyChoose', label: '7. Impact & Results', icon: HelpCircle },
+            { id: 'team', label: '8. Team Members', icon: Users },
+            { id: 'testimonials', label: '9. Reviews & Ratings', icon: MessageSquare },
+            { id: 'pricing', label: '10. Pricing Plans', icon: DollarSign },
+            { id: 'faqs', label: '11. FAQs', icon: ChevronDown },
+            { id: 'footer', label: '12. Footer & Contact', icon: Building },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -433,6 +451,85 @@ export default function LandingCmsPage() {
                       className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
                     />
                   </div>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Hero Trust Pill Text (Above Headline)
+                </label>
+                <input
+                  type="text"
+                  value={data.hero?.trustBadgeText || ''}
+                  onChange={(e) =>
+                    setData({ ...data, hero: { ...data.hero, trustBadgeText: e.target.value } })
+                  }
+                  placeholder="e.g. Trusted by 500+ Indian Gyms, Academies, Salons & Stores"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white"
+                />
+              </div>
+
+              {/* Hero Pillar Cards (Grexa-style quick feature cards) */}
+              <div className="pt-2 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                      Hero Feature Selector Cards
+                    </div>
+                    <p className="text-[11px] text-slate-500">
+                      Quick highlight cards inside the Hero linking to your live platform showcases.
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {(data.hero?.pillars || []).map((pillar: any, idx: number) => (
+                    <div
+                      key={idx}
+                      className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-2"
+                    >
+                      <div className="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                        <span>Pillar Card #{idx + 1}</span>
+                        <span className="px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-[10px]">
+                          {pillar.badge || 'Module'}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          value={pillar.title || ''}
+                          onChange={(e) => {
+                            const copy = [...(data.hero?.pillars || [])];
+                            copy[idx] = { ...copy[idx], title: e.target.value };
+                            setData({ ...data, hero: { ...data.hero, pillars: copy } });
+                          }}
+                          placeholder="Title"
+                          className="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                        />
+                        <input
+                          type="text"
+                          value={pillar.badge || ''}
+                          onChange={(e) => {
+                            const copy = [...(data.hero?.pillars || [])];
+                            copy[idx] = { ...copy[idx], badge: e.target.value };
+                            setData({ ...data, hero: { ...data.hero, pillars: copy } });
+                          }}
+                          placeholder="Badge (e.g. Meta API)"
+                          className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                        />
+                      </div>
+                      <input
+                        type="text"
+                        value={pillar.subtitle || ''}
+                        onChange={(e) => {
+                          const copy = [...(data.hero?.pillars || [])];
+                          copy[idx] = { ...copy[idx], subtitle: e.target.value };
+                          setData({ ...data, hero: { ...data.hero, pillars: copy } });
+                        }}
+                        placeholder="Short action subtitle"
+                        className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -723,28 +820,146 @@ export default function LandingCmsPage() {
         {/* TAB 5: SERVICES */}
         {activeTab === 'services' && (
           <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
-            <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">Platform Capabilities & Services</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Detailed breakdowns of WhatsApp automation, GST invoicing, and QR attendance.</p>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">Live Interactive Product Showcases</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Manage each showcase container (paired with live animated storyboards on the landing page).
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const copy = [...(data.services?.items || [])];
+                  copy.push({
+                    id: `pillar-custom-${copy.length + 1}`,
+                    eyebrow: 'NEW CAPABILITY',
+                    title: 'New Platform Pillar',
+                    headline: 'Automate your daily business operations.',
+                    description: 'Detailed explanation of how this module saves time and boosts revenue.',
+                    bulletPoints: ['Feature highlight 1', 'Feature highlight 2', 'Feature highlight 3', 'Feature highlight 4'],
+                    tone: 'amber',
+                    mockupType: 'operations',
+                    ctaText: 'Start 14-Day Free Trial',
+                    ctaLink: '/register',
+                  });
+                  setData({ ...data, services: { ...(data.services || {}), items: copy } });
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-2xs self-start cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>+ Add Showcase Pillar</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Section Sub-title</label>
+                <input
+                  type="text"
+                  value={data.services?.subTitle || ''}
+                  onChange={(e) =>
+                    setData({ ...data, services: { ...(data.services || {}), subTitle: e.target.value } })
+                  }
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Section Title</label>
+                <input
+                  type="text"
+                  value={data.services?.title || ''}
+                  onChange={(e) =>
+                    setData({ ...data, services: { ...(data.services || {}), title: e.target.value } })
+                  }
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+                />
+              </div>
             </div>
 
             <div className="space-y-4">
               {(data.services?.items || []).map((srv: any, idx: number) => (
                 <div key={idx} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-3">
-                  <div className="text-xs font-bold text-slate-800 dark:text-slate-200">Capability #{idx + 1}</div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Showcase #{idx + 1}</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const copy = [...(data.services?.items || [])];
+                        copy.splice(idx, 1);
+                        setData({ ...data, services: { ...(data.services || {}), items: copy } });
+                      }}
+                      className="text-xs text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 p-1.5 rounded-lg flex items-center gap-1 font-semibold cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Remove</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-medium text-slate-500 mb-1">Pillar Badge Title</label>
+                      <input
+                        type="text"
+                        value={srv.title || ''}
+                        onChange={(e) => {
+                          const copy = [...data.services.items];
+                          copy[idx] = { ...copy[idx], title: e.target.value };
+                          setData({ ...data, services: { ...data.services, items: copy } });
+                        }}
+                        className="w-full px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-medium text-slate-500 mb-1">Interactive Demo Type</label>
+                      <select
+                        value={srv.mockupType || 'whatsapp'}
+                        onChange={(e) => {
+                          const copy = [...data.services.items];
+                          copy[idx] = { ...copy[idx], mockupType: e.target.value };
+                          setData({ ...data, services: { ...data.services, items: copy } });
+                        }}
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                      >
+                        <option value="whatsapp">WhatsApp &amp; Email Storyboard</option>
+                        <option value="billing">GST Invoicing &amp; Khata</option>
+                        <option value="attendance">QR Kiosk &amp; Check-In</option>
+                        <option value="operations">Industry Modules Suite</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-medium text-slate-500 mb-1">Card Theme Color</label>
+                      <select
+                        value={srv.tone || 'emerald'}
+                        onChange={(e) => {
+                          const copy = [...data.services.items];
+                          copy[idx] = { ...copy[idx], tone: e.target.value };
+                          setData({ ...data, services: { ...data.services, items: copy } });
+                        }}
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                      >
+                        <option value="emerald">Mint Green</option>
+                        <option value="blue">Ice Blue</option>
+                        <option value="purple">Lavender Purple</option>
+                        <option value="amber">Warm Amber</option>
+                      </select>
+                    </div>
+                  </div>
+
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-500 mb-1">Title</label>
+                    <label className="block text-[11px] font-medium text-slate-500 mb-1">Big Showcase Headline</label>
                     <input
                       type="text"
-                      value={srv.title}
+                      value={srv.headline || srv.title || ''}
                       onChange={(e) => {
                         const copy = [...data.services.items];
-                        copy[idx].title = e.target.value;
+                        copy[idx] = { ...copy[idx], headline: e.target.value };
                         setData({ ...data, services: { ...data.services, items: copy } });
                       }}
                       className="w-full px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
                     />
                   </div>
+
                   <div>
                     <label className="block text-[11px] font-medium text-slate-500 mb-1">Description</label>
                     <textarea
@@ -752,20 +967,23 @@ export default function LandingCmsPage() {
                       value={srv.description}
                       onChange={(e) => {
                         const copy = [...data.services.items];
-                        copy[idx].description = e.target.value;
+                        copy[idx] = { ...copy[idx], description: e.target.value };
                         setData({ ...data, services: { ...data.services, items: copy } });
                       }}
                       className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-500 mb-1">Bullet Points (comma separated)</label>
+                    <label className="block text-[11px] font-medium text-slate-500 mb-1">Bullet Points (pipe `|` separated)</label>
                     <input
                       type="text"
                       value={(srv.bulletPoints || []).join(' | ')}
                       onChange={(e) => {
                         const copy = [...data.services.items];
-                        copy[idx].bulletPoints = e.target.value.split('|').map((s) => s.trim()).filter(Boolean);
+                        copy[idx] = {
+                          ...copy[idx],
+                          bulletPoints: e.target.value.split('|').map((s) => s.trim()).filter(Boolean),
+                        };
                         setData({ ...data, services: { ...data.services, items: copy } });
                       }}
                       placeholder="Bullet 1 | Bullet 2 | Bullet 3"
@@ -863,6 +1081,195 @@ export default function LandingCmsPage() {
                   placeholderText="Upload Why Choose Us graphic"
                 />
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 6: INDUSTRIES */}
+        {activeTab === 'industries' && (
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                  Built For Business Verticals (All 6+ Trades)
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Manage every business type card displayed on the landing page with uploaded photos and included modules.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const copy = [...(data.industries?.items || [])];
+                  copy.push({
+                    slug: `vertical-${copy.length + 1}`,
+                    name: 'New Business Category',
+                    tagline: 'Automate customers, billing, and reminders seamlessly.',
+                    badge: 'All-in-One OS',
+                    modules: ['CRM Ledger', 'WhatsApp Alerts', 'GST Billing'],
+                    image: '',
+                    ctaLink: '/register',
+                  });
+                  setData({
+                    ...data,
+                    industries: { ...(data.industries || {}), items: copy },
+                  });
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-2xs self-start cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>+ Add Business Category</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Section Sub-title
+                </label>
+                <input
+                  type="text"
+                  value={data.industries?.subTitle || ''}
+                  onChange={(e) =>
+                    setData({ ...data, industries: { ...(data.industries || {}), subTitle: e.target.value } })
+                  }
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Section Headline
+                </label>
+                <input
+                  type="text"
+                  value={data.industries?.title || ''}
+                  onChange={(e) =>
+                    setData({ ...data, industries: { ...(data.industries || {}), title: e.target.value } })
+                  }
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Intro Description
+              </label>
+              <textarea
+                rows={2}
+                value={data.industries?.description || ''}
+                onChange={(e) =>
+                  setData({ ...data, industries: { ...(data.industries || {}), description: e.target.value } })
+                }
+                className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+              />
+            </div>
+
+            <div className="space-y-4">
+              {(data.industries?.items || []).map((ind: any, idx: number) => (
+                <div
+                  key={idx}
+                  className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-4"
+                >
+                  <div className="flex items-center justify-between border-b border-slate-200/60 dark:border-slate-800/60 pb-3">
+                    <span className="text-xs font-bold text-slate-900 dark:text-white">
+                      Industry Card #{idx + 1} — {ind.name}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const copy = [...(data.industries?.items || [])];
+                        copy.splice(idx, 1);
+                        setData({ ...data, industries: { ...(data.industries || {}), items: copy } });
+                      }}
+                      className="text-xs text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 p-1.5 rounded-lg transition-colors flex items-center gap-1 font-semibold cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Remove</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                        Industry Image / Portrait
+                      </label>
+                      <ImageUploader
+                        value={ind.image || ''}
+                        onChange={(url) => {
+                          const copy = [...(data.industries?.items || [])];
+                          copy[idx] = { ...copy[idx], image: url };
+                          setData({ ...data, industries: { ...(data.industries || {}), items: copy } });
+                        }}
+                        folder="industries"
+                        aspect="square"
+                        placeholderText="Upload Category Image"
+                      />
+                    </div>
+                    <div className="md:col-span-2 space-y-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-[11px] font-medium text-slate-500 mb-1">Business Type Name *</label>
+                          <input
+                            type="text"
+                            value={ind.name || ''}
+                            onChange={(e) => {
+                              const copy = [...(data.industries?.items || [])];
+                              copy[idx] = { ...copy[idx], name: e.target.value };
+                              setData({ ...data, industries: { ...(data.industries || {}), items: copy } });
+                            }}
+                            className="w-full px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-medium text-slate-500 mb-1">CRM Mode Badge</label>
+                          <input
+                            type="text"
+                            value={ind.badge || ''}
+                            onChange={(e) => {
+                              const copy = [...(data.industries?.items || [])];
+                              copy[idx] = { ...copy[idx], badge: e.target.value };
+                              setData({ ...data, industries: { ...(data.industries || {}), items: copy } });
+                            }}
+                            className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-medium text-slate-500 mb-1">Tagline Description</label>
+                        <input
+                          type="text"
+                          value={ind.tagline || ''}
+                          onChange={(e) => {
+                            const copy = [...(data.industries?.items || [])];
+                            copy[idx] = { ...copy[idx], tagline: e.target.value };
+                            setData({ ...data, industries: { ...(data.industries || {}), items: copy } });
+                          }}
+                          className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-medium text-slate-500 mb-1">
+                          Active Modules (pipe `|` separated)
+                        </label>
+                        <input
+                          type="text"
+                          value={(ind.modules || []).join(' | ')}
+                          onChange={(e) => {
+                            const copy = [...(data.industries?.items || [])];
+                            copy[idx] = {
+                              ...copy[idx],
+                              modules: e.target.value.split('|').map((s) => s.trim()).filter(Boolean),
+                            };
+                            setData({ ...data, industries: { ...(data.industries || {}), items: copy } });
+                          }}
+                          className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         )}
@@ -1359,6 +1766,114 @@ export default function LandingCmsPage() {
                   ))}
                 </div>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 11: FAQS */}
+        {activeTab === 'faqs' && (
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">Frequently Asked Questions (FAQ)</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Manage common questions & answers shown in the interactive accordion on the landing page.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const copy = [...(data.faqs?.items || [])];
+                  copy.push({
+                    question: 'New question about Webin10?',
+                    answer: 'Detailed, transparent answer for Indian business owners.',
+                  });
+                  setData({
+                    ...data,
+                    faqs: { ...(data.faqs || {}), items: copy },
+                  });
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-2xs self-start cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>+ Add FAQ</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Section Sub-title
+                </label>
+                <input
+                  type="text"
+                  value={data.faqs?.subTitle || ''}
+                  onChange={(e) =>
+                    setData({ ...data, faqs: { ...(data.faqs || {}), subTitle: e.target.value } })
+                  }
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Section Headline
+                </label>
+                <input
+                  type="text"
+                  value={data.faqs?.title || ''}
+                  onChange={(e) =>
+                    setData({ ...data, faqs: { ...(data.faqs || {}), title: e.target.value } })
+                  }
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              {(data.faqs?.items || []).map((faq: any, idx: number) => (
+                <div
+                  key={idx}
+                  className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-3"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">FAQ #{idx + 1}</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const copy = [...(data.faqs?.items || [])];
+                        copy.splice(idx, 1);
+                        setData({ ...data, faqs: { ...(data.faqs || {}), items: copy } });
+                      }}
+                      className="text-xs text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 p-1.5 rounded-lg transition-colors flex items-center gap-1 font-semibold cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    value={faq.question || ''}
+                    onChange={(e) => {
+                      const copy = [...(data.faqs?.items || [])];
+                      copy[idx] = { ...copy[idx], question: e.target.value };
+                      setData({ ...data, faqs: { ...(data.faqs || {}), items: copy } });
+                    }}
+                    placeholder="Question"
+                    className="w-full px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                  />
+                  <textarea
+                    rows={2}
+                    value={faq.answer || ''}
+                    onChange={(e) => {
+                      const copy = [...(data.faqs?.items || [])];
+                      copy[idx] = { ...copy[idx], answer: e.target.value };
+                      setData({ ...data, faqs: { ...(data.faqs || {}), items: copy } });
+                    }}
+                    placeholder="Answer"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         )}

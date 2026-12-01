@@ -1,0 +1,387 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Menu,
+  X,
+  MessageSquare,
+  IndianRupee,
+  QrCode,
+  Boxes,
+  ShieldCheck,
+  Sparkles,
+  CheckCircle2,
+  Star,
+} from 'lucide-react';
+import { LandingCmsData, HeroPillar } from './types';
+
+function PillarIcon({ icon }: { icon?: string }) {
+  switch (icon) {
+    case 'whatsapp':
+      return <MessageSquare className="w-5 h-5" />;
+    case 'billing':
+      return <IndianRupee className="w-5 h-5" />;
+    case 'attendance':
+      return <QrCode className="w-5 h-5" />;
+    default:
+      return <Boxes className="w-5 h-5" />;
+  }
+}
+
+const PILLAR_STYLES: Record<string, { card: string; badge: string; iconBox: string }> = {
+  emerald: {
+    card: 'bg-[#F0FFF8]/95 hover:bg-[#F0FFF8] border-white text-slate-900',
+    badge: 'bg-emerald-100 text-emerald-800',
+    iconBox: 'bg-emerald-600 text-white',
+  },
+  blue: {
+    card: 'bg-[#F7FBFF]/95 hover:bg-[#F7FBFF] border-white text-slate-900',
+    badge: 'bg-blue-100 text-blue-800',
+    iconBox: 'bg-[#3B5BFF] text-white',
+  },
+  purple: {
+    card: 'bg-[#F6F2FF]/95 hover:bg-[#F6F2FF] border-white text-slate-900',
+    badge: 'bg-purple-100 text-purple-800',
+    iconBox: 'bg-[#6D38FF] text-white',
+  },
+  amber: {
+    card: 'bg-[#FFFBF0]/95 hover:bg-[#FFFBF0] border-white text-slate-900',
+    badge: 'bg-amber-100 text-amber-800',
+    iconBox: 'bg-amber-600 text-white',
+  },
+};
+
+export function LandingNavbar({ cms }: { cms: LandingCmsData }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const brandName = cms.branding?.brandName || 'Webin10';
+  const navLinks = [
+    { label: 'How it Works', href: '#pillars' },
+    { label: 'Industries', href: '#industries' },
+    { label: 'Pricing', href: '#pricing' },
+    { label: 'FAQs', href: '#faqs' },
+  ];
+
+  return (
+    <header className="sticky top-0 z-50 transition-all duration-300">
+      {cms.hero?.noticeBannerText && (
+        <div className="bg-[#0F172A] text-sky-300 text-xs font-semibold py-2 px-4 text-center border-b border-sky-400/20 flex flex-wrap items-center justify-center gap-2">
+          <span>{cms.hero.noticeBannerText}</span>
+          <Link
+            href={cms.hero.primaryCtaLink || '/register'}
+            className="text-white underline font-bold hover:text-cyan-300 transition-colors"
+          >
+            Claim Free Trial &rarr;
+          </Link>
+        </div>
+      )}
+
+      <nav
+        className={`transition-all duration-300 ${
+          scrolled
+            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm text-[#17223B]'
+            : 'bg-[#4E2BE0]/90 backdrop-blur-md border-b border-white/10 text-white'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+            {cms.branding?.logoUrl ? (
+              <img
+                src={cms.branding.logoUrl}
+                alt={brandName}
+                className="h-9 w-auto rounded-xl object-contain bg-white p-1 shadow-xs"
+              />
+            ) : (
+              <div
+                className={`w-9 h-9 rounded-xl flex items-center justify-center font-black text-lg shadow-md transition-transform group-hover:scale-105 ${
+                  scrolled
+                    ? 'bg-gradient-to-tr from-[#3B5BFF] to-[#00C2FF] text-white'
+                    : 'bg-white text-[#3B5BFF]'
+                }`}
+              >
+                {brandName.charAt(0).toUpperCase()}
+              </div>
+            )}
+            <span className="text-lg font-extrabold tracking-tight">{brandName}</span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-7">
+            {navLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className={`text-sm font-semibold transition-colors ${
+                  scrolled ? 'text-[#17223B]/80 hover:text-[#3B5BFF]' : 'text-white/90 hover:text-white'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+
+          {/* Right CTAs */}
+          <div className="hidden md:flex items-center gap-3">
+            <Link
+              href={cms.hero?.secondaryCtaLink || '/login'}
+              className={`px-4 py-2 rounded-full text-xs font-bold transition-all border ${
+                scrolled
+                  ? 'border-slate-200 text-[#17223B] hover:bg-slate-100'
+                  : 'border-white/25 text-white hover:bg-white/10'
+              }`}
+            >
+              {cms.hero?.secondaryCtaText || 'Sign In'}
+            </Link>
+            <Link
+              href={cms.hero?.primaryCtaLink || '/register'}
+              className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold transition-all shadow-md ${
+                scrolled
+                  ? 'bg-[#3B5BFF] hover:bg-[#2F4CE0] text-white'
+                  : 'bg-white hover:bg-sky-50 text-[#17223B]'
+              }`}
+            >
+              <span>{cms.hero?.primaryCtaText || 'Start Free Trial'}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          {/* Mobile Hamburger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle Menu"
+            className="md:hidden p-2 rounded-xl border border-current/20"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+
+        {/* Mobile Drawer */}
+        {mobileOpen && (
+          <div className="md:hidden bg-white text-[#17223B] border-b border-slate-200 px-4 py-4 space-y-3 shadow-lg">
+            {navLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="block py-2 px-3 rounded-xl text-sm font-bold hover:bg-slate-100"
+              >
+                {item.label}
+              </a>
+            ))}
+            <div className="pt-2 flex flex-col gap-2">
+              <Link
+                href={cms.hero?.secondaryCtaLink || '/login'}
+                className="w-full py-2.5 text-center rounded-xl border border-slate-200 text-xs font-bold"
+              >
+                {cms.hero?.secondaryCtaText || 'Sign In'}
+              </Link>
+              <Link
+                href={cms.hero?.primaryCtaLink || '/register'}
+                className="w-full py-2.5 text-center rounded-xl bg-[#3B5BFF] text-white text-xs font-bold"
+              >
+                {cms.hero?.primaryCtaText || 'Start Free Trial'}
+              </Link>
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
+}
+
+export function HeroSection({ cms }: { cms: LandingCmsData }) {
+  const pillars: HeroPillar[] = cms.hero?.pillars || [];
+
+  return (
+    <section
+      id="home"
+      className="relative overflow-hidden text-white pt-14 pb-20 sm:pt-20 sm:pb-24"
+      style={{
+        background:
+          'radial-gradient(at 0% 100%, rgb(129, 34, 232) 0%, transparent 48%), linear-gradient(108deg, rgb(78, 43, 224) 0%, rgb(63, 73, 235) 52%, rgb(16, 173, 224) 100%)',
+      }}
+    >
+      {/* Subtle Ambient Glows */}
+      <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-fuchsia-500/20 blur-3xl pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        {/* Trust Pill (Grexa-style overlapping avatars + badge) */}
+        <div className="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 rounded-full text-xs font-semibold text-white mb-7 shadow-sm">
+          <div className="flex -space-x-2">
+            <span className="w-6 h-6 rounded-full bg-emerald-400 text-slate-950 font-black text-[10px] flex items-center justify-center ring-2 ring-indigo-600">
+              R
+            </span>
+            <span className="w-6 h-6 rounded-full bg-amber-300 text-slate-950 font-black text-[10px] flex items-center justify-center ring-2 ring-indigo-600">
+              A
+            </span>
+            <span className="w-6 h-6 rounded-full bg-sky-300 text-slate-950 font-black text-[10px] flex items-center justify-center ring-2 ring-indigo-600">
+              P
+            </span>
+          </div>
+          <span>{cms.hero?.trustBadgeText || 'Trusted by 500+ Indian Gyms, Academies, Salons & Stores'}</span>
+        </div>
+
+        {/* Display Headline */}
+        <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-tight leading-[1.08] max-w-4xl mx-auto">
+          <span className="block text-white">{cms.hero?.badge}</span>
+          <span className="block text-[#9AE6FF] mt-1">{cms.hero?.gradientText}</span>
+        </h1>
+
+        <p className="mt-5 text-base sm:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">
+          {cms.hero?.description}
+        </p>
+
+        {/* Hero Primary CTA Row */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <Link
+            href={cms.hero?.primaryCtaLink || '/register'}
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#17223B] hover:bg-sky-50 font-extrabold text-sm shadow-xl shadow-slate-950/20 transition-all hover:-translate-y-0.5"
+          >
+            <span>{cms.hero?.primaryCtaText || 'Start 14-Day Free Trial'}</span>
+            <ArrowUpRight className="w-4 h-4 text-[#3B5BFF]" />
+          </Link>
+          <a
+            href="#pillars"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/25 text-white font-bold text-sm transition-all"
+          >
+            <Sparkles className="w-4 h-4 text-[#9AE6FF]" />
+            <span>See Live Interactive Modules</span>
+          </a>
+        </div>
+
+        {/* 4 Grexa-Style Clickable Pillar Cards Inside Hero */}
+        {pillars.length > 0 && (
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+            {pillars.map((pillar, idx) => {
+              const style = PILLAR_STYLES[pillar.tone || 'blue'] || PILLAR_STYLES.blue;
+              const targetHref =
+                pillar.targetSection === '#pillar-operations' &&
+                !cms.services?.items?.some((s) => s.id === 'pillar-operations')
+                  ? '#industries'
+                  : pillar.targetSection || '#pillars';
+              return (
+                <a
+                  key={idx}
+                  href={targetHref}
+                  className={`group rounded-[22px] border p-4 sm:p-5 transition-all duration-200 hover:-translate-y-1 shadow-[0_14px_34px_rgba(22,10,61,0.2)] flex flex-col justify-between gap-3 ${style.card}`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-sm ${style.iconBox}`}>
+                      <PillarIcon icon={pillar.icon} />
+                    </div>
+                    {pillar.badge && (
+                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${style.badge}`}>
+                        {pillar.badge}
+                      </span>
+                    )}
+                  </div>
+                  <div>
+                    <h2 className="text-sm font-extrabold text-[#17223B] leading-snug">{pillar.title}</h2>
+                    <div className="mt-1 flex items-center justify-between text-xs text-slate-600 font-medium">
+                      <span>{pillar.subtitle}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#3B5BFF] group-hover:translate-x-0.5 transition-all shrink-0" />
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function TrustAndMetricsSection({ cms }: { cms: LandingCmsData }) {
+  const tickerItems = [
+    'IronFit Gym · Patna',
+    'Apex Academy · Kota',
+    'Aura Wellness Salon · Pune',
+    'MedCare Pharmacy · Lucknow',
+    'Sharma Kirana & Mart · Jaipur',
+    'Rhythm Dance Studio · Mumbai',
+    'Veda Yoga Kendra · Bengaluru',
+    'Elite Martial Arts · Delhi',
+  ];
+
+  return (
+    <section
+      className="py-16 sm:py-20 border-b border-slate-100"
+      style={{
+        background:
+          'linear-gradient(120deg, rgb(247, 245, 255) 0%, rgb(244, 248, 255) 52%, rgb(239, 250, 248) 100%)',
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="text-center max-w-3xl mx-auto space-y-2">
+          <p className="text-[11px] font-black tracking-[0.16em] text-[#3B5BFF] uppercase">
+            BUSINESSES GROWING WITH {cms.branding?.brandName || 'WEBIN10'}
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#17223B] tracking-tight">
+            Built for speed, reliability &amp; Indian scale.
+          </h2>
+        </div>
+
+        {/* Continuous Marquee Pill (Grexa-style) */}
+        <div className="bg-white/90 rounded-full border border-slate-200/80 py-3.5 px-2 shadow-xs overflow-hidden">
+          <div className="animate-marquee-slow gap-8 items-center">
+            {[...tickerItems, ...tickerItems].map((item, idx) => (
+              <div key={idx} className="flex items-center gap-2.5 text-xs font-bold text-slate-700 shrink-0 px-3">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Dynamic CMS Metrics Grid */}
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 ${
+            (cms.metrics || []).length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+          } gap-4`}
+        >
+          {(cms.metrics || []).map((metric, idx) => (
+            <div
+              key={idx}
+              className="bg-white/90 backdrop-blur-xs rounded-[18px] border border-slate-200/80 p-5 shadow-2xs hover:shadow-md transition-all"
+            >
+              <div className="text-3xl font-black text-[#17223B] tracking-tight">{metric.value}</div>
+              <div className="text-sm font-bold text-slate-800 mt-1">{metric.label}</div>
+              {metric.subLabel && <div className="text-xs text-slate-500 mt-1">{metric.subLabel}</div>}
+            </div>
+          ))}
+        </div>
+
+        {/* Trust & Technology Readiness Strip */}
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs font-semibold text-slate-600">
+          <span className="inline-flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-full border border-slate-200/80 shadow-2xs">
+            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            Official Meta WhatsApp Cloud API Ready
+          </span>
+          <span className="inline-flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-full border border-slate-200/80 shadow-2xs">
+            <IndianRupee className="w-4 h-4 text-[#3B5BFF]" />
+            100% GST SAC 998314 &amp; UPI QR Ready
+          </span>
+          <span className="inline-flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-full border border-slate-200/80 shadow-2xs">
+            <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
+            4.9 / 5 Average Owner Rating
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
